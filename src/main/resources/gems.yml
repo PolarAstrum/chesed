@@ -46,7 +46,7 @@
     lore:
       - "§8| §7在卸魔台内使用此道具"
       - "§8| §7使该次解析的额外消耗 §a-10%"
-  discount: "value*0.9"
+  discount: "{value}*0.9"
 
 卸魔折扣券II:
   item:
@@ -55,7 +55,7 @@
     lore:
       - "§8| §7在卸魔台内使用此道具"
       - "§8| §7使该次解析的额外消耗 §a-20%"
-  discount: "value*0.8"
+  discount: "{value}*0.8"
 
 卸魔折扣券III:
   item:
@@ -64,4 +64,4 @@
     lore:
       - "§8| §7在卸魔台内使用此道具"
       - "§8| §7使该次解析的额外消耗 §a-30%"
-  discount: "value*0.7"
+  discount: "{value}*0.7"

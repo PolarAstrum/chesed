@@ -1,6 +1,7 @@
 package com.mcstarrysky.chesed.core.compat
 
 import org.bukkit.enchantments.Enchantment
+import org.bukkit.entity.Player
 
 /**
  * Chesed
@@ -13,6 +14,8 @@ interface Compat {
 
     fun sortEnchants(enchants: Map<Enchantment, Int>): Map<Enchantment, Int>
 
+    fun getDisplayName(enchant: Enchantment, player: Player): String
+
     companion object {
 
         internal var inst: Compat? = null
@@ -23,10 +26,6 @@ interface Compat {
 
         fun register(compat: Compat) {
             inst = compat
-        }
-
-        fun sortEnchants(enchants: Map<Enchantment, Int>): Map<Enchantment, Int> {
-            TODO()
         }
     }
 }

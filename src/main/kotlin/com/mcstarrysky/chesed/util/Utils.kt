@@ -1,6 +1,5 @@
 package com.mcstarrysky.chesed.util
 
-import org.bukkit.Bukkit
 import org.bukkit.Location
 import org.bukkit.command.CommandSender
 import taboolib.platform.util.asLangText
@@ -16,12 +15,6 @@ import taboolib.platform.util.sendLang
  */
 fun Location.serializeToString(): String {
     return "${world?.name}~$x,$y,$z"
-}
-
-fun String.deserializeToLocation(): Location {
-    val (world, pos) = split("~")
-    val (x, y, z) = pos.split(",").map { it.toDouble() }
-    return Location(Bukkit.getWorld(world), x, y, z)
 }
 
 fun CommandSender.sendLang(key: String, vararg args: Any) {

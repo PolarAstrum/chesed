@@ -1,15 +1,21 @@
 package com.mcstarrysky.chesed.core.data
 
+import com.mcstarrysky.aiyatsbus.module.ingame.ui.internal.function.singletons
+import com.mcstarrysky.aiyatsbus.module.ingame.ui.internal.function.variable
 import com.mcstarrysky.chesed.ChesedSettings
+import com.mcstarrysky.chesed.core.compat.Compat
 import com.mcstarrysky.chesed.core.economy.Economy
 import com.mcstarrysky.chesed.util.calculate
 import com.mcstarrysky.chesed.util.sendLang
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.ItemMeta
+import taboolib.common.util.random
+import taboolib.common.util.replaceWithOrder
 import taboolib.library.xseries.XMaterial
 import taboolib.platform.util.buildItem
 import taboolib.platform.util.giveItem
+import taboolib.platform.util.modifyLore
 import taboolib.platform.util.modifyMeta
 
 /**
@@ -24,7 +30,8 @@ class AnalyzedResult(
     val order: Int,
     val enchantment: Enchantment,
     val level: Int,
-    private val analyzed: Boolean
+    private val analyzed: Boolean,
+    private val blacklist: Boolean
 ) {
 
     private var successfulRate: Double = 0.0
@@ -37,7 +44,9 @@ class AnalyzedResult(
     init {
         // 计算成功率
         successfulRate = ChesedSettings.DeEnchant.successRate.calculate(order to "order")
-        // 暂时没有成功率加成道具
+        for (gem in separation.gems) {
+            successfulRate = gem.successRate.calculate(successfulRate to "value")
+        }
         for ((permission, expr) in ChesedSettings.Privilege.successRate) {
             if (separation.player.hasPermission(permission)) {
                 if (!separation.usingSuccessRatePrivilege) separation.usingSuccessRatePrivilege = true
@@ -45,7 +54,7 @@ class AnalyzedResult(
             }
         }
         // 计算花费
-        cost = Economy.registeredEconomy.map { it to it.calculateCost(this) }.toMap()
+        cost = Economy.registeredEconomy.associateWith { it.calculateCost(this) }
         // 计算卸魔后等级
         val keepLevelPrivilege = separation.player.hasPermission(ChesedSettings.Privilege.keepLevel)
         if (!separation.usingKeepLevelPrivilege && keepLevelPrivilege) separation.usingKeepLevelPrivilege = true
@@ -61,12 +70,21 @@ class AnalyzedResult(
     }
 
     /**
-     * true 即成功, 需要清空界面
-     * false 即失败, 无需任何操作
+     * true 即成功(或者是没达到成功率导致的失败), 需要清空界面
+     * false 即失败(黑名单,没被分析等非概率问题导致的失败), 无需任何操作
      */
-    fun doSeparate() {
+    fun doSeparate(): Boolean {
+        if (blacklist) {
+            separation.player.sendLang("separate-blacklist")
+            return false
+        }
         if (!analyzed) {
             separation.player.sendLang("separate-not-analyzed")
+            return false
+        }
+        if (!random(successfulRate)) {
+            separation.player.sendLang("separate-fail")
+            return true
         }
         var successFlag = true
         cost.filter { it.key.getBalance(separation.player) < it.value }.forEach { (economy, value) ->
@@ -78,12 +96,43 @@ class AnalyzedResult(
                 economy.getBalance(separation.player) to "balance"
             )
         }
-        if (!successFlag) return
+        if (!successFlag) return false
         cost.forEach { (economy, cost) ->
             economy.withdrawBalance(separation.player, cost)
         }
         separation.player.giveItem(resultItem)
         separation.player.giveItem(resultBook)
-        // TODO: 清空页面
+        return true
+    }
+
+    /**
+     * 生成菜单物品
+     */
+    @Suppress("UNCHECKED_CAST")
+    fun generateIcon(icon: ItemStack, extra: Map<String, Any?>): ItemStack {
+        return icon.clone().also {
+            if (!blacklist && analyzed) {
+                it.variable("cost", cost.map {
+                    extra["cost"].toString()
+                        .replaceWithOrder(it.key.display(separation.player) to "economy", it.value to "value")
+                })
+            } else {
+                it.modifyLore {
+                    clear()
+                    if (blacklist) {
+                        addAll(extra["blacklist"] as List<String>)
+                    } else if (!analyzed) {
+                        addAll(extra["not-analyzed"] as List<String>)
+                    }
+                }
+            }
+        }.singletons {
+            when (it) {
+                "name" -> Compat.inst().getDisplayName(enchantment, separation.player)
+                "beforeLevel" -> level.toString()
+                "afterLevel" -> resultLevel.toString()
+                else -> it
+            }
+        }
     }
 }

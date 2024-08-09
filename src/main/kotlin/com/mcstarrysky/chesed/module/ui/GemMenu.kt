@@ -1,0 +1,119 @@
+package com.mcstarrysky.chesed.module.ui
+
+import com.mcstarrysky.chesed.ChesedSettings
+import com.mcstarrysky.chesed.core.gem.Gem
+import com.mcstarrysky.chesed.library.parrotx.MenuComponent
+import com.mcstarrysky.chesed.library.parrotx.config.MenuConfiguration
+import com.mcstarrysky.chesed.library.parrotx.feature.util.MenuFunctionBuilder
+import org.bukkit.entity.Player
+import taboolib.common.LifeCycle
+import taboolib.common.platform.Awake
+import taboolib.library.xseries.XMaterial
+import taboolib.module.chat.component
+import taboolib.module.configuration.Config
+import taboolib.module.configuration.Configuration
+import taboolib.module.ui.openMenu
+import taboolib.module.ui.type.PageableChest
+import taboolib.platform.util.buildItem
+import taboolib.platform.util.giveItem
+
+/**
+ * Chesed
+ * com.mcstarrysky.chesed.module.ui.GemMenu
+ *
+ * @author mical
+ * @since 2024/8/9 22:46
+ */
+@MenuComponent("gem")
+object GemMenu {
+
+    @Config("ui/gem.yml", autoReload = true)
+    private lateinit var source: Configuration
+    private lateinit var config: MenuConfiguration
+
+    @Awake(LifeCycle.ENABLE)
+    fun init() {
+        config = MenuConfiguration(source)
+        source.onReload {
+            config = MenuConfiguration(source)
+        }
+    }
+
+    fun openMenu(player: Player) {
+        player.openMenu<PageableChest<Gem>>(config.title().component().buildColored().toLegacyText()) {
+            if (ChesedSettings.Menu.virtualize) {
+                virtualize()
+            }
+
+            val (shape, templates) = config
+            rows(shape.rows)
+            val slots = shape["gem:gem"].toList()
+            slots(slots)
+
+            elements { Gem.registeredGems }
+
+            onBuild(async = true) { _, inventory ->
+                shape.all("gem:gem", "Previous", "Next", "NoPrevious", "NoNext") { slot, index, item, _ ->
+                    inventory.setItem(slot, item(slot, index))
+                }
+            }
+
+            val template = templates.require("gem:gem")
+
+            onGenerate(async = true) { _, gem, index, slot ->
+                template(slot, index) {
+                    this += "player" to player
+                    this += "gem" to gem
+                }
+            }
+
+            onClick { event, gem ->
+                template.handle(this, event) {
+                    this += "gem" to gem
+                }
+            }
+
+            shape["Previous"].first().let { slot ->
+                setPreviousPage(slot) { it, hasPreviousPage ->
+                    if (hasPreviousPage) {
+                        templates("Previous", slot, it)
+                    } else {
+                        templates("NoPrevious", slot, it)
+                    }
+                }
+            }
+
+            shape["Next"].first().let { slot ->
+                setNextPage(slot) { it, hasNextPage ->
+                    if (hasNextPage) {
+                        templates("Next", slot, it)
+                    } else {
+                        templates("NoNext", slot, it)
+                    }
+                }
+            }
+
+            onClick { event ->
+                event.isCancelled = true
+                if (event.rawSlot in shape && event.rawSlot !in slots) {
+                    templates[event.rawSlot]?.handle(this, event)
+                }
+            }
+        }
+    }
+
+    @MenuComponent
+    private val gem = MenuFunctionBuilder {
+        onBuild { (_, extra, _, _, _, args) ->
+            val player = args["player"] as? Player ?: return@onBuild buildItem(XMaterial.AIR)
+            val gem = args["gem"] as? Gem ?: return@onBuild buildItem(XMaterial.AIR)
+            gem.generateIcon(extra, player.hasPermission("chesed.get-gem"))
+        }
+        onClick { (_, _, _, event, args) ->
+            if (event.clicker.hasPermission("chesed.get-gem")) {
+                val gem = args["gem"] as? Gem ?: return@onClick
+                event.clicker.giveItem(gem.item.clone())
+            }
+        }
+    }
+}

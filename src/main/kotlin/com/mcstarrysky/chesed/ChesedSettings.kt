@@ -1,7 +1,5 @@
 package com.mcstarrysky.chesed
 
-import com.mcstarrysky.chesed.util.deserializeToLocation
-import org.bukkit.Location
 import org.bukkit.NamespacedKey
 import org.bukkit.enchantments.Enchantment
 import taboolib.module.configuration.Config
@@ -25,15 +23,19 @@ object ChesedSettings {
     @ConfigNode("Settings.permission")
     var permission = "chesed.use"
 
-    @delegate:ConfigNode("Settings.separators")
-    val separators by conversion<List<String>, List<Location>> {
-        map { it.deserializeToLocation() }
-    }
+    @ConfigNode("Settings.separators")
+    val separators = listOf<String>()
 
     object Menu {
 
         @ConfigNode("Settings.menu.virtualize")
         var virtualize = false
+    }
+
+    object Gem {
+
+        @ConfigNode("Settings.gem.modifiable")
+        var modifiable = false
     }
 
     object Rule {

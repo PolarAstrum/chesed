@@ -5,6 +5,7 @@ import com.mcstarrysky.chesed.core.compat.Compat
 import hamsteryds.nereusopus.utils.DisplayUtils
 import hamsteryds.nereusopus.utils.EnchantmentUtils
 import org.bukkit.enchantments.Enchantment
+import org.bukkit.entity.Player
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
 import taboolib.platform.util.bukkitPlugin
@@ -52,5 +53,9 @@ object NereusOpusCompat : Compat {
 
         // 将排序后的附魔和它们的等级映射到一个新的 LinkedHashMap 中并返回
         return sortedEnchants.associateWithTo(LinkedHashMap()) { enchants[it] ?: 0 }
+    }
+
+    override fun getDisplayName(enchant: Enchantment, player: Player): String {
+        return EnchantmentUtils.getDisplayName(enchant)
     }
 }

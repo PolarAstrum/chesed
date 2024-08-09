@@ -1,0 +1,108 @@
+
+
+#         Powered by TabooLib 6.1         #
+
+
+title: "辅助道具大全"
+
+shape:
+  - '=======pn'
+  - '#########'
+  - '#########'
+  - '#########'
+
+templates:
+  '=':
+    material: AIR
+    feature:
+      - ==: Functional
+        keyword: "separator:gem"
+        lore:
+          - "&7"
+          - "&8| &7点击返还该道具"
+
+  '#':
+    material: PLAYER_HEAD
+    name: "&b辅助道具摆放处"
+    lore:
+      - '&8| &7点击背包内的物品即可上传到此'
+      - '&8| &7上传完毕后下方卸魔信息会发生更改'
+    feature:
+      - ==: Head
+        texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzBjZjc0ZTI2MzhiYTVhZDMyMjM3YTM3YjFkNzZhYTEyM2QxODU0NmU3ZWI5YTZiOTk2MWU0YmYxYzNhOTE5In19fQ=="
+
+  'm':
+    material: PLAYER_HEAD
+    name: "&b装备摆放处"
+    lore:
+      - '&8| &7点击背包内的装备即可上传到此'
+      - '&8| &7上传完毕后下方会出现可分离的附魔'
+    feature:
+      - ==: Head
+        texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTBkZmM4YTM1NjNiZjk5NmY1YzFiNzRiMGIwMTViMmNjZWIyZDA0Zjk0YmJjZGFmYjIyOTlkOGE1OTc5ZmFjMSJ9fX0="
+
+  'i':
+    material: PLAYER_HEAD
+    name: "&6卸魔信息"
+    lore:
+      - "&8| &7您尚未上传装备与辅助道具"
+      - "&8| &7上传后此处会显示卸魔信息"
+    feature:
+      - ==: Head
+        texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDc5ZWY3YjdlYTIxM2Q1YTM0N2M1NjE0MDk1NjY5Y2Y4Y2UwZTFjZGEwZjk2NjM3NzU4ZGI3ZDUzM2EyZGQ1NiJ9fX0="
+      - ==: Functional
+        keyword: "separator:info"
+        lore:
+          - "{header}"
+          - "{gems-header}"
+          - "{privilege-header}"
+        header:
+          - "&8| &7本次解析附魔数量: &e{amount}"
+        gems-header:
+          - "&8"
+          - "&8| &7辅助道具:"
+          - "    &7|- &b{gem}"
+        gems: "&b{id} &e{effect}"
+        effect-extra: "解析词条+{extra}"
+        effect-full: "卸魔等级保留"
+        effect-discount: "额外消耗折扣"
+        effect-success-rate: "成功率增加"
+        effect-unknown: "未知"
+        privilege-header:
+          - "&8"
+          - "&8| &7特权加成:"
+          - "    &7|- &a{privilege}"
+        privilege-extra: "解析数量增加"
+        privilege-keep-level: "等级保留"
+        privilege-discount: "价格减免"
+        privilege-success-rate: "成功率加成"
+
+
+  'T':
+    material: ENCHANTED_BOOK
+    name: "&e附魔书"
+    lore:
+      - "&8| &7附魔: {name}"
+      - "&8| &7分离后等级: &a{afterLevel}级"
+      - "&7"
+      - "&8| &7额外花费:"
+      - "&8|   {cost}"
+    feature:
+      - ==: Functional
+        keyword: "separator:enchantment"
+        cost: "{economy}&7: {value}"
+        blacklist:
+          - "&8| &7附魔: {name}"
+          - "&8| &c该附魔无法分离"
+        not-analyzed:
+          - "&8| &7附魔: {name}"
+          - "&8| &c未解析, 无法分离"
+
+  'B':
+    material: AIR
+    feature:
+      - ==: Functional
+        keyword: "separator:gem"
+        lore:
+          - "&7"
+          - "&8| &7点击返还该道具"

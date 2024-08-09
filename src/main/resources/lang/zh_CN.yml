@@ -7,21 +7,11 @@ prefix: '&8\[&{#D8D8FA}Aiyatsbus&8\]'
 
 # 带前缀的则为提示, 如果不想发, 可以留空
 separate-not-analyzed: '{prefix} &f该附魔未被解析, 无法卸魔!'
+separate-blacklist: '{prefix} &f该附魔无法被分离!'
 separate-cost-not-enough: '{prefix} &f卸魔所需花费 {economy} &f不足! 要求花费 {cost}, 但您只有 {balance}'
 separate-cost: '{prefix} &f祛除附魔 {enchant} &f成功, 共花费 {economy} &f{cost}!'
+separate-fail: '{prefix} &f很遗憾, 卸魔失败!'
 
 economy-exp-level: "经验等级"
 economy-vault: "游戏币"
 economy-player-points: "点券"
-
-menu-separate-title: '附魔祛除台'
-menu-separate-frame-name: '&7'
-menu-separate-frame-lore: [ ]
-menu-separate-gem-name: '&b辅助道具摆放处'
-menu-separate-gem-lore:
-  - '&8| &7点击背包内的物品即可上传到此'
-  - '&8| &7上传完毕后下方卸魔信息会发生更改'
-menu-separate-item-name: '&b装备摆放处'
-menu-separate-item-lore:
-  - '&8| &7点击背包内的装备即可上传到此'
-  - '&8| &7上传完毕后下方会出现可分离的附魔'

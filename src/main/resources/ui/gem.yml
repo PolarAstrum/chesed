@@ -17,7 +17,7 @@ templates:
     name: "&7"
 
   '#':
-    material: WHITE_STAINED_GLASS_PANE
+    material: AIR
     feature:
       - ==: Functional
         keyword: "gem:gem"

@@ -1,7 +1,9 @@
 package com.mcstarrysky.chesed.util
 
 import org.bukkit.Location
+import org.bukkit.Material
 import org.bukkit.command.CommandSender
+import org.bukkit.inventory.ItemStack
 import taboolib.platform.util.asLangText
 import taboolib.platform.util.asLangTextList
 import taboolib.platform.util.asLangTextOrNull
@@ -14,6 +16,8 @@ import taboolib.platform.util.sendLang
  * @author mical
  * @since 2024/8/9 13:10
  */
+val EMPTY_ITEM = ItemStack(Material.AIR)
+
 fun Location.serializeToString(): String {
     return "${world?.name}~$x,$y,$z"
 }

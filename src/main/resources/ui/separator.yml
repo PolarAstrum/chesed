@@ -8,7 +8,7 @@ title: "附魔祛除台"
 shape:
   - '====#===='
   - '=m=BBB=i='
-  - '= =BBB==='
+  - '=M=BBB==='
   - '========='
   - '=TTTTTTT='
   - '=TTTTTTT='
@@ -37,6 +37,15 @@ templates:
     feature:
       - ==: Head
         texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTBkZmM4YTM1NjNiZjk5NmY1YzFiNzRiMGIwMTViMmNjZWIyZDA0Zjk0YmJjZGFmYjIyOTlkOGE1OTc5ZmFjMSJ9fX0="
+
+  'M':
+    material: AIR
+    feature:
+      - ==: Functional
+        keyword: "separator:item"
+        lore:
+          - "&7"
+          - "&8| &7点击返还该装备"
 
   'i':
     material: PLAYER_HEAD
@@ -96,7 +105,7 @@ templates:
           - "&8| &c未解析, 无法分离"
 
   'B':
-    material: WHITE_STAINED_GLASS_PANE
+    material: AIR
     feature:
       - ==: Functional
         keyword: "separator:gem"

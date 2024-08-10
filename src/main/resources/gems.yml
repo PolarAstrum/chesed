@@ -5,8 +5,8 @@
 
 解析词条增幅器I:
   item:
+    material: AMETHYST_SHARD
     name: "§b解析词条增幅器(小)"
-    type: AMETHYST_SHARD
     lore:
       - "§8| §7在卸魔台内使用此道具"
       - "§8| §7使该次解析的附魔数量 §a+1"
@@ -14,8 +14,8 @@
 
 解析词条增幅器II:
   item:
+    material: AMETHYST_SHARD
     name: "§b解析词条增幅器(中)"
-    type: AMETHYST_SHARD
     lore:
       - "§8| §7在卸魔台内使用此道具"
       - "§8| §7使该次解析的附魔数量 §a+2"
@@ -23,8 +23,8 @@
 
 解析词条增幅器III:
   item:
+    material: AMETHYST_SHARD
     name: "§b解析词条增幅器(大)"
-    type: AMETHYST_SHARD
     lore:
       - "§8| §7在卸魔台内使用此道具"
       - "§8| §7使该次解析的附魔数量 §a+3"
@@ -32,8 +32,8 @@
 
 等级保留符文:
   item:
+    material: EMERALD
     name: "§b等级保留符文"
-    type: EMERALD
     lore:
       - "§8| §7在卸魔台内使用此道具"
       - "§8| §7使该次解析的附魔等级与原等级相同"
@@ -41,8 +41,8 @@
 
 卸魔折扣券I:
   item:
+    material: PAPER
     name: "§b卸魔折扣券(小)"
-    type: PAPER
     lore:
       - "§8| §7在卸魔台内使用此道具"
       - "§8| §7使该次解析的额外消耗 §a-10%"
@@ -50,8 +50,8 @@
 
 卸魔折扣券II:
   item:
+    material: PAPER
     name: "§b卸魔折扣券(中)"
-    type: PAPER
     lore:
       - "§8| §7在卸魔台内使用此道具"
       - "§8| §7使该次解析的额外消耗 §a-20%"
@@ -59,8 +59,8 @@
 
 卸魔折扣券III:
   item:
+    material: PAPER
     name: "§b卸魔折扣券(大)"
-    type: PAPER
     lore:
       - "§8| §7在卸魔台内使用此道具"
       - "§8| §7使该次解析的额外消耗 §a-30%"

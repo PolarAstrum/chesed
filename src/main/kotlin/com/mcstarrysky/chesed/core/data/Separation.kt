@@ -7,6 +7,7 @@ import com.mcstarrysky.chesed.util.calculate
 import org.bukkit.Material
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
+import taboolib.platform.util.giveItem
 import java.util.LinkedList
 
 /**
@@ -64,5 +65,11 @@ class Separation(
         }
         // 菜单排序时, 已解析附魔在前, 未解析附魔在中, 黑名单在后
         return analyzed + notAnalyzed + blacklist
+    }
+
+    fun onClose() {
+        // 回退物品
+        player.giveItem(originItem)
+        player.giveItem(gems.map { it.item.clone() })
     }
 }

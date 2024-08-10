@@ -10,10 +10,10 @@ import com.mcstarrysky.chesed.library.parrotx.feature.util.MenuFunctionBuilder
 import com.mcstarrysky.chesed.library.parrotx.function.singleton
 import com.mcstarrysky.chesed.library.parrotx.function.variable
 import com.mcstarrysky.chesed.library.parrotx.function.variables
+import com.mcstarrysky.chesed.util.EMPTY_ITEM
 import com.mcstarrysky.chesed.util.get
 import org.bukkit.Material
 import org.bukkit.entity.Player
-import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
@@ -24,6 +24,7 @@ import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
 import taboolib.module.ui.openMenu
 import taboolib.module.ui.type.PageableChest
+import taboolib.module.ui.type.impl.ChestImpl
 import taboolib.platform.util.giveItem
 import taboolib.platform.util.modifyLore
 
@@ -50,7 +51,11 @@ object SeparatorMenu {
         }
     }
 
-    fun openMenu(player: Player, separation: Separation? = null, gems: List<Gem> = emptyList()) {
+    fun openMenu(player: Player, separation: Separation? = null, gems: List<Gem> = emptyList(), lastMenu: ChestImpl? = null) {
+        // 防止刷新页面时触发 onClose 回调导致刷物品, 这是个曲线救国的办法
+        lastMenu?.isUpdateTitle = true
+        lastMenu?.isSkipCloseCallbackOnUpdateTitle = true
+
         val analyzed = separation?.analyze()
         player.openMenu<PageableChest<AnalyzedResult>>((config.title().component().buildColored().toLegacyText())) {
             if (ChesedSettings.Menu.virtualize) {
@@ -61,6 +66,8 @@ object SeparatorMenu {
             rows(shape.rows)
             val slots = shape["separator:enchantment"].toList()
             slots(slots)
+
+            val playerInvRange = (shape.rows * 9)..(shape.rows * 9 + 35)
 
             elements { analyzed ?: emptyList() }
 
@@ -108,24 +115,45 @@ object SeparatorMenu {
                     templates[event.rawSlot]?.handle(this, event) {
                         this += "separation" to separation
                     }
-                } else if (event.rawSlot in 54..89) {
+                } else if (event.rawSlot in playerInvRange) {
                     val item = (event.currentItem ?: return@onClick).clone()
                     val gemId = item.itemMeta?.get("chesed_gem", PersistentDataType.STRING)
                     val gem = gemId.let { Gem.registeredGems.firstOrNull { it.id == gemId } }
                     if (gem != null) {
-                        event.currentItem?.type = Material.AIR
+                        event.currentItem = event.currentItem!!.also { it.amount -= 1 }
                         val newGems = gems.toMutableList().also { it += gem }
                         val newSeparation =
                             if (separation == null) null else Separation(separation.originItem, newGems, player)
-                        openMenu(player, newSeparation, newGems)
+                        openMenu(player, newSeparation, newGems, this as ChestImpl)
                     } else {
                         if (item.type == Material.ENCHANTED_BOOK) return@onClick
-                        event.currentItem?.type = Material.AIR
+                        if (separation != null) return@onClick
+                        event.currentItem = event.currentItem!!.also { it.amount -= 1 }
                         val newSeparation = Separation(item, gems, player)
-                        openMenu(player, newSeparation, gems)
+                        openMenu(player, newSeparation, gems, this as ChestImpl)
                     }
                 }
             }
+
+            onClose {
+                separation?.onClose() ?: player.giveItem(gems.map { it.item.clone() })
+            }
+        }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    @MenuComponent
+    private val item = MenuFunctionBuilder {
+        onBuild { (_, extra, _, _, _, args) ->
+            val separation = args["separation"] as? Separation ?: return@onBuild EMPTY_ITEM
+            separation.originItem.clone().modifyLore {
+                addAll((extra["lore"] as List<String>).colored())
+            }
+        }
+        onClick { (_, _, menu, _, args) ->
+            val separation = args["separation"] as? Separation ?: return@onClick
+            separation.player.giveItem(separation.originItem)
+            openMenu(separation.player, null, separation.gems, menu as ChestImpl)
         }
     }
 
@@ -134,10 +162,10 @@ object SeparatorMenu {
         onBuild { (_, extra, _, _, icon, args) ->
             (args["enchant"] as AnalyzedResult).generateIcon(icon, extra)
         }
-        onClick { (_, _, _, event, args) ->
+        onClick { (_, _, menu, event, args) ->
             val result = args["enchant"] as AnalyzedResult
             if (result.doSeparate()) {
-                openMenu(event.clicker)
+                openMenu(event.clicker, lastMenu = menu as ChestImpl)
             }
         }
     }
@@ -146,10 +174,10 @@ object SeparatorMenu {
     @MenuComponent
     private val gem = MenuFunctionBuilder {
         onBuild { (_, extra, _, _, _, args) ->
-            val gem = args["gem"] as? Gem ?: return@onBuild ItemStack(Material.AIR)
+            val gem = args["gem"] as? Gem ?: return@onBuild EMPTY_ITEM
             return@onBuild gem.generateIcon(extra)
         }
-        onClick { (_, _, _, event, args) ->
+        onClick { (_, _, menu, event, args) ->
             val gem = args["gem"] as? Gem ?: return@onClick
             val gems = (args["gems"] as? List<Gem> ?: return@onClick).toMutableList()
             var separation = args["separation"] as? Separation
@@ -158,7 +186,7 @@ object SeparatorMenu {
             player.giveItem(gem.item.clone())
             gems -= gem
             if (separation != null) separation = Separation(separation.originItem, gems, player)
-            openMenu(player, separation, gems)
+            openMenu(player, separation, gems, menu as ChestImpl)
         }
     }
 
@@ -185,13 +213,14 @@ object SeparatorMenu {
                         "gems-header" -> (extra["gems-header"] as List<String>).variable(
                             "gem",
                             separation.gems.map { gem ->
-                                val type = extra["effect-" + when {
+                                val type = when {
                                     gem.extra != 0 -> "extra"
                                     gem.full -> "full"
                                     gem.discount != "{value}" -> "discount"
                                     gem.successRate != "{value}" -> "success-rate"
                                     else -> "unknown"
-                                }].toString()
+                                }.let { extra["effect-$it"].toString() }
+                                    .let { if (gem.extra != 0) it.replaceWithOrder(gem.extra to "extra") else it }
                                 extra["gems"].toString().replaceWithOrder(gem.id to "id", type to "effect")
                             })
 

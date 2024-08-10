@@ -8,6 +8,7 @@ import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
 import taboolib.library.configuration.ConfigurationSection
 import taboolib.library.xseries.getItemStack
+import taboolib.module.chat.colored
 import taboolib.module.chat.component
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
@@ -46,7 +47,7 @@ data class Gem(
     fun generateIcon(extra: Map<String, Any?>, obtain: Boolean = false): ItemStack {
         return item.clone().also {
             if (obtain) it.modifyLore {
-                addAll(extra["lore"] as List<String>)
+                addAll((extra["lore"] as List<String>).colored())
             }
         }
     }

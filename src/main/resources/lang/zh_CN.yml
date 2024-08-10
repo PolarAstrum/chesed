@@ -20,7 +20,7 @@ economy-player-points: '点券'
 
 command-helper:
   - '&7'
-  - '  [&6Chesed](c=#8cc269;h=&7Chesed 附魔祛除插件) &f[{pluginVersion}](h=&7插件版本: &2{pluginVersion}<br>&7游戏版本: &b{minecraftVersion})'
+  - '  [Chesed](b;c=#8cc269;h=&7Chesed 附魔祛除插件) &f[{pluginVersion}](h=&7插件版本: &2{pluginVersion}<br>&7游戏版本: &b{minecraftVersion})'
   - '&7'
   - '  &7命令: [&f/chesed &8\[...\]](h=&f/chesed &8\[...\];suggest=/chesed )'
   - '  &7参数:'
@@ -42,3 +42,12 @@ command-argument-unknown:
   - '{prefix} &7你可能想要:'
   - '{prefix} &f{similar}'
 command-incorrect-sender: '{prefix} &7指令 &f{name} &7只能由 &f玩家 &7执行'
+
+command-subCommands-gem-description: '打开辅助道具菜单'
+command-subCommands-gem-usage: '&7<&8玩家&7>'
+
+command-subCommands-menu-description: '打开卸魔菜单'
+command-subCommands-menu-usage: '&7<&8玩家&7>'
+
+command-subCommands-reload-description: '重载插件'
+command-subCommands-reload-usage: ''

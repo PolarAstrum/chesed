@@ -5,16 +5,16 @@ import com.mcstarrysky.chesed.core.gem.Gem
 import com.mcstarrysky.chesed.library.parrotx.MenuComponent
 import com.mcstarrysky.chesed.library.parrotx.config.MenuConfiguration
 import com.mcstarrysky.chesed.library.parrotx.feature.util.MenuFunctionBuilder
+import org.bukkit.Material
 import org.bukkit.entity.Player
+import org.bukkit.inventory.ItemStack
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
-import taboolib.library.xseries.XMaterial
 import taboolib.module.chat.component
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
 import taboolib.module.ui.openMenu
 import taboolib.module.ui.type.PageableChest
-import taboolib.platform.util.buildItem
 import taboolib.platform.util.giveItem
 
 /**
@@ -106,8 +106,9 @@ object GemMenu {
     @MenuComponent
     private val gem = MenuFunctionBuilder {
         onBuild { (_, extra, _, _, _, args) ->
-            val player = args["player"] as? Player ?: return@onBuild buildItem(XMaterial.AIR)
-            val gem = args["gem"] as? Gem ?: return@onBuild buildItem(XMaterial.AIR)
+            val player = args["player"] as? Player ?: return@onBuild ItemStack(Material.AIR)
+            val gem = args["gem"] as? Gem ?: return@onBuild ItemStack(Material.AIR)
+            // FIXME: 不显示??
             gem.generateIcon(extra, player.hasPermission("chesed.get-gem"))
         }
         onClick { (_, _, _, event, args) ->

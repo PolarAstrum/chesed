@@ -62,7 +62,7 @@ data class Gem(
         @Awake(LifeCycle.ENABLE)
         fun load() {
             registeredGems.clear()
-            registeredGems += config.getKeys(false).map { Gem(config.getConfigurationSection("it")!!) }
+            registeredGems += config.getKeys(false).map { Gem(config.getConfigurationSection(it)!!) }
         }
 
         @Awake(LifeCycle.ENABLE)

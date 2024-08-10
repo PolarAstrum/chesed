@@ -46,7 +46,7 @@ class Separation(
         for ((permission, expr) in ChesedSettings.Privilege.analyzeAmount) {
             if (player.hasPermission(permission)) {
                 if (!usingAnalyzeAmount) usingAnalyzeAmount = true
-                amount += expr.calculate(amount to "value").toInt()
+                amount = expr.calculate(amount to "value").toInt()
             }
         }
         analyzedAmount = amount

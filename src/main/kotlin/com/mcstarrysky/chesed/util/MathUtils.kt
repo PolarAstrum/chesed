@@ -12,7 +12,7 @@ import java.util.*
  * @since 2024/2/17 23:15
  */
 fun String.calculate(vararg args: Any): Double {
-    return MathUtils.calculate(this, args)
+    return MathUtils.calculateWithArgs(this, *args)
 }
 
 object MathUtils {
@@ -104,7 +104,7 @@ object MathUtils {
         return stack.pop()
     }
 
-    fun calculate(expr: String, vararg args: Any): Double {
-        return calculate(expr.replaceWithOrder(args))
+    fun calculateWithArgs(expr: String, vararg args: Any): Double {
+        return calculate(expr.replaceWithOrder(*args))
     }
 }

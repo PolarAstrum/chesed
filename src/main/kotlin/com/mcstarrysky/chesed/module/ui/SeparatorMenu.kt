@@ -13,17 +13,17 @@ import com.mcstarrysky.chesed.library.parrotx.function.variables
 import com.mcstarrysky.chesed.util.get
 import org.bukkit.Material
 import org.bukkit.entity.Player
+import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
 import taboolib.common.util.replaceWithOrder
-import taboolib.library.xseries.XMaterial
+import taboolib.module.chat.colored
 import taboolib.module.chat.component
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
 import taboolib.module.ui.openMenu
 import taboolib.module.ui.type.PageableChest
-import taboolib.platform.util.buildItem
 import taboolib.platform.util.giveItem
 import taboolib.platform.util.modifyLore
 
@@ -66,7 +66,9 @@ object SeparatorMenu {
 
             onBuild(async = true) { _, inventory ->
                 shape.all("separator:enchantment", "separator:gem") { slot, index, item, _ ->
-                    inventory.setItem(slot, item(slot, index))
+                    inventory.setItem(slot, item(slot, index) {
+                        this += "separation" to separation
+                    })
                 }
             }
 
@@ -86,7 +88,7 @@ object SeparatorMenu {
 
             shape["separator:gem"].forEachIndexed { index, slot ->
                 val gem = gems.getOrNull(index)
-                set(slot, templates("", slot, 0) {
+                set(slot, templates("separator:gem", slot, 0) {
                     this += "gem" to gem
                     this += "separation" to separation
                     this += "gems" to gems
@@ -130,7 +132,7 @@ object SeparatorMenu {
     @MenuComponent
     private val enchantment = MenuFunctionBuilder {
         onBuild { (_, extra, _, _, icon, args) ->
-            (args["enchantment"] as AnalyzedResult).generateIcon(icon, extra)
+            (args["enchant"] as AnalyzedResult).generateIcon(icon, extra)
         }
         onClick { (_, _, _, event, args) ->
             val result = args["enchant"] as AnalyzedResult
@@ -144,7 +146,7 @@ object SeparatorMenu {
     @MenuComponent
     private val gem = MenuFunctionBuilder {
         onBuild { (_, extra, _, _, _, args) ->
-            val gem = args["gem"] as? Gem ?: return@onBuild buildItem(XMaterial.AIR)
+            val gem = args["gem"] as? Gem ?: return@onBuild ItemStack(Material.AIR)
             return@onBuild gem.generateIcon(extra)
         }
         onClick { (_, _, _, event, args) ->
@@ -167,7 +169,7 @@ object SeparatorMenu {
             val separation = args["separation"] as? Separation ?: return@onBuild icon
             icon.modifyLore {
                 clear()
-                (extra["lore"] as List<String>).toMutableList().also {
+                this += (extra["lore"] as List<String>).toMutableList().also {
                     if (separation.gems.isEmpty()) {
                         it.remove("{gems-header}")
                     }
@@ -212,7 +214,7 @@ object SeparatorMenu {
 
                         else -> listOf(it)
                     }
-                }
+                }.colored()
             }
         }
     }

@@ -87,7 +87,7 @@ templates:
     feature:
       - ==: Functional
         keyword: "separator:enchantment"
-        cost: "{economy}&7: {value}"
+        cost: "&f{economy}&7: {value}"
         blacklist:
           - "&8| &7附魔: {name}"
           - "&8| &c该附魔无法分离"
@@ -96,7 +96,7 @@ templates:
           - "&8| &c未解析, 无法分离"
 
   'B':
-    material: AIR
+    material: WHITE_STAINED_GLASS_PANE
     feature:
       - ==: Functional
         keyword: "separator:gem"

@@ -84,6 +84,7 @@ class AnalyzedResult(
         }
         if (!random(successfulRate)) {
             separation.player.sendLang("separate-fail")
+            separation.player.giveItem(separation.originItem)
             return true
         }
         var successFlag = true

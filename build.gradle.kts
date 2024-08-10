@@ -23,7 +23,7 @@ taboolib {
     }
     env {
         // 安装模块
-        install(CHAT, CONFIGURATION, LANG, BUKKIT_ALL, UI, NMS, NMS_UTIL)
+        install(CHAT, CONFIGURATION, LANG, BUKKIT_ALL, UI, NMS, NMS_UTIL, METRICS)
     }
     version { taboolib = "6.1.2-beta10" }
 }

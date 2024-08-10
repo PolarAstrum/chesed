@@ -16,8 +16,11 @@
  */
 package com.mcstarrysky.chesed
 
+import taboolib.common.platform.Platform
 import taboolib.common.platform.Plugin
+import taboolib.common.platform.function.pluginVersion
 import taboolib.module.lang.Language
+import taboolib.module.metrics.Metrics
 import taboolib.module.ui.virtual.InventoryHandler
 
 /**
@@ -34,5 +37,6 @@ object Chesed : Plugin() {
         if (ChesedSettings.Menu.virtualize) {
             InventoryHandler.instance
         }
+        Metrics(22964, pluginVersion, Platform.BUKKIT)
     }
 }

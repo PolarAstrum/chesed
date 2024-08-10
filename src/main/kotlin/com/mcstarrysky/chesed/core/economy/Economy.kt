@@ -70,6 +70,13 @@ interface Economy {
 
     companion object {
 
-        val registeredEconomy = LinkedList<Economy>()
+        private val economy = LinkedList<Economy>()
+
+        val registeredEconomy: List<Economy>
+            get() = economy.filter { it.enable }
+
+        fun register(econ: Economy) {
+            economy += econ
+        }
     }
 }

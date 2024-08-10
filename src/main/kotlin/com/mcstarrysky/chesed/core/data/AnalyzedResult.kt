@@ -103,7 +103,7 @@ class AnalyzedResult(
         }
         separation.player.giveItem(resultItem)
         separation.player.giveItem(resultBook)
-        separation.player.sendLang("separate-cost", Compat.inst().getDisplayName(enchantment, separation.player))
+        separation.player.sendLang("separate-cost", Compat.getDisplayName(enchantment, separation.player))
         return true
     }
 
@@ -130,7 +130,7 @@ class AnalyzedResult(
             }
         }.singletons {
             when (it) {
-                "name" -> Compat.inst().getDisplayName(enchantment, separation.player)
+                "name" -> Compat.getDisplayName(enchantment, separation.player)
                 "beforeLevel" -> level.toString()
                 "afterLevel" -> resultLevel.toString()
                 else -> it

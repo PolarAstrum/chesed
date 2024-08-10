@@ -20,7 +20,7 @@ object EconomyVault : Economy {
     @Awake(LifeCycle.ENABLE)
     private fun init() {
         if (isEconomySupported) {
-            Economy.registeredEconomy += this
+            Economy.register(this)
         }
     }
 

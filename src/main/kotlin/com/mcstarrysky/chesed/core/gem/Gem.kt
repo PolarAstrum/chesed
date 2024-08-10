@@ -44,7 +44,7 @@ data class Gem(
      * 为菜单构建图标
      */
     @Suppress("UNCHECKED_CAST")
-    fun generateIcon(extra: Map<String, Any?>, obtain: Boolean = false): ItemStack {
+    fun generateIcon(extra: Map<String, Any?>, obtain: Boolean = true): ItemStack {
         return item.clone().also {
             if (obtain) it.modifyLore {
                 addAll((extra["lore"] as List<String>).colored())

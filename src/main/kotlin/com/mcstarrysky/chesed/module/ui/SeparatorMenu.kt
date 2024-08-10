@@ -12,6 +12,8 @@ import com.mcstarrysky.chesed.library.parrotx.function.variable
 import com.mcstarrysky.chesed.library.parrotx.function.variables
 import com.mcstarrysky.chesed.util.EMPTY_ITEM
 import com.mcstarrysky.chesed.util.get
+import com.mcstarrysky.chesed.util.sendLang
+import com.mcstarrysky.chesed.util.setPlayerBagItem
 import org.bukkit.Material
 import org.bukkit.entity.Player
 import org.bukkit.persistence.PersistentDataType
@@ -120,7 +122,7 @@ object SeparatorMenu {
                     val gemId = item.itemMeta?.get("chesed_gem", PersistentDataType.STRING)
                     val gem = gemId.let { Gem.registeredGems.firstOrNull { it.id == gemId } }
                     if (gem != null) {
-                        event.currentItem = event.currentItem!!.also { it.amount -= 1 }
+                        event.setPlayerBagItem(event.currentItem!!.also { it.amount -= 1 })
                         val newGems = gems.toMutableList().also { it += gem }
                         val newSeparation =
                             if (separation == null) null else Separation(separation.originItem, newGems, player)
@@ -128,7 +130,7 @@ object SeparatorMenu {
                     } else {
                         if (item.type == Material.ENCHANTED_BOOK) return@onClick
                         if (separation != null) return@onClick
-                        event.currentItem = event.currentItem!!.also { it.amount -= 1 }
+                        event.setPlayerBagItem(event.currentItem!!.also { it.amount -= 1 })
                         val newSeparation = Separation(item, gems, player)
                         openMenu(player, newSeparation, gems, this as ChestImpl)
                     }
@@ -164,8 +166,13 @@ object SeparatorMenu {
         }
         onClick { (_, _, menu, event, args) ->
             val result = args["enchant"] as AnalyzedResult
-            if (result.doSeparate()) {
-                openMenu(event.clicker, lastMenu = menu as ChestImpl)
+            val permission = ChesedSettings.permission
+            if (permission.isNotEmpty() && event.clicker.hasPermission(permission)) {
+                if (result.doSeparate()) {
+                    openMenu(event.clicker, lastMenu = menu as ChestImpl)
+                }
+            } else {
+                event.clicker.sendLang("separate-permission-denied")
             }
         }
     }

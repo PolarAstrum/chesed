@@ -38,9 +38,12 @@ class Separation(
         // 首先获取所有的附魔
         val ench = (originItem.itemMeta?.enchants ?: return emptyList())
         // 获取不在黑名单的附魔并进行排序
-        val enchants = LinkedList(Compat.inst().sortEnchants(ench.filterNot { it.key in ChesedSettings.DeEnchant.blacklist }).toList())
+        val enchants = LinkedList(Compat.sortEnchants(ench.filterNot { it.key in ChesedSettings.DeEnchant.blacklist }).toList())
         // 获取黑名单附魔
-        val black = ench.filter { it.key in ChesedSettings.DeEnchant.blacklist }
+        val black = ench.filter {
+            val level = ChesedSettings.DeEnchant.blacklist[it.key]
+            level != null && (level == -1 || level == it.value)
+        }
         // 获取要解析多少个附魔
         var amount = gems.sumOf { it.extra } + ChesedSettings.Rule.amount
         // 特权

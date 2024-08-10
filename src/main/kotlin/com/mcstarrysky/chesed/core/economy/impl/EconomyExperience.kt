@@ -16,7 +16,7 @@ object EconomyExperience : Economy {
 
     @Awake(LifeCycle.ENABLE)
     private fun init() {
-        Economy.registeredEconomy += this
+        Economy.register(this)
     }
 
     override val id: String

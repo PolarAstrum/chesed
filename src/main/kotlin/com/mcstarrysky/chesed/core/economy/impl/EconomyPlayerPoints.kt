@@ -19,7 +19,7 @@ object EconomyPlayerPoints : Economy {
     @Awake(LifeCycle.ENABLE)
     private fun init() {
         if (bukkitPlugin.server.pluginManager.getPlugin("PlayerPoints") != null) {
-            Economy.registeredEconomy += this
+            Economy.register(this)
         }
     }
 

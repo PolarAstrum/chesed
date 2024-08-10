@@ -1,5 +1,6 @@
 package com.mcstarrysky.chesed.core.gem
 
+import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.util.set
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.ItemMeta
@@ -33,7 +34,7 @@ data class Gem(
         lore.clear()
         lore += formattedLore
         colored()
-    }.also { it.modifyMeta<ItemMeta> { this["chesed_gem", PersistentDataType.STRING] = id } },
+    }.also { it.modifyMeta<ItemMeta> { this[ChesedSettings.Gem.nbt, PersistentDataType.STRING] = id } },
     val extra: Int = root.getInt("extra", 0),
     val full: Boolean = root.getBoolean("full", false),
     val discount: String = root.getString("discount", "{value}")!!,

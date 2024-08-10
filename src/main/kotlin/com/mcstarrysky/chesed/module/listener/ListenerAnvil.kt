@@ -20,7 +20,7 @@ object ListenerAnvil {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     fun e(e: PrepareAnvilEvent) {
         val gem = Gem.registeredGems.firstOrNull {
-            it.id == e.inventory.getItem(0)?.itemMeta?.get("chesed_gem", PersistentDataType.STRING)
+            it.id == e.inventory.getItem(0)?.itemMeta?.get(ChesedSettings.Gem.nbt, PersistentDataType.STRING)
         }
         if (gem != null && !ChesedSettings.Gem.modifiable) {
             e.result = null

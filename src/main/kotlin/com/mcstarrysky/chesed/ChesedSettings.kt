@@ -36,6 +36,9 @@ object ChesedSettings {
 
         @ConfigNode("Settings.gem.modifiable")
         var modifiable = false
+
+        @ConfigNode("Settings.gem.nbt")
+        var nbt = "chesed_gem"
     }
 
     object Rule {

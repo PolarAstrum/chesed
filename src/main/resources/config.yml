@@ -11,6 +11,11 @@ Settings:
     # 是否可在铁砧中修改
     # 即便允许修改, 在菜单中上传符文再返还的话, 返回的也是修改之前的
     modifiable: false
+    # 自定义 NBT 节点名称
+    # 插件会向宝石的物品里插入一条 NBT 数据, 值为宝石的 ID
+    # 这样来实现宝石的判定
+    # 你可以改为 EnchantSeparator 的 NBT 节点名 deenchant_assist 来兼容旧插件宝石数据
+    nbt: "chesed_gem"
   # 插件菜单设定
   menu:
     # 是否使用虚拟化, 也就是发包界面

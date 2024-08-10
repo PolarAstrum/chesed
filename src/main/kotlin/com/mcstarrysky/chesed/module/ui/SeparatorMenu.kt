@@ -119,7 +119,7 @@ object SeparatorMenu {
                     }
                 } else if (event.rawSlot in playerInvRange) {
                     val item = (event.currentItem ?: return@onClick).clone()
-                    val gemId = item.itemMeta?.get("chesed_gem", PersistentDataType.STRING)
+                    val gemId = item.itemMeta?.get(ChesedSettings.Gem.nbt, PersistentDataType.STRING)
                     val gem = gemId.let { Gem.registeredGems.firstOrNull { it.id == gemId } }
                     if (gem != null) {
                         event.setPlayerBagItem(event.currentItem!!.also { it.amount -= 1 })

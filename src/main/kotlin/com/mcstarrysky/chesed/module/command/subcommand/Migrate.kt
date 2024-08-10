@@ -28,6 +28,7 @@ val migrateSubCommand = subCommand {
             } else {
                 ChesedSettings.config["Settings.permission"] = "enchantseparator.deenchant"
             }
+            ChesedSettings.config["Settings.gem.nbt"] = "deenchant_assist"
             ChesedSettings.config["Settings.rule.amount"] = config.getInt("analyze.amount", 2)
             ChesedSettings.config["Settings.rule.level.enable"] = config.getBoolean("analyze.rule.level.enable", true)
             ChesedSettings.config["Settings.rule.level.from-low"] = config.getBoolean("analyze.rule.level.from-low", true)

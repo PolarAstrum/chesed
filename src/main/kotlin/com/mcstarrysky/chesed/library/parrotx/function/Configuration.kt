@@ -5,17 +5,7 @@ package com.mcstarrysky.chesed.library.parrotx.function
 import taboolib.library.configuration.ConfigurationSection
 import java.util.*
 
-fun String?.toUUID(): UUID? = if (this == null) null else runCatching { UUID.fromString(this) }.getOrNull()
-
 inline fun <reified E> Map<*, *>.asList(node: String): List<E>? {
-    return when (val obj = this[node]) {
-        is E -> listOf(obj)
-        is Collection<*> -> obj.filterIsInstance<E>()
-        else -> null
-    }
-}
-
-inline fun <reified E> ConfigurationSection.asList(node: String): List<E>? {
     return when (val obj = this[node]) {
         is E -> listOf(obj)
         is Collection<*> -> obj.filterIsInstance<E>()

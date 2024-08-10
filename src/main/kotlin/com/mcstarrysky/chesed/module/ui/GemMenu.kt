@@ -28,7 +28,8 @@ import taboolib.platform.util.giveItem
 object GemMenu {
 
     @Config("ui/gem.yml", autoReload = true)
-    private lateinit var source: Configuration
+    lateinit var source: Configuration
+        private set
     private lateinit var config: MenuConfiguration
 
     @Awake(LifeCycle.ENABLE)

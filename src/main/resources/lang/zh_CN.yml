@@ -3,15 +3,42 @@
 #         Powered by TabooLib 6.1         #
 
 
-prefix: '&8\[&{#D8D8FA}Aiyatsbus&8\]'
+prefix: '&8\[&{#8cc269}Chesed&8\]'
+
+plugin-reload: '{prefix} &f已重新载入插件 &8({0} ms)'
 
 # 带前缀的则为提示, 如果不想发, 可以留空
 separate-not-analyzed: '{prefix} &f该附魔未被解析, 无法卸魔!'
 separate-blacklist: '{prefix} &f该附魔无法被分离!'
 separate-cost-not-enough: '{prefix} &f卸魔所需花费 {economy} &f不足! 要求花费 {cost}, 但您只有 {balance}'
-separate-cost: '{prefix} &f祛除附魔 {enchant} &f成功, 共花费 {economy} &f{cost}!'
+separate-cost: '{prefix} &f祛除附魔 {enchant} &f成功!'
 separate-fail: '{prefix} &f很遗憾, 卸魔失败!'
 
-economy-exp-level: "经验等级"
-economy-vault: "游戏币"
-economy-player-points: "点券"
+economy-exp-level: '经验等级'
+economy-vault: '游戏币'
+economy-player-points: '点券'
+
+command-helper:
+  - '&7'
+  - '  [&6Chesed](c=#8cc269;h=&7Chesed 附魔祛除插件) &f[{pluginVersion}](h=&7插件版本: &2{pluginVersion}<br>&7游戏版本: &b{minecraftVersion})'
+  - '&7'
+  - '  &7命令: [&f/chesed &8\[...\]](h=&f/chesed &8\[...\];suggest=/chesed )'
+  - '  &7参数:'
+  - '{subCommands}'
+  - '&7'
+command-sub:
+  - '    &8- [&f{name}](h=/chesed {name} {usage}&8- &7{description};suggest=/chesed {name})'
+  - '      &7{description}'
+command-argument-missing:
+  - '{prefix} &7指令 &f{name} &7参数不足'
+  - '{prefix} &7正确用法:'
+  - '{prefix} &7/chesed {name} {usage}&8- &7{description}'
+command-argument-wrong:
+  - '{prefix} &7指令 &f{name} &7参数有误'
+  - '{prefix} &7正确用法:'
+  - '{prefix} &7/chesed {name} {usage}&8- &7{description}'
+command-argument-unknown:
+  - '{prefix} &7指令 &f{name} &7不存在'
+  - '{prefix} &7你可能想要:'
+  - '{prefix} &f{similar}'
+command-incorrect-sender: '{prefix} &7指令 &f{name} &7只能由 &f玩家 &7执行'

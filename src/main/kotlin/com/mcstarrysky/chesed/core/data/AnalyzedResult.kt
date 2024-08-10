@@ -1,10 +1,10 @@
 package com.mcstarrysky.chesed.core.data
 
-import com.mcstarrysky.aiyatsbus.module.ingame.ui.internal.function.singletons
-import com.mcstarrysky.aiyatsbus.module.ingame.ui.internal.function.variable
 import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.core.compat.Compat
 import com.mcstarrysky.chesed.core.economy.Economy
+import com.mcstarrysky.chesed.library.parrotx.function.singletons
+import com.mcstarrysky.chesed.library.parrotx.function.variable
 import com.mcstarrysky.chesed.util.calculate
 import com.mcstarrysky.chesed.util.sendLang
 import org.bukkit.enchantments.Enchantment
@@ -102,6 +102,7 @@ class AnalyzedResult(
         }
         separation.player.giveItem(resultItem)
         separation.player.giveItem(resultBook)
+        separation.player.sendLang("separate-cost", Compat.inst().getDisplayName(enchantment, separation.player))
         return true
     }
 

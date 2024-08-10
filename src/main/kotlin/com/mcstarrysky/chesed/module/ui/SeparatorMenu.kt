@@ -38,7 +38,8 @@ import taboolib.platform.util.modifyLore
 object SeparatorMenu {
 
     @Config("ui/separator.yml", autoReload = true)
-    private lateinit var source: Configuration
+    lateinit var source: Configuration
+        private set
     private lateinit var config: MenuConfiguration
 
     @Awake(LifeCycle.ENABLE)

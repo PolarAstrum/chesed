@@ -3,7 +3,7 @@ package com.mcstarrysky.chesed.core.economy
 import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.core.data.AnalyzedResult
 import com.mcstarrysky.chesed.util.calculate
-import com.mcstarrysky.chesed.util.getLang
+import com.mcstarrysky.chesed.util.asLang
 import org.bukkit.entity.Player
 import java.util.LinkedList
 
@@ -37,7 +37,7 @@ interface Economy {
      * 向玩家展示的经济系统名称
      */
     fun display(player: Player): String {
-        return player.getLang("economy-$id")
+        return player.asLang("economy-$id")
     }
 
     /**

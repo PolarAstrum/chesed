@@ -10,23 +10,24 @@ import com.mcstarrysky.chesed.library.parrotx.feature.util.MenuFunctionBuilder
 import com.mcstarrysky.chesed.library.parrotx.function.singleton
 import com.mcstarrysky.chesed.library.parrotx.function.variable
 import com.mcstarrysky.chesed.library.parrotx.function.variables
-import com.mcstarrysky.chesed.util.EMPTY_ITEM
-import com.mcstarrysky.chesed.util.get
-import com.mcstarrysky.chesed.util.sendLang
-import com.mcstarrysky.chesed.util.setPlayerBagItem
+import com.mcstarrysky.chesed.util.*
 import org.bukkit.Material
 import org.bukkit.entity.Player
+import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
 import taboolib.common.util.replaceWithOrder
 import taboolib.module.chat.colored
-import taboolib.module.chat.component
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
 import taboolib.module.ui.openMenu
 import taboolib.module.ui.type.PageableChest
 import taboolib.module.ui.type.impl.ChestImpl
+import taboolib.module.ui.type.impl.PageableChestImpl
+import taboolib.module.ui.virtual.VirtualInventory
+import taboolib.module.ui.virtual.inject
+import taboolib.module.ui.virtual.openVirtualInventory
 import taboolib.platform.util.giveItem
 import taboolib.platform.util.modifyLore
 
@@ -59,7 +60,9 @@ object SeparatorMenu {
         lastMenu?.isSkipCloseCallbackOnUpdateTitle = true
 
         val analyzed = separation?.analyze()
-        player.openMenu<PageableChest<AnalyzedResult>>((config.title().component().buildColored().toLegacyText())) {
+        player.openMenu<PageableChest<AnalyzedResult>>((config.title().buildToLegacyText())) {
+            this as PageableChestImpl<AnalyzedResult>
+
             if (ChesedSettings.Menu.virtualize) {
                 virtualize()
             }
@@ -74,7 +77,7 @@ object SeparatorMenu {
             elements { analyzed ?: emptyList() }
 
             onBuild(async = true) { _, inventory ->
-                shape.all("separator:enchantment", "separator:gem") { slot, index, item, _ ->
+                shape.all("separator:enchantment", "separator:gem", "Previous", "Next", "NoPrevious", "NoNext") { slot, index, item, _ ->
                     inventory.setItem(slot, item(slot, index) {
                         this += "separation" to separation
                     })
@@ -94,6 +97,8 @@ object SeparatorMenu {
                     this += "enchant" to ench
                 }
             }
+
+            val maximumGems = shape["separator:gem"].size
 
             shape["separator:gem"].forEachIndexed { index, slot ->
                 val gem = gems.getOrNull(index)
@@ -118,10 +123,11 @@ object SeparatorMenu {
                         this += "separation" to separation
                     }
                 } else if (event.rawSlot in playerInvRange) {
-                    val item = (event.currentItem ?: return@onClick).clone()
+                    val item = (event.currentItem ?: return@onClick).clone().also { it.amount = 1 }
                     val gemId = item.itemMeta?.get(ChesedSettings.Gem.nbt, PersistentDataType.STRING)
                     val gem = gemId.let { Gem.registeredGems.firstOrNull { it.id == gemId } }
                     if (gem != null) {
+                        if (gems.size == maximumGems) return@onClick
                         event.setPlayerBagItem(event.currentItem!!.also { it.amount -= 1 })
                         val newGems = gems.toMutableList().also { it += gem }
                         val newSeparation =
@@ -135,6 +141,31 @@ object SeparatorMenu {
                         openMenu(player, newSeparation, gems, this as ChestImpl)
                     }
                 }
+            }
+
+            shape["Previous"].first().let { slot ->
+                setPreviousPage0(slot) { it, hasPreviousPage ->
+                    if (hasPreviousPage) {
+                        templates("Previous", slot, it)
+                    } else {
+                        templates("NoPrevious", slot, it)
+                    }
+                }
+            }
+
+            shape["Next"].first().let { slot ->
+                setNextPage0(slot) { it, hasNextPage ->
+                    if (hasNextPage) {
+                        templates("Next", slot, it)
+                    } else {
+                        templates("NoNext", slot, it)
+                    }
+                }
+            }
+
+            onPageChange {
+                isUpdateTitle = false
+                isSkipCloseCallbackOnUpdateTitle = false
             }
 
             onClose {
@@ -167,7 +198,7 @@ object SeparatorMenu {
         onClick { (_, _, menu, event, args) ->
             val result = args["enchant"] as AnalyzedResult
             val permission = ChesedSettings.permission
-            if (permission.isNotEmpty() && event.clicker.hasPermission(permission)) {
+            if (permission.isEmpty() || event.clicker.hasPermission(permission)) {
                 if (result.doSeparate()) {
                     openMenu(event.clicker, lastMenu = menu as ChestImpl)
                 }
@@ -213,11 +244,11 @@ object SeparatorMenu {
                     }
                 }.variables {
                     when (it) {
-                        "header" -> (extra["header"] as List<String>).singleton(
+                        "header" -> (extra["header"] as List<String>).buildToLegacyText().singleton(
                             "amount", separation.analyzedAmount.toString()
                         )
 
-                        "gems-header" -> (extra["gems-header"] as List<String>).variable(
+                        "gems-header" -> (extra["gems-header"] as List<String>).buildToLegacyText().variable(
                             "gem",
                             separation.gems.map { gem ->
                                 val type = when {
@@ -231,7 +262,7 @@ object SeparatorMenu {
                                 extra["gems"].toString().replaceWithOrder(gem.id to "id", type to "effect")
                             })
 
-                        "privilege-header" -> (extra["privilege-header"] as List<String>).variable(
+                        "privilege-header" -> (extra["privilege-header"] as List<String>).buildToLegacyText().variable(
                             "privilege",
                             mutableListOf<String>().also { privileges ->
                                 if (separation.usingAnalyzeAmount) {
@@ -251,6 +282,49 @@ object SeparatorMenu {
                         else -> listOf(it)
                     }
                 }.colored()
+            }
+        }
+    }
+
+    private fun PageableChestImpl<*>.setNextPage0(slot: Int, callback: (page: Int, hasNextPage: Boolean) -> ItemStack) {
+        // 设置物品
+        set(slot) { callback(page, hasNextPage()) }
+        // 点击事件
+        onClick(slot) {
+            if (hasNextPage()) {
+                page++
+                // 刷新页面
+                isUpdateTitle = true
+                isSkipCloseCallbackOnUpdateTitle = true
+                if (virtualized) {
+                    viewer.openVirtualInventory(build() as VirtualInventory).inject(this)
+                } else {
+                    viewer.openInventory(build())
+                }
+                pageChangeCallback(viewer)
+            }
+        }
+    }
+
+    /**
+     * 设置上一页按钮
+     */
+    private fun PageableChestImpl<*>.setPreviousPage0(slot: Int, callback: (page: Int, hasPreviousPage: Boolean) -> ItemStack) {
+        // 设置物品
+        set(slot) { callback(page, hasPreviousPage()) }
+        // 点击事件
+        onClick(slot) {
+            if (hasPreviousPage()) {
+                page--
+                // 刷新页面
+                isUpdateTitle = true
+                isSkipCloseCallbackOnUpdateTitle = true
+                if (virtualized) {
+                    viewer.openVirtualInventory(build() as VirtualInventory).inject(this)
+                } else {
+                    viewer.openInventory(build())
+                }
+                pageChangeCallback(viewer)
             }
         }
     }

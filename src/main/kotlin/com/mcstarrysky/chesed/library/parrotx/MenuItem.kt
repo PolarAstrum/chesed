@@ -10,10 +10,10 @@ import com.mcstarrysky.chesed.library.parrotx.data.ActionContext
 import com.mcstarrysky.chesed.library.parrotx.data.BuildContext
 import com.mcstarrysky.chesed.library.parrotx.feature.FunctionalFeature
 import com.mcstarrysky.chesed.library.parrotx.registry.MenuFeatures
+import com.mcstarrysky.chesed.util.buildToLegacyText
 import taboolib.common.platform.function.warning
 import taboolib.library.configuration.ConfigurationSection
 import taboolib.library.xseries.XItemStack
-import taboolib.module.chat.component
 import taboolib.module.ui.ClickEvent
 import taboolib.module.ui.Menu
 import taboolib.platform.util.isAir
@@ -71,8 +71,8 @@ class MenuItem(
                             return@let item
                         }
                         item.modifyMeta<ItemMeta> {
-                            setDisplayName(displayName.component().buildColored().toLegacyText())
-                            lore = lore?.map { it.component().buildColored().toLegacyText() }
+                            setDisplayName(displayName.buildToLegacyText())
+                            lore = lore?.buildToLegacyText()
                             // displayName(displayName.component().buildColored().tabooToAdventure().decoration(TextDecoration.ITALIC, false))
                             // lore(lore?.map { it.component().buildColored().tabooToAdventure().decoration(TextDecoration.ITALIC, false) })
                         }

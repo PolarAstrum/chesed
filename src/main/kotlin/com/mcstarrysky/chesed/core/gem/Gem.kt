@@ -1,6 +1,7 @@
 package com.mcstarrysky.chesed.core.gem
 
 import com.mcstarrysky.chesed.ChesedSettings
+import com.mcstarrysky.chesed.util.buildToLegacyText
 import com.mcstarrysky.chesed.util.set
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.ItemMeta
@@ -10,7 +11,6 @@ import taboolib.common.platform.Awake
 import taboolib.library.configuration.ConfigurationSection
 import taboolib.library.xseries.getItemStack
 import taboolib.module.chat.colored
-import taboolib.module.chat.component
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
 import taboolib.platform.util.buildItem
@@ -29,8 +29,8 @@ data class Gem(
     private val root: ConfigurationSection,
     val id: String = root.name,
     val item: ItemStack = buildItem(root.getItemStack("item") ?: error("Item is not configured")) {
-        name = (name ?: "").component().buildColored().toLegacyText()
-        val formattedLore = lore.map { it.component().buildColored().toLegacyText() }
+        name = (name ?: "").buildToLegacyText()
+        val formattedLore = lore.buildToLegacyText()
         lore.clear()
         lore += formattedLore
         colored()

@@ -5,8 +5,10 @@ import com.mcstarrysky.chesed.core.compat.Compat
 import com.mcstarrysky.chesed.core.economy.Economy
 import com.mcstarrysky.chesed.library.parrotx.function.singletons
 import com.mcstarrysky.chesed.library.parrotx.function.variable
+import com.mcstarrysky.chesed.util.buildToLegacyText
 import com.mcstarrysky.chesed.util.calculate
 import com.mcstarrysky.chesed.util.sendLang
+import org.bukkit.Material
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.ItemMeta
@@ -103,7 +105,7 @@ class AnalyzedResult(
         }
         separation.player.giveItem(resultItem)
         separation.player.giveItem(resultBook)
-        separation.player.sendLang("separate-cost", Compat.getDisplayName(enchantment, separation.player))
+        separation.player.sendLang("separate-cost", Compat.getDisplayName(enchantment, separation.player) to "enchant")
         return true
     }
 
@@ -113,18 +115,25 @@ class AnalyzedResult(
     @Suppress("UNCHECKED_CAST")
     fun generateIcon(icon: ItemStack, extra: Map<String, Any?>): ItemStack {
         return icon.clone().also {
+            // 不在黑名单且被分析了
             if (!blacklist && analyzed) {
                 it.variable("cost", cost.map {
-                    extra["cost"].toString()
+                    extra["cost"].toString().buildToLegacyText()
                         .replaceWithOrder(it.key.display(separation.player) to "economy", it.value to "value")
                 })
             } else {
+                // 在黑名单或者没被分析
+                if (blacklist) {
+                    it.type = Material.valueOf(extra["blacklist-material"].toString())
+                } else {
+                    it.type = Material.valueOf(extra["not-analyzed-material"].toString())
+                }
                 it.modifyLore {
                     clear()
                     if (blacklist) {
-                        addAll(extra["blacklist"] as List<String>)
-                    } else if (!analyzed) {
-                        addAll(extra["not-analyzed"] as List<String>)
+                        addAll((extra["blacklist"] as List<String>).buildToLegacyText())
+                    } else {
+                        addAll((extra["not-analyzed"] as List<String>).buildToLegacyText())
                     }
                 }
             }

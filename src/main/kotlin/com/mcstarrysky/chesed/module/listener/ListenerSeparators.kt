@@ -21,7 +21,6 @@ object ListenerSeparators {
     fun e(e: PlayerInteractEvent) {
         if (!e.hasBlock()) return
         if (!e.isRightClickBlock()) return
-        if (!e.isMainhand()) return
         if (e.clickedBlock!!.location.serializeToString() in ChesedSettings.separators) {
             e.isCancelled = true
             SeparatorMenu.openMenu(e.player)

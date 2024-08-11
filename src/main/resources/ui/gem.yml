@@ -22,8 +22,8 @@ templates:
       - ==: Functional
         keyword: "gem:gem"
         lore:
-          - "&7"
-          - "&8| &7点击获得该道具"
+          - ''
+          - "&e单击获得该道具"
 
   'p':
     material: ARROW

@@ -6,34 +6,34 @@
 title: "附魔祛除台"
 
 shape:
-  - '====#===='
-  - '=m=BBB=i='
-  - '=M=BBB==='
   - '========='
+  - '=m==#BBB='
+  - '=M===BBB='
+  - '====i===='
   - '=TTTTTTT='
-  - '=TTTTTTT='
+  - '===p=n==='
 
 templates:
   '=':
     material: BLACK_STAINED_GLASS_PANE
-    name: "&7"
+    name: '&7'
 
   '#':
     material: PLAYER_HEAD
-    name: "&b辅助道具摆放处"
+    name: '&{#5cb3cc}辅助道具摆放处' # 碧青
     lore:
-      - '&8| &7点击背包内的物品即可上传到此'
-      - '&8| &7上传完毕后下方卸魔信息会发生更改'
+      - '&7点击背包内的道具即可上传到此'
+      - '&7上传完毕后下方卸魔信息会发生更改'
     feature:
       - ==: Head
         texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzBjZjc0ZTI2MzhiYTVhZDMyMjM3YTM3YjFkNzZhYTEyM2QxODU0NmU3ZWI5YTZiOTk2MWU0YmYxYzNhOTE5In19fQ=="
 
   'm':
     material: PLAYER_HEAD
-    name: "&b装备摆放处"
+    name: '&{#5dbe8a}装备摆放处' # 蔻梢绿
     lore:
-      - '&8| &7点击背包内的装备即可上传到此'
-      - '&8| &7上传完毕后下方会出现可分离的附魔'
+      - '&7点击背包内的装备即可上传到此'
+      - '&7上传完毕后下方会出现可分离的附魔'
     feature:
       - ==: Head
         texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTBkZmM4YTM1NjNiZjk5NmY1YzFiNzRiMGIwMTViMmNjZWIyZDA0Zjk0YmJjZGFmYjIyOTlkOGE1OTc5ZmFjMSJ9fX0="
@@ -44,15 +44,15 @@ templates:
       - ==: Functional
         keyword: "separator:item"
         lore:
-          - "&7"
-          - "&8| &7点击返还该装备"
+          - ''
+          - "&e单击返还该装备"
 
   'i':
     material: PLAYER_HEAD
-    name: "&6卸魔信息"
+    name: "&{#fbcd31}卸魔信息" # 大豆黄
     lore:
-      - "&8| &7您尚未上传装备与辅助道具"
-      - "&8| &7上传后此处会显示卸魔信息"
+      - "&7您尚未上传装备与辅助道具"
+      - "&7上传后此处会显示卸魔信息"
     feature:
       - ==: Head
         texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDc5ZWY3YjdlYTIxM2Q1YTM0N2M1NjE0MDk1NjY5Y2Y4Y2UwZTFjZGEwZjk2NjM3NzU4ZGI3ZDUzM2EyZGQ1NiJ9fX0="
@@ -63,11 +63,11 @@ templates:
           - "{gems-header}"
           - "{privilege-header}"
         header:
-          - "&8| &7本次解析附魔数量: &e{amount}"
+          - "&7本次解析附魔数量: &e{amount}"
         gems-header:
-          - "&8"
-          - "&8| &7辅助道具:"
-          - "    &7|- &b{gem}"
+          - ""
+          - "&7辅助道具:"
+          - "&7- &b{gem}"
         gems: "&b{id} &e{effect}"
         effect-extra: "解析词条+{extra}"
         effect-full: "卸魔等级保留"
@@ -76,8 +76,8 @@ templates:
         effect-unknown: "未知"
         privilege-header:
           - "&8"
-          - "&8| &7特权加成:"
-          - "    &7|- &a{privilege}"
+          - "&7特权加成:"
+          - "&7- &a{privilege}"
         privilege-extra: "解析数量增加"
         privilege-keep-level: "等级保留"
         privilege-discount: "价格减免"
@@ -88,21 +88,25 @@ templates:
     material: ENCHANTED_BOOK
     name: "&e附魔书"
     lore:
-      - "&8| &7附魔: {name}"
-      - "&8| &7分离后等级: &a{afterLevel}级"
+      - "&7附魔: &f{name}"
+      - "&7分离后等级: &a{afterLevel}级"
       - "&7"
-      - "&8| &7额外花费:"
-      - "&8|   {cost}"
+      - "&7额外花费:"
+      - "&7- {cost}"
     feature:
       - ==: Functional
         keyword: "separator:enchantment"
         cost: "&f{economy}&7: {value}"
+        blacklist-material: BARRIER
         blacklist:
-          - "&8| &7附魔: {name}"
-          - "&8| &c该附魔无法分离"
+          - "&7附魔: {name}"
+          - "&7"
+          - "&{#f2481b}该附魔无法分离"
+        not-analyzed-material: BARRIER
         not-analyzed:
-          - "&8| &7附魔: {name}"
-          - "&8| &c未解析, 无法分离"
+          - "&7附魔: {name}"
+          - "&7"
+          - "&{#f2481b}未解析, 无法分离"
 
   'B':
     material: AIR
@@ -111,4 +115,24 @@ templates:
         keyword: "separator:gem"
         lore:
           - "&7"
-          - "&8| &7点击返还该道具"
+          - "&e单击返还该道具"
+
+  'p':
+    material: ARROW
+    name: "&f上一页"
+    feature: Previous
+
+  'P':
+    material: FEATHER
+    name: "&f没有上一页"
+    feature: NoPrevious
+
+  'n':
+    material: ARROW
+    name: "&f下一页"
+    feature: Next
+
+  'N':
+    material: FEATHER
+    name: "&f没有下一页"
+    feature: NoNext

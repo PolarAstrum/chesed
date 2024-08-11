@@ -6,10 +6,10 @@ import com.mcstarrysky.chesed.library.parrotx.MenuComponent
 import com.mcstarrysky.chesed.library.parrotx.config.MenuConfiguration
 import com.mcstarrysky.chesed.library.parrotx.feature.util.MenuFunctionBuilder
 import com.mcstarrysky.chesed.util.EMPTY_ITEM
+import com.mcstarrysky.chesed.util.buildToLegacyText
 import org.bukkit.entity.Player
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
-import taboolib.module.chat.component
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
 import taboolib.module.ui.openMenu
@@ -40,7 +40,7 @@ object GemMenu {
     }
 
     fun openMenu(player: Player) {
-        player.openMenu<PageableChest<Gem>>(config.title().component().buildColored().toLegacyText()) {
+        player.openMenu<PageableChest<Gem>>(config.title().buildToLegacyText()) {
             if (ChesedSettings.Menu.virtualize) {
                 virtualize()
             }

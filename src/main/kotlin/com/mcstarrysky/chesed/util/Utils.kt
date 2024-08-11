@@ -6,6 +6,7 @@ import org.bukkit.command.CommandSender
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
+import taboolib.module.chat.component
 import taboolib.module.nms.LocaleI18n
 import taboolib.module.nms.getLocaleFile
 import taboolib.module.ui.ClickEvent
@@ -25,7 +26,7 @@ import taboolib.platform.util.sendLang
 val EMPTY_ITEM = ItemStack(Material.AIR)
 
 fun Location.serializeToString(): String {
-    return "${world?.name}~$x,$y,$z"
+    return "${world?.name}~$blockX,$blockY,$blockZ"
 }
 
 fun CommandSender.sendLang(key: String, vararg args: Any) {
@@ -43,6 +44,10 @@ fun CommandSender.asLangOrNull(key: String, vararg args: Any): String? {
 fun CommandSender.asLangList(key: String, vararg args: Any): List<String> {
     return asLangTextList(key, *args, asLangTextOrNull("prefix") to "prefix")
 }
+
+fun String.buildToLegacyText(): String = component().buildColored().toLegacyText()
+
+fun List<String>.buildToLegacyText(): List<String> = map { it.buildToLegacyText() }
 
 /**
  * 获取附魔的译名

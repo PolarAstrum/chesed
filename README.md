@@ -1,19 +1,5 @@
-# TabooLib SDK
+# Chesed
+适用于 Spigot / Paper 的附魔分离插件，支持多个更多附魔插件或原版附魔。
 
-## 构建发行版本
-
-发行版本用于正常使用, 不含 TabooLib 本体。
-
-```
-./gradlew build
-```
-
-## 构建开发版本
-
-开发版本包含 TabooLib 本体, 用于开发者使用, 但不可运行。
-
-```
-./gradlew taboolibBuildApi -PDeleteCode
-```
-
-> 参数 -PDeleteCode 表示移除所有逻辑代码以减少体积。
+# Snapshot
+![2024-08-11_15.38.41.png](https://s2.loli.net/2024/08/11/4uTN7Ul5CpFW3bZ.png)

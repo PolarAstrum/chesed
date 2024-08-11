@@ -19,6 +19,7 @@ import taboolib.platform.util.buildItem
 import taboolib.platform.util.giveItem
 import taboolib.platform.util.modifyLore
 import taboolib.platform.util.modifyMeta
+import kotlin.math.max
 
 /**
  * Chesed
@@ -61,7 +62,7 @@ class AnalyzedResult(
         val keepLevelPrivilege = separation.player.hasPermission(ChesedSettings.Privilege.keepLevel)
         if (!separation.usingKeepLevelPrivilege && keepLevelPrivilege) separation.usingKeepLevelPrivilege = true
         keepLevel = separation.gems.any { it.full } || keepLevelPrivilege
-        resultLevel = if (keepLevel) level else ChesedSettings.DeEnchant.level.calculate(level to "level").toInt()
+        resultLevel = if (keepLevel) level else max(1, ChesedSettings.DeEnchant.level.calculate(level to "level").toInt())
         // 提前计算卸魔后的装备结果和卸魔出来的附魔书
         resultItem = separation.originItem.clone().modifyMeta<ItemMeta> {
             removeEnchant(enchantment)

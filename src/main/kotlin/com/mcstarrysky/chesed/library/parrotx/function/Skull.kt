@@ -2,7 +2,8 @@ package com.mcstarrysky.chesed.library.parrotx.function
 
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.SkullMeta
-import taboolib.library.xseries.XSkull
+import taboolib.library.xseries.profiles.builder.XSkull
+import taboolib.library.xseries.profiles.objects.Profileable
 import taboolib.platform.util.modifyMeta
 
 /**
@@ -14,6 +15,6 @@ import taboolib.platform.util.modifyMeta
  */
 infix fun ItemStack.textured(headBase64: String): ItemStack {
     return modifyMeta<SkullMeta> {
-        XSkull.applySkin(this, headBase64)
+        XSkull.of(this).profile(Profileable.detect(headBase64)).lenient().apply()
     }
 }

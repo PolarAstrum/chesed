@@ -23,12 +23,30 @@ taboolib {
     }
     env {
         // 安装模块
-        install(CHAT, CONFIGURATION, LANG, BUKKIT_ALL, UI, NMS, NMS_UTIL, METRICS)
+        // install(CHAT, CONFIGURATION, LANG, BUKKIT_ALL, UI, NMS, NMS_UTIL, METRICS)
+        install(
+            "minecraft-chat",
+            "basic-configuration",
+            "minecraft-i18n",
+            "bukkit-hook",
+            "bukkit-util",
+            "bukkit-xseries",
+            "bukkit-xseries-item",
+            "bukkit-xseries-skull",
+            "bukkit-ui",
+            "nms",
+            "minecraft-metrics",
+            "platform-bukkit"
+        )
+        repoTabooLib = "http://47.122.66.220:8081/repository/releases/"
     }
-    version { taboolib = "6.1.2-beta10" }
+    version { taboolib = "6.2.0-beta4-dev" }
 }
 
 repositories {
+    maven("http://47.122.66.220:8081/repository/releases/") {
+        isAllowInsecureProtocol = true
+    }
     mavenCentral()
     maven("https://repo.auxilor.io/repository/maven-public/")
     maven("https://repo.rosewooddev.io/repository/public/")

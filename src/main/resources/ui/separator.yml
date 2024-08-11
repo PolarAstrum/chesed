@@ -10,8 +10,8 @@ shape:
   - '=m==#BBB='
   - '=M===BBB='
   - '====i===='
-  - '=TTTTTTT='
-  - '===p=n==='
+  - '=TTTTTpn='
+  - '========='
 
 templates:
   '=':
@@ -26,7 +26,7 @@ templates:
       - '&7上传完毕后下方卸魔信息会发生更改'
 
   'm':
-    material: GRINDSTONE
+    material: FURNACE_MINECART
     name: '&{#5dbe8a}装备摆放处' # 蔻梢绿
     lore:
       - '&7点击背包内的装备即可上传到此'

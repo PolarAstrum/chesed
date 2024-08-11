@@ -18,7 +18,8 @@ Settings:
     nbt: "chesed_gem"
   # 插件菜单设定
   menu:
-    # 是否使用虚拟化, 也就是发包界面
+    # 是否使用虚拟化, 也就是发包界面, 默认为 false 也就是关闭
+    # 1.20.5 及以上版本不支持虚拟化界面, 开了也没用
     virtualize: false
   # 解析规则
   rule:

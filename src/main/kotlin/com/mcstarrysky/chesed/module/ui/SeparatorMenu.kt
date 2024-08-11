@@ -21,6 +21,7 @@ import taboolib.common.util.replaceWithOrder
 import taboolib.module.chat.colored
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
+import taboolib.module.nms.MinecraftVersion
 import taboolib.module.ui.openMenu
 import taboolib.module.ui.type.PageableChest
 import taboolib.module.ui.type.impl.ChestImpl
@@ -63,7 +64,7 @@ object SeparatorMenu {
         player.openMenu<PageableChest<AnalyzedResult>>((config.title().buildToLegacyText())) {
             this as PageableChestImpl<AnalyzedResult>
 
-            if (ChesedSettings.Menu.virtualize) {
+            if (ChesedSettings.Menu.virtualize && MinecraftVersion.majorLegacy > 12004) {
                 virtualize()
             }
 

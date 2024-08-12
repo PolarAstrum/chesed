@@ -4,7 +4,6 @@ import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.core.compat.Compat
 import com.willfp.ecoenchants.EcoEnchantsPlugin
 import com.willfp.ecoenchants.display.getFormattedName
-import com.willfp.ecoenchants.enchant.EcoEnchants
 import com.willfp.ecoenchants.enchant.wrap
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
@@ -45,7 +44,7 @@ object EcoEnchantsCompat : Compat {
         val sortedEnchants = enchants.keys
             .sortedWith(compareBy { enchant ->
                 // 计算基于附魔稀有度的稀有度索引
-                val rarity = EcoEnchants.getByID(enchant.key.key)!!.enchantmentRarity.id
+                val rarity = enchant.wrap().enchantmentRarity.id
                 val rarityIndex = plugin.configYml.getStrings("display.sort.rarity-order").indexOf(rarity) * 100000
 
                 // 如果启用了等级排序，计算相应的等级值

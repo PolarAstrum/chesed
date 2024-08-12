@@ -1,4 +1,3 @@
-import io.izzel.taboolib.gradle.*
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
@@ -38,13 +37,13 @@ taboolib {
             "minecraft-metrics",
             "platform-bukkit"
         )
-        repoTabooLib = "http://47.122.66.220:8081/repository/releases/"
+        repoTabooLib = "http://mcstarrysky.com:8081/repository/releases/"
     }
     version { taboolib = "6.2.0-beta4-dev" }
 }
 
 repositories {
-    maven("http://47.122.66.220:8081/repository/releases/") {
+    maven("http://mcstarrysky.com:8081/repository/releases/") {
         isAllowInsecureProtocol = true
     }
     mavenCentral()

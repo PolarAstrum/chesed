@@ -36,10 +36,10 @@ object ChesedCommand {
         createTabooLegacyHelper()
     }
 
-    @CommandBody(permission = "chesed.command.gem")
+    @CommandBody(permission = "chesed.command.gem", aliases = ["gui"])
     val gem = gemSubCommand
 
-    @CommandBody(permission = "chesed.command.menu")
+    @CommandBody(permission = "chesed.command.menu", aliases = ["deenchant"])
     val menu = menuSubCommand
 
     @CommandBody(permission = "chesed.command.migrate")

@@ -6,6 +6,7 @@ import com.mcstarrysky.chesed.util.calculate
 import com.mcstarrysky.chesed.util.asLang
 import org.bukkit.entity.Player
 import java.util.LinkedList
+import kotlin.math.max
 
 /**
  * Chesed
@@ -65,7 +66,8 @@ interface Economy {
                 baseCost = expr.calculate(baseCost to "value")
             }
         }
-        return baseCost
+        // 修正花费
+        return max(0.0, baseCost)
     }
 
     companion object {

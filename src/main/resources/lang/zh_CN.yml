@@ -24,7 +24,7 @@ economy-player-points: '点券'
 
 command-helper:
   - '&7'
-  - '  [Chesed](b;c=#8cc269;h=&7Chesed 附魔祛除插件) &f[{pluginVersion}](h=&7插件版本: &2{pluginVersion}<br>&7游戏版本: &b{minecraftVersion})'
+  - '  [Chesed](b;c=#8cc269;h=&7Chesed 附魔祛除插件) &7v{pluginVersion}'
   - '&7'
   - '  &7命令: [&f/chesed &8\[...\]](h=&f/chesed &8\[...\];suggest=/chesed )'
   - '  &7参数:'

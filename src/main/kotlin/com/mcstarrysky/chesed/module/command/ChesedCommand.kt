@@ -20,7 +20,6 @@ import taboolib.common.platform.function.adaptCommandSender
 import taboolib.common.platform.function.pluginVersion
 import taboolib.common.util.Strings
 import taboolib.module.chat.component
-import taboolib.module.nms.MinecraftVersion
 
 /**
  * Chesed
@@ -68,8 +67,7 @@ fun CommandComponent.createTabooLegacyHelper() {
 
         sender.asLangList(
             "command-helper",
-            pluginVersion to "pluginVersion",
-            MinecraftVersion.minecraftVersion to "minecraftVersion"
+            pluginVersion to "pluginVersion"
         ).variable("subCommands", text).forEach { it.component().buildColored().sendTo(adaptCommandSender(sender)) }
     }
 
@@ -97,8 +95,8 @@ fun CommandComponent.createTabooLegacyHelper() {
                         val similar = children.filterIsInstance<CommandComponentLiteral>()
                             .filterNot { it.hidden }
                             .filter { sender.hasPermission(it.permission) }
-                            .maxByOrNull { Strings.similarDegree(name, it.aliases[0]) }!!
-                            .aliases[0]
+                            .maxByOrNull { Strings.similarDegree(name, it.aliases[0]) }
+                            ?.aliases?.get(0) ?: return@incorrectCommand
                         sender.sendLang("command-argument-unknown", name to "name", similar to "similar")
                     }
                 }

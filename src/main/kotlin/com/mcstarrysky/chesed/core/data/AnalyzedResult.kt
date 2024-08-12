@@ -56,13 +56,18 @@ class AnalyzedResult(
                 successfulRate = expr.calculate(successfulRate to "value")
             }
         }
+        // 修正成功率
+        successfulRate = max(0.0, successfulRate)
+
         // 计算花费
         cost = Economy.registeredEconomy.associateWith { it.calculateCost(this) }
+
         // 计算卸魔后等级
         val keepLevelPrivilege = separation.player.hasPermission(ChesedSettings.Privilege.keepLevel)
         if (!separation.usingKeepLevelPrivilege && keepLevelPrivilege) separation.usingKeepLevelPrivilege = true
         keepLevel = separation.gems.any { it.full } || keepLevelPrivilege
-        resultLevel = if (keepLevel) level else max(1, ChesedSettings.DeEnchant.level.calculate(level to "level").toInt())
+        resultLevel = if (keepLevel) level else max(1, ChesedSettings.DeEnchant.level.calculate(level to "level").toInt()) // 修正等级
+
         // 提前计算卸魔后的装备结果和卸魔出来的附魔书
         resultItem = separation.originItem.clone().modifyMeta<ItemMeta> {
             removeEnchant(enchantment)

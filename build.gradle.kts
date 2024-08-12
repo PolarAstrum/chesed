@@ -39,7 +39,7 @@ taboolib {
         )
         repoTabooLib = "http://mcstarrysky.com:8081/repository/releases/"
     }
-    version { taboolib = "6.2.0-beta4-dev" }
+    version { taboolib = "6.2.0-beta5-dev" }
 }
 
 repositories {
@@ -54,6 +54,7 @@ repositories {
 dependencies {
     compileOnly("ink.ptms.core:v11605:11605")
     compileOnly("ink.ptms.core:v12004:12004:mapped")
+    compileOnly("ink.ptms.core:v12101:12101:mapped")
     compileOnly(kotlin("stdlib"))
     compileOnly(fileTree("libs"))
     compileOnly("public:NereusOpus:minimize")

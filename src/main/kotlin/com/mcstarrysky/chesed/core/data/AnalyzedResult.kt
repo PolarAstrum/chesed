@@ -90,11 +90,6 @@ class AnalyzedResult(
             separation.player.sendLang("separate-not-analyzed")
             return false
         }
-        if (!random(successfulRate)) {
-            separation.player.sendLang("separate-fail")
-            separation.player.giveItem(separation.originItem)
-            return true
-        }
         var successFlag = true
         cost.filter { it.key.getBalance(separation.player) < it.value }.forEach { (economy, value) ->
             if (successFlag) successFlag = false
@@ -108,6 +103,11 @@ class AnalyzedResult(
         if (!successFlag) return false
         cost.forEach { (economy, cost) ->
             economy.withdrawBalance(separation.player, cost)
+        }
+        if (!random(successfulRate)) {
+            separation.player.sendLang("separate-fail")
+            separation.player.giveItem(separation.originItem)
+            return true
         }
         separation.player.giveItem(resultItem)
         separation.player.giveItem(resultBook)

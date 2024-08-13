@@ -1,6 +1,6 @@
 
 
-#         Powered by TabooLib 6.1         #
+#         Powered by TabooLib 6.2         #
 
 
 解析词条增幅器I:
@@ -73,7 +73,7 @@
     lore:
       - "&7在卸魔台内使用此道具"
       - "&7使该次解析的成功率 &a+5%"
-  discount: "{value}*1.05"
+  success-rate: "{value}*1.05"
 
 成功率增幅器II:
   item:
@@ -82,7 +82,7 @@
     lore:
       - "&7在卸魔台内使用此道具"
       - "&7使该次解析的成功率 &a+8%"
-  discount: "{value}*1.08"
+  success-rate: "{value}*1.08"
 
 成功率增幅器III:
   item:
@@ -91,4 +91,4 @@
     lore:
       - "&7在卸魔台内使用此道具"
       - "&7使该次解析的成功率 &a+10%"
-  discount: "{value}*1.1"
+  success-rate: "{value}*1.1"

@@ -1,3 +1,5 @@
+@file:Suppress("UNCHECKED_CAST")
+
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
@@ -19,6 +21,8 @@ taboolib {
             name("NereusOpus").optional(true)
             name("Aiyatsbus").optional(true)
         }
+        (bukkitNodes as MutableMap<Any, Any>) +=
+            "update-info" to "更新给予道具命令, 更新 TabooLib"
     }
     env {
         // 安装模块

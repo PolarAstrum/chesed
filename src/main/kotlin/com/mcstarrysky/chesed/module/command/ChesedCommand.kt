@@ -1,10 +1,7 @@
 package com.mcstarrysky.chesed.module.command
 
 import com.mcstarrysky.chesed.library.parrotx.function.variable
-import com.mcstarrysky.chesed.module.command.subcommand.gemSubCommand
-import com.mcstarrysky.chesed.module.command.subcommand.menuSubCommand
-import com.mcstarrysky.chesed.module.command.subcommand.migrateSubCommand
-import com.mcstarrysky.chesed.module.command.subcommand.reloadSubCommand
+import com.mcstarrysky.chesed.module.command.subcommand.*
 import com.mcstarrysky.chesed.util.asLang
 import com.mcstarrysky.chesed.util.asLangList
 import com.mcstarrysky.chesed.util.asLangOrNull
@@ -38,6 +35,9 @@ object ChesedCommand {
 
     @CommandBody(permission = "chesed.command.gem", aliases = ["gui"])
     val gem = gemSubCommand
+
+    @CommandBody(permission = "chesed.command.give")
+    val give = giveSubCommand
 
     @CommandBody(permission = "chesed.command.menu", aliases = ["deenchant"])
     val menu = menuSubCommand

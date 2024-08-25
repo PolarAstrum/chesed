@@ -10,6 +10,10 @@ plugin-migrate-exception: '{prefix} &f迁移黑名单功能需要插件 NereusOp
 plugin-migrate-missing: '{prefix} &f未找到数据文件 {0}, 跳过迁移!'
 plugin-migrate: '{prefix} &f已成功从 EnchantSeparator 迁移配置数据 &8({0} ms)'
 
+command-give-other: '{prefix} &f已给予玩家 {0} {1} 个辅助道具 {2}!'
+command-give-receive: '{prefix} &f收到了 {0} 个辅助道具 {1}!'
+command-give-self: '{prefix} &f已给予自身 {0} 个辅助道具 {1}!'
+
 # 带前缀的则为提示, 如果不想发, 可以留空
 separate-permission-denied: '{prefix} &f权限不足, 无法使用卸魔功能!'
 separate-not-analyzed: '{prefix} &f该附魔未被解析, 无法卸魔!'

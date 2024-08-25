@@ -22,7 +22,7 @@ taboolib {
             name("Aiyatsbus").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "更新给予道具命令, 更新 TabooLib"
+            "update-info" to "更新给予道具命令, 更新 TabooLib, 关闭强制下载 TabooLib 以提升启动速度"
     }
     env {
         // 安装模块
@@ -41,9 +41,10 @@ taboolib {
             "minecraft-metrics",
             "platform-bukkit"
         )
+        forceDownloadInDev = false
         repoTabooLib = "http://mcstarrysky.com:8081/repository/releases/"
     }
-    version { taboolib = "6.2.0-beta5-dev" }
+    version { taboolib = "6.2.0-beta20-dev" }
 }
 
 repositories {

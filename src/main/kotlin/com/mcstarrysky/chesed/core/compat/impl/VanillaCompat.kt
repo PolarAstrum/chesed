@@ -2,11 +2,11 @@ package com.mcstarrysky.chesed.core.compat.impl
 
 import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.core.compat.Compat
-import com.mcstarrysky.chesed.util.getI18nName
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
+import taboolib.module.nms.getI18nName
 
 /**
  * Chesed

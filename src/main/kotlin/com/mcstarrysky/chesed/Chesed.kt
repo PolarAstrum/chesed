@@ -21,7 +21,6 @@ import taboolib.common.platform.Plugin
 import taboolib.common.platform.function.pluginVersion
 import taboolib.module.lang.Language
 import taboolib.module.metrics.Metrics
-import taboolib.module.nms.MinecraftVersion
 import taboolib.module.ui.virtual.InventoryHandler
 
 /**
@@ -35,7 +34,7 @@ object Chesed : Plugin() {
 
     override fun onEnable() {
         Language.enableSimpleComponent = true
-        if (ChesedSettings.Menu.virtualize && MinecraftVersion.majorLegacy > 12004) {
+        if (ChesedSettings.Menu.virtualize) {
             InventoryHandler.instance
         }
         Metrics(22964, pluginVersion, Platform.BUKKIT)

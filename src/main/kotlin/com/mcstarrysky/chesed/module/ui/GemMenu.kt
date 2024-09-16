@@ -12,7 +12,6 @@ import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
-import taboolib.module.nms.MinecraftVersion
 import taboolib.module.ui.openMenu
 import taboolib.module.ui.type.PageableChest
 import taboolib.platform.util.giveItem
@@ -42,7 +41,7 @@ object GemMenu {
 
     fun openMenu(player: Player) {
         player.openMenu<PageableChest<Gem>>(config.title().buildToLegacyText()) {
-            if (ChesedSettings.Menu.virtualize && MinecraftVersion.majorLegacy > 12004) {
+            if (ChesedSettings.Menu.virtualize) {
                 virtualize()
             }
 

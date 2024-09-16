@@ -24,42 +24,6 @@ fun interface SingleVariableFunction : VariableFunction {
     override fun transfer(name: String): Collection<String>? = replace(name)?.let(::listOf)
 }
 
-@Suppress("MemberVisibilityCanBePrivate")
-class VariableTransformerBuilder(builder: VariableTransformerBuilder.() -> Unit) : VariableFunction {
-
-    private val registered: MutableMap<String, VariableFunction> = mutableMapOf()
-    private var def: VariableFunction = VariableFunction { null }
-
-    init {
-        builder()
-    }
-
-    fun default(func: VariableFunction) {
-        this.def = func
-    }
-
-    infix fun String.multiple(func: VariableFunction) {
-        registered[this] = func
-    }
-
-    infix fun String.multiple(value: Collection<String>?) = this multiple { value }
-
-    infix fun String.single(func: SingleVariableFunction) = this multiple func
-
-    infix fun String.single(value: String?) = this single { value }
-
-    infix fun Enum<*>.multiple(func: VariableFunction) = this.name.lowercase() multiple func
-
-    infix fun Enum<*>.multiple(value: Collection<String>?) = this multiple { value }
-
-    infix fun Enum<*>.single(func: SingleVariableFunction) = this multiple func
-
-    infix fun Enum<*>.single(value: String?) = this single { value }
-
-    override fun transfer(name: String): Collection<String>? = registered[name]?.transfer(name) ?: def.transfer(name)
-
-}
-
 fun Collection<String>.variables(reader: VariableReader = VariableReaders.BRACES, func: VariableFunction): List<String> {
     return flatMap { context ->
         val result = ArrayList<String>()

@@ -1,10 +1,11 @@
 @file:Suppress("UNCHECKED_CAST")
 
+import io.izzel.taboolib.gradle.*
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     java
-    id("io.izzel.taboolib") version "2.0.11"
+    id("io.izzel.taboolib") version "2.0.17"
     id("org.jetbrains.kotlin.jvm") version "1.8.22"
 }
 
@@ -22,35 +23,17 @@ taboolib {
             name("Aiyatsbus").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "更新给予道具命令, 更新 TabooLib, 关闭强制下载 TabooLib 以提升启动速度"
+            "update-info" to "升级 TabooLib 版本"
     }
     env {
         // 安装模块
-        // install(CHAT, CONFIGURATION, LANG, BUKKIT_ALL, UI, NMS, NMS_UTIL, METRICS)
-        install(
-            "minecraft-chat",
-            "basic-configuration",
-            "minecraft-i18n",
-            "bukkit-hook",
-            "bukkit-util",
-            "bukkit-xseries",
-            "bukkit-xseries-item",
-            "bukkit-xseries-skull",
-            "bukkit-ui",
-            "nms",
-            "minecraft-metrics",
-            "platform-bukkit"
-        )
+        install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Metrics)
         forceDownloadInDev = false
-        repoTabooLib = "http://mcstarrysky.com:8081/repository/releases/"
     }
-    version { taboolib = "6.2.0-beta20-dev" }
+    version { taboolib = "6.2.0-beta6" }
 }
 
 repositories {
-    maven("http://mcstarrysky.com:8081/repository/releases/") {
-        isAllowInsecureProtocol = true
-    }
     mavenCentral()
     maven("https://repo.auxilor.io/repository/maven-public/")
     maven("https://repo.rosewooddev.io/repository/public/")

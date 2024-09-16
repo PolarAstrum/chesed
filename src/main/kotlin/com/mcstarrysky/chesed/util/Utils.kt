@@ -3,12 +3,8 @@ package com.mcstarrysky.chesed.util
 import org.bukkit.Location
 import org.bukkit.Material
 import org.bukkit.command.CommandSender
-import org.bukkit.enchantments.Enchantment
-import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import taboolib.module.chat.component
-import taboolib.module.nms.LocaleI18n
-import taboolib.module.nms.getLocaleFile
 import taboolib.module.ui.ClickEvent
 import taboolib.module.ui.ClickType
 import taboolib.platform.util.asLangText
@@ -48,15 +44,6 @@ fun CommandSender.asLangList(key: String, vararg args: Any): List<String> {
 fun String.buildToLegacyText(): String = component().buildColored().toLegacyText()
 
 fun List<String>.buildToLegacyText(): List<String> = map { it.buildToLegacyText() }
-
-/**
- * 获取附魔的译名
- */
-fun Enchantment.getI18nName(player: Player? = null): String {
-    val localeFile = player?.getLocaleFile() ?: LocaleI18n.getDefaultLocaleFile() ?: return "NO_LOCALE"
-    val localeKey = "enchantment.minecraft.${key.key}"
-    return localeFile[localeKey] ?: localeKey
-}
 
 fun ClickEvent.setPlayerBagItem(item: ItemStack?) {
     when (clickType) {

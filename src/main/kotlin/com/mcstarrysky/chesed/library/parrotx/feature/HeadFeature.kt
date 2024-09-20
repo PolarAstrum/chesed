@@ -3,9 +3,9 @@ package com.mcstarrysky.chesed.library.parrotx.feature
 import org.bukkit.inventory.ItemStack
 import com.mcstarrysky.chesed.library.parrotx.MenuFeature
 import com.mcstarrysky.chesed.library.parrotx.data.BuildContext
-import com.mcstarrysky.chesed.library.parrotx.function.textured
 import com.mcstarrysky.chesed.library.parrotx.function.value
 import taboolib.library.xseries.XMaterial
+import taboolib.platform.util.BukkitSkull
 
 @Suppress("unused")
 object HeadFeature : MenuFeature() {
@@ -17,7 +17,7 @@ object HeadFeature : MenuFeature() {
         if (!XMaterial.PLAYER_HEAD.isSimilar(icon)) {
             return icon
         }
-        return icon textured extra.value("texture")
+        return BukkitSkull.applySkull(icon, extra.value("texture"))
     }
 
 }

@@ -5,7 +5,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     java
-    id("io.izzel.taboolib") version "2.0.17"
+    id("io.izzel.taboolib") version "2.0.18"
     id("org.jetbrains.kotlin.jvm") version "1.8.22"
 }
 
@@ -23,14 +23,14 @@ taboolib {
             name("Aiyatsbus").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "升级 TabooLib 版本"
+            "update-info" to "修复一些问题"
     }
     env {
         // 安装模块
         install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Metrics)
         forceDownloadInDev = false
     }
-    version { taboolib = "6.2.0-beta6" }
+    version { taboolib = "6.2.0-beta10" }
 }
 
 repositories {

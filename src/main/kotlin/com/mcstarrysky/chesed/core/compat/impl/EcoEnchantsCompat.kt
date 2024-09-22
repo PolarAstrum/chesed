@@ -21,11 +21,13 @@ import taboolib.platform.util.bukkitPlugin
  */
 object EcoEnchantsCompat : Compat {
 
+    override val name: String = "EcoEnchants"
+
     private lateinit var plugin: EcoEnchantsPlugin
 
     @Awake(LifeCycle.ENABLE)
     private fun init() {
-        if (bukkitPlugin.server.pluginManager.getPlugin("EcoEnchants") != null
+        if (bukkitPlugin.server.pluginManager.getPlugin(name) != null
             && bukkitPlugin.server.pluginManager.getPlugin("eco") != null) {
             // 我百思不得其解 WillFP 你为啥要把 plugin 标成 internal
             // 其实还可以获得 RaritySorter 里的 rarities, 但是这玩意也是 private

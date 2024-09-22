@@ -12,7 +12,10 @@ import org.bukkit.entity.Player
  * @author mical
  * @since 2024/8/8 17:13
  */
+@Suppress("MemberVisibilityCanBePrivate")
 interface Compat {
+
+    val name: String
 
     fun sortEnchants(enchants: Map<Enchantment, Int>): Map<Enchantment, Int>
 
@@ -25,14 +28,14 @@ interface Compat {
         /**
          * getDisplayName 用
          */
-        private fun inst1(): Compat {
+        internal fun inst1(): Compat {
             return inst ?: error("Chesed compat has not finished loading, or failed to load!")
         }
 
         /**
          * sortEnchants 用
          */
-        private fun inst2(): Compat {
+        internal fun inst2(): Compat {
             return if (ChesedSettings.Rule.enableRarity) { inst1() } else VanillaCompat
         }
 

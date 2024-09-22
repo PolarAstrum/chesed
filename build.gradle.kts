@@ -23,33 +23,39 @@ taboolib {
             name("Aiyatsbus").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "修复一些问题"
+            "update-info" to "重做表达式计算工具"
     }
     env {
         // 安装模块
         install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Metrics)
         forceDownloadInDev = false
     }
-    version { taboolib = "6.2.0-beta10" }
+    version { taboolib = "6.2.0-beta12" }
+    relocate("redempt", "com.mcstarrysky.chesed.library")
 }
 
 repositories {
     mavenCentral()
+    maven("https://jitpack.io")
     maven("https://repo.auxilor.io/repository/maven-public/")
     maven("https://repo.rosewooddev.io/repository/public/")
+    maven("http://mcstarrysky.com:8081/repository/releases/") {
+        isAllowInsecureProtocol = true
+    }
 }
 
 dependencies {
     compileOnly("ink.ptms.core:v11605:11605")
     compileOnly("ink.ptms.core:v12004:12004:mapped")
     compileOnly("ink.ptms.core:v12101:12101:mapped")
-    compileOnly(kotlin("stdlib"))
-    compileOnly(fileTree("libs"))
     compileOnly("public:NereusOpus:minimize")
     compileOnly("com.mcstarrysky:aiyatsbus:0.7.0:api")
     compileOnly("com.willfp:eco:6.73.3")
     compileOnly("com.willfp:EcoEnchants:12.17.0")
     compileOnly("org.black_ixx:playerpoints:3.2.7")
+    taboo("com.github.Redempt:Crunch:1.0.7")
+    compileOnly(kotlin("stdlib"))
+    compileOnly(fileTree("libs"))
 }
 
 tasks.withType<JavaCompile> {

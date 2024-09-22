@@ -17,11 +17,14 @@ import taboolib.platform.util.bukkitPlugin
  * @author mical
  * @since 2024/8/8 17:14
  */
+@Suppress("unused")
 object AiyatsbusCompat : Compat {
+
+    override val name: String = "Aiyatsbus"
 
     @Awake(LifeCycle.ENABLE)
     private fun init() {
-        if (bukkitPlugin.server.pluginManager.getPlugin("Aiyatsbus") != null) {
+        if (bukkitPlugin.server.pluginManager.getPlugin(name) != null) {
             Compat.register(this)
         }
     }

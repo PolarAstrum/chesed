@@ -11,6 +11,7 @@ import taboolib.platform.util.asLangText
 import taboolib.platform.util.asLangTextList
 import taboolib.platform.util.asLangTextOrNull
 import taboolib.platform.util.sendLang
+import java.util.concurrent.ThreadLocalRandom
 
 /**
  * Chesed
@@ -20,6 +21,15 @@ import taboolib.platform.util.sendLang
  * @since 2024/8/9 13:10
  */
 val EMPTY_ITEM = ItemStack(Material.AIR)
+
+/**
+ * 随机数判断
+ *
+ * @param v 0-100
+ */
+fun random(v: Double): Boolean {
+    return ThreadLocalRandom.current().nextDouble() * 100 <= v
+}
 
 fun Location.serializeToString(): String {
     return "${world?.name}~$blockX,$blockY,$blockZ"

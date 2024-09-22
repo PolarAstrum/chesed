@@ -1,6 +1,7 @@
 package com.mcstarrysky.chesed.core.gem
 
 import com.mcstarrysky.chesed.ChesedSettings
+import com.mcstarrysky.chesed.util.Maths.preheatExpression
 import com.mcstarrysky.chesed.util.buildToLegacyText
 import com.mcstarrysky.chesed.util.set
 import org.bukkit.inventory.ItemStack
@@ -37,8 +38,8 @@ data class Gem(
     }.also { it.modifyMeta<ItemMeta> { this[ChesedSettings.Gem.nbt, PersistentDataType.STRING] = id } },
     val extra: Int = root.getInt("extra", 0),
     val full: Boolean = root.getBoolean("full", false),
-    val discount: String = root.getString("discount", "{value}")!!,
-    val successRate: String = root.getString("success-rate", "{value}")!!
+    val discount: String = root.getString("discount", "{value}")!!.preheatExpression(),
+    val successRate: String = root.getString("success-rate", "{value}")!!.preheatExpression()
 ) {
 
     /**

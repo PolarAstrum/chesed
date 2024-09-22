@@ -17,6 +17,8 @@ import taboolib.module.nms.getI18nName
  */
 object VanillaCompat : Compat {
 
+    override val name: String = "Vanilla"
+
     @Awake(LifeCycle.ENABLE)
     private fun init() {
         if (Compat.inst == null) {

@@ -2,7 +2,8 @@ package com.mcstarrysky.chesed.core.economy
 
 import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.core.data.AnalyzedResult
-import com.mcstarrysky.chesed.util.calculate
+import com.mcstarrysky.chesed.util.Maths.calculate
+import com.mcstarrysky.chesed.util.Maths.preheatExpression
 import com.mcstarrysky.chesed.util.asLang
 import org.bukkit.entity.Player
 import java.util.LinkedList
@@ -32,7 +33,7 @@ interface Economy {
      * 具体花费公式
      */
     val cost: String
-        get() = ChesedSettings.config.getString("Settings.deenchant.price.$id.cost")!!
+        get() = ChesedSettings.config.getString("Settings.deenchant.price.$id.cost")!!.preheatExpression()
 
     /**
      * 向玩家展示的经济系统名称
@@ -56,14 +57,14 @@ interface Economy {
      */
     fun calculateCost(data: AnalyzedResult): Double {
         var baseCost =
-            cost.calculate(data.level to "level", data.enchantment.maxLevel to "maxLevel", data.order to "order")
+            cost.calculate("level" to data.level, "maxLevel" to data.enchantment.maxLevel, "order" to data.order)
         for (gem in data.separation.gems) {
-            baseCost = gem.discount.calculate(baseCost to "value")
+            baseCost = gem.discount.calculate("value" to baseCost)
         }
         for ((permission, expr) in ChesedSettings.Privilege.discount) {
             if (data.separation.player.hasPermission(permission)) {
                 if (!data.separation.usingDiscountPrivilege) data.separation.usingDiscountPrivilege = true
-                baseCost = expr.calculate(baseCost to "value")
+                baseCost = expr.calculate("value" to baseCost)
             }
         }
         // 修正花费

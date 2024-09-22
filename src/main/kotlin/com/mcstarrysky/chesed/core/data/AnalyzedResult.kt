@@ -5,14 +5,14 @@ import com.mcstarrysky.chesed.core.compat.Compat
 import com.mcstarrysky.chesed.core.economy.Economy
 import com.mcstarrysky.chesed.library.parrotx.function.singletons
 import com.mcstarrysky.chesed.library.parrotx.function.variable
+import com.mcstarrysky.chesed.util.Maths.calculate
 import com.mcstarrysky.chesed.util.buildToLegacyText
-import com.mcstarrysky.chesed.util.calculate
+import com.mcstarrysky.chesed.util.random
 import com.mcstarrysky.chesed.util.sendLang
 import org.bukkit.Material
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.inventory.ItemStack
 import org.bukkit.inventory.meta.ItemMeta
-import taboolib.common.util.random
 import taboolib.common.util.replaceWithOrder
 import taboolib.library.xseries.XMaterial
 import taboolib.platform.util.buildItem
@@ -46,14 +46,14 @@ class AnalyzedResult(
 
     init {
         // 计算成功率
-        successfulRate = ChesedSettings.DeEnchant.successRate.calculate(order to "order")
+        successfulRate = ChesedSettings.DeEnchant.successRate.calculate("order" to order)
         for (gem in separation.gems) {
-            successfulRate = gem.successRate.calculate(successfulRate to "value")
+            successfulRate = gem.successRate.calculate("value" to successfulRate)
         }
         for ((permission, expr) in ChesedSettings.Privilege.successRate) {
             if (separation.player.hasPermission(permission)) {
                 if (!separation.usingSuccessRatePrivilege) separation.usingSuccessRatePrivilege = true
-                successfulRate = expr.calculate(successfulRate to "value")
+                successfulRate = expr.calculate("value" to successfulRate)
             }
         }
         // 修正成功率
@@ -66,7 +66,7 @@ class AnalyzedResult(
         val keepLevelPrivilege = separation.player.hasPermission(ChesedSettings.Privilege.keepLevel)
         if (!separation.usingKeepLevelPrivilege && keepLevelPrivilege) separation.usingKeepLevelPrivilege = true
         keepLevel = separation.gems.any { it.full } || keepLevelPrivilege
-        resultLevel = if (keepLevel) level else max(1, ChesedSettings.DeEnchant.level.calculate(level to "level").toInt()) // 修正等级
+        resultLevel = if (keepLevel) level else max(1, ChesedSettings.DeEnchant.level.calculate("level" to level).toInt()) // 修正等级
 
         // 提前计算卸魔后的装备结果和卸魔出来的附魔书
         resultItem = separation.originItem.clone().modifyMeta<ItemMeta> {

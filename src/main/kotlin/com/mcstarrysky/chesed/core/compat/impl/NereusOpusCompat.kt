@@ -19,9 +19,11 @@ import taboolib.platform.util.bukkitPlugin
  */
 object NereusOpusCompat : Compat {
 
+    override val name: String = "NereusOpus"
+
     @Awake(LifeCycle.ENABLE)
     private fun init() {
-        if (bukkitPlugin.server.pluginManager.getPlugin("NereusOpus") != null) {
+        if (bukkitPlugin.server.pluginManager.getPlugin(name) != null) {
             Compat.register(this)
         }
     }

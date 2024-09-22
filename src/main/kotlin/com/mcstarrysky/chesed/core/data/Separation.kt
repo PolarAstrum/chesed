@@ -3,7 +3,7 @@ package com.mcstarrysky.chesed.core.data
 import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.core.gem.Gem
 import com.mcstarrysky.chesed.core.compat.Compat
-import com.mcstarrysky.chesed.util.calculate
+import com.mcstarrysky.chesed.util.Maths.calculate
 import org.bukkit.Material
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
@@ -50,7 +50,7 @@ class Separation(
         for ((permission, expr) in ChesedSettings.Privilege.analyzeAmount) {
             if (player.hasPermission(permission)) {
                 if (!usingAnalyzeAmount) usingAnalyzeAmount = true
-                amount = expr.calculate(amount to "value").toInt()
+                amount = expr.calculate("value" to amount).toInt()
             }
         }
         analyzedAmount = amount

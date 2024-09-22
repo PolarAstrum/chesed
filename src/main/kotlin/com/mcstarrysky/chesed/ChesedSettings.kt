@@ -1,5 +1,6 @@
 package com.mcstarrysky.chesed
 
+import com.mcstarrysky.chesed.util.Maths.preheatExpression
 import org.bukkit.NamespacedKey
 import org.bukkit.enchantments.Enchantment
 import taboolib.module.configuration.Config
@@ -58,11 +59,15 @@ object ChesedSettings {
 
     object DeEnchant {
 
-        @ConfigNode("Settings.deenchant.mechanisms.success-rate")
-        var successRate = "100-10*{order}"
+        @delegate:ConfigNode("Settings.deenchant.mechanisms.success-rate")
+        val successRate by conversion<String?, String> {
+            (this ?: "100-10*{order}")//.preheatExpression()
+        }
 
-        @ConfigNode("Settings.deenchant.mechanisms.level")
-        var level = "{level}-1"
+        @delegate:ConfigNode("Settings.deenchant.mechanisms.level")
+        val level by conversion<String?, String> {
+            (this ?: "{level}-1")//.preheatExpression()
+        }
 
         @delegate:ConfigNode("Settings.deenchant.blacklist")
         val blacklist by conversion<List<String>, Map<Enchantment, Int>> {
@@ -86,17 +91,17 @@ object ChesedSettings {
 
         @delegate:ConfigNode("Settings.deenchant.privilege.success-rate")
         val successRate by conversion<List<String>, Map<String, String>> {
-            map { it.split(':')[0] to it.split(':')[1] }.toMap()
+            associate { it.split(':')[0] to it.split(':')[1].preheatExpression() }
         }
 
         @delegate:ConfigNode("Settings.deenchant.privilege.discount")
         val discount by conversion<List<String>, Map<String, String>> {
-            map { it.split(':')[0] to it.split(':')[1] }.toMap()
+            associate { it.split(':')[0] to it.split(':')[1].preheatExpression() }
         }
 
         @delegate:ConfigNode("Settings.deenchant.privilege.analyze-amount")
         val analyzeAmount by conversion<List<String>, Map<String, String>> {
-            map { it.split(':')[0] to it.split(':')[1] }.toMap()
+            associate { it.split(':')[0] to it.split(':')[1].preheatExpression() }
         }
     }
 }

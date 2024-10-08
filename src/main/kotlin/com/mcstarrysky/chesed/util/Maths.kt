@@ -6,6 +6,7 @@ import redempt.crunch.functional.EvaluationEnvironment
 import redempt.crunch.functional.Function
 import taboolib.common.platform.function.warning
 import taboolib.common.util.random
+import taboolib.common5.format
 import kotlin.math.max
 import kotlin.math.min
 
@@ -30,6 +31,10 @@ object Maths {
         random(it[0], it[1])
     }
 
+    private val roundBy = Function("roundBy", 2) {
+        it[0].format(digits = it[1].toInt())
+    }
+
     private val cache = mutableMapOf<String, CompiledExpression?>()
 
     fun String.preheatExpression(): String {
@@ -38,7 +43,7 @@ object Maths {
 
         val env = EvaluationEnvironment()
         env.setVariableNames(*variables.toTypedArray())
-        env.addFunctions(rand, min, max)
+        env.addFunctions(rand, min, max, roundBy)
         val compiled = runCatching { Crunch.compileExpression(expression, env) }.getOrElse {
             error("compiling", this, variables, doubleArrayOf(), it)
             null
@@ -63,7 +68,7 @@ object Maths {
         val compiled = cache.getOrPut(expression) {
             val env = EvaluationEnvironment()
             env.setVariableNames(*variables.toTypedArray())
-            env.addFunctions(rand, min, max)
+            env.addFunctions(rand, min, max, roundBy)
             runCatching { Crunch.compileExpression(expression, env) }.getOrElse {
                 error("compiling", this, variables, values, it)
                 null

@@ -5,7 +5,6 @@ import com.mcstarrysky.chesed.module.ui.SeparatorMenu
 import com.mcstarrysky.chesed.util.serializeToString
 import org.bukkit.event.player.PlayerInteractEvent
 import taboolib.common.platform.event.SubscribeEvent
-import taboolib.platform.util.isMainhand
 import taboolib.platform.util.isRightClickBlock
 
 /**

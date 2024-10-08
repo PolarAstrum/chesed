@@ -23,14 +23,14 @@ taboolib {
             name("Aiyatsbus").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "重做表达式计算工具"
+            "update-info" to "更新保留几位小数并四舍五入的函数 roundBy"
     }
     env {
         // 安装模块
         install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Metrics)
         forceDownloadInDev = false
     }
-    version { taboolib = "6.2.0-beta12" }
+    version { taboolib = "6.2.0-beta17" }
     relocate("redempt", "com.mcstarrysky.chesed.library")
 }
 

@@ -23,7 +23,7 @@ taboolib {
             name("Aiyatsbus").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "更新保留几位小数并四舍五入的函数 roundBy"
+            "update-info" to "修复与最新 Aiyatsbus 兼容问题"
     }
     env {
         // 安装模块
@@ -49,7 +49,7 @@ dependencies {
     compileOnly("ink.ptms.core:v12004:12004:mapped")
     compileOnly("ink.ptms.core:v12101:12101:mapped")
     compileOnly("public:NereusOpus:minimize")
-    compileOnly("com.mcstarrysky:aiyatsbus:0.7.0:api")
+    compileOnly("com.mcstarrysky:aiyatsbus:1.0.0-pre8")
     compileOnly("com.willfp:eco:6.73.3")
     compileOnly("com.willfp:EcoEnchants:12.17.0")
     compileOnly("org.black_ixx:playerpoints:3.2.7")

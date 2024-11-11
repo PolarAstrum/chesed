@@ -1,4 +1,4 @@
-package com.mcstarrysky.chesed.core.compat.impl
+package com.mcstarrysky.chesed.core.compat.impl.enchant
 
 import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.core.compat.EnchantCompat
@@ -19,7 +19,7 @@ import taboolib.platform.util.bukkitPlugin
  * @author mical
  * @since 2024/8/9 20:02
  */
-object EcoEnchantsEnchantCompat : EnchantCompat {
+object EcoEnchantsCompat : EnchantCompat {
 
     override val name: String = "EcoEnchants"
 

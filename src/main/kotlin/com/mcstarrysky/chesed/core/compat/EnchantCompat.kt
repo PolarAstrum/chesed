@@ -1,7 +1,7 @@
 package com.mcstarrysky.chesed.core.compat
 
 import com.mcstarrysky.chesed.ChesedSettings
-import com.mcstarrysky.chesed.core.compat.impl.VanillaEnchantCompat
+import com.mcstarrysky.chesed.core.compat.impl.enchant.VanillaCompat
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
 
@@ -36,7 +36,7 @@ interface EnchantCompat {
          * sortEnchants 用
          */
         internal fun inst2(): EnchantCompat {
-            return if (ChesedSettings.Rule.enableRarity) { inst1() } else VanillaEnchantCompat
+            return if (ChesedSettings.Rule.enableRarity) { inst1() } else VanillaCompat
         }
 
         fun sortEnchants(enchants: Map<Enchantment, Int>): Map<Enchantment, Int> {

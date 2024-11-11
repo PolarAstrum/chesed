@@ -1,6 +1,7 @@
 package com.mcstarrysky.chesed.module.ui
 
 import com.mcstarrysky.chesed.ChesedSettings
+import com.mcstarrysky.chesed.api.event.ItemPlaceEvent
 import com.mcstarrysky.chesed.core.data.AnalyzedResult
 import com.mcstarrysky.chesed.core.data.Separation
 import com.mcstarrysky.chesed.core.gem.Gem
@@ -135,6 +136,9 @@ object SeparatorMenu {
                         openMenu(player, newSeparation, newGems, this as ChestImpl)
                     } else {
                         if (item.type == Material.ENCHANTED_BOOK) return@onClick
+                        if (!ItemPlaceEvent(player, item).call()) {
+                            return@onClick
+                        }
                         if (separation != null) return@onClick
                         event.setPlayerBagItem(event.currentItem!!.also { it.amount -= 1 })
                         val newSeparation = Separation(item, gems, player)

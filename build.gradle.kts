@@ -49,6 +49,7 @@ dependencies {
     compileOnly("ink.ptms.core:v12004:12004:mapped")
     compileOnly("ink.ptms.core:v12101:12101:mapped")
     compileOnly("public:NereusOpus:minimize")
+    compileOnly("public:UltraBind:1.0.0")
     compileOnly("com.mcstarrysky:aiyatsbus:1.0.0-pre8")
     compileOnly("com.willfp:eco:6.73.3")
     compileOnly("com.willfp:EcoEnchants:12.17.0")

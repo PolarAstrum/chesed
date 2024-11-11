@@ -2,7 +2,7 @@ package com.mcstarrysky.chesed.core.data
 
 import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.core.gem.Gem
-import com.mcstarrysky.chesed.core.compat.Compat
+import com.mcstarrysky.chesed.core.compat.EnchantCompat
 import com.mcstarrysky.chesed.util.Maths.calculate
 import org.bukkit.Material
 import org.bukkit.entity.Player
@@ -38,7 +38,7 @@ class Separation(
         // 首先获取所有的附魔
         val ench = (originItem.itemMeta?.enchants ?: return emptyList())
         // 获取不在黑名单的附魔并进行排序
-        val enchants = LinkedList(Compat.sortEnchants(ench.filterNot { it.key in ChesedSettings.DeEnchant.blacklist }).toList())
+        val enchants = LinkedList(EnchantCompat.sortEnchants(ench.filterNot { it.key in ChesedSettings.DeEnchant.blacklist }).toList())
         // 获取黑名单附魔
         val black = ench.filter {
             val level = ChesedSettings.DeEnchant.blacklist[it.key]

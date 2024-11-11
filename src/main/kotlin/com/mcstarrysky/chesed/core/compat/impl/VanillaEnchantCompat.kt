@@ -1,7 +1,7 @@
 package com.mcstarrysky.chesed.core.compat.impl
 
 import com.mcstarrysky.chesed.ChesedSettings
-import com.mcstarrysky.chesed.core.compat.Compat
+import com.mcstarrysky.chesed.core.compat.EnchantCompat
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
 import taboolib.common.LifeCycle
@@ -15,14 +15,14 @@ import taboolib.module.nms.getI18nName
  * @author mical
  * @since 2024/8/9 19:02
  */
-object VanillaCompat : Compat {
+object VanillaEnchantCompat : EnchantCompat {
 
     override val name: String = "Vanilla"
 
     @Awake(LifeCycle.ENABLE)
     private fun init() {
-        if (Compat.inst == null) {
-            Compat.register(this)
+        if (EnchantCompat.inst == null) {
+            EnchantCompat.register(this)
         }
     }
 

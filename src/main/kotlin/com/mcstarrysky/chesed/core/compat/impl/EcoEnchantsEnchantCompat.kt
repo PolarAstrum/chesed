@@ -1,7 +1,7 @@
 package com.mcstarrysky.chesed.core.compat.impl
 
 import com.mcstarrysky.chesed.ChesedSettings
-import com.mcstarrysky.chesed.core.compat.Compat
+import com.mcstarrysky.chesed.core.compat.EnchantCompat
 import com.willfp.ecoenchants.EcoEnchantsPlugin
 import com.willfp.ecoenchants.display.getFormattedName
 import com.willfp.ecoenchants.enchant.wrap
@@ -19,7 +19,7 @@ import taboolib.platform.util.bukkitPlugin
  * @author mical
  * @since 2024/8/9 20:02
  */
-object EcoEnchantsCompat : Compat {
+object EcoEnchantsEnchantCompat : EnchantCompat {
 
     override val name: String = "EcoEnchants"
 
@@ -32,7 +32,7 @@ object EcoEnchantsCompat : Compat {
             // 我百思不得其解 WillFP 你为啥要把 plugin 标成 internal
             // 其实还可以获得 RaritySorter 里的 rarities, 但是这玩意也是 private
             plugin = Class.forName("com.willfp.ecoenchants.EcoEnchantsPluginKt").getProperty<EcoEnchantsPlugin>("plugin", isStatic = true)!!
-            Compat.register(this)
+            EnchantCompat.register(this)
         }
     }
 

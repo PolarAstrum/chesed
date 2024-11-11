@@ -1,7 +1,7 @@
 package com.mcstarrysky.chesed.core.data
 
 import com.mcstarrysky.chesed.ChesedSettings
-import com.mcstarrysky.chesed.core.compat.Compat
+import com.mcstarrysky.chesed.core.compat.EnchantCompat
 import com.mcstarrysky.chesed.core.economy.Economy
 import com.mcstarrysky.chesed.library.parrotx.function.singletons
 import com.mcstarrysky.chesed.library.parrotx.function.variable
@@ -111,7 +111,7 @@ class AnalyzedResult(
         }
         separation.player.giveItem(resultItem)
         separation.player.giveItem(resultBook)
-        separation.player.sendLang("separate-cost", Compat.getDisplayName(enchantment, separation.player) to "enchant")
+        separation.player.sendLang("separate-cost", EnchantCompat.getDisplayName(enchantment, separation.player) to "enchant")
         return true
     }
 
@@ -145,7 +145,7 @@ class AnalyzedResult(
             }
         }.singletons {
             when (it) {
-                "name" -> Compat.getDisplayName(enchantment, separation.player)
+                "name" -> EnchantCompat.getDisplayName(enchantment, separation.player)
                 "beforeLevel" -> level.toString()
                 "afterLevel" -> resultLevel.toString()
                 else -> it

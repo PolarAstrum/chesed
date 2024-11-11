@@ -1,7 +1,7 @@
 package com.mcstarrysky.chesed.core.compat
 
 import com.mcstarrysky.chesed.ChesedSettings
-import com.mcstarrysky.chesed.core.compat.impl.VanillaCompat
+import com.mcstarrysky.chesed.core.compat.impl.VanillaEnchantCompat
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
 
@@ -13,7 +13,7 @@ import org.bukkit.entity.Player
  * @since 2024/8/8 17:13
  */
 @Suppress("MemberVisibilityCanBePrivate")
-interface Compat {
+interface EnchantCompat {
 
     val name: String
 
@@ -23,20 +23,20 @@ interface Compat {
 
     companion object {
 
-        internal var inst: Compat? = null
+        internal var inst: EnchantCompat? = null
 
         /**
          * getDisplayName 用
          */
-        internal fun inst1(): Compat {
+        internal fun inst1(): EnchantCompat {
             return inst ?: error("Chesed compat has not finished loading, or failed to load!")
         }
 
         /**
          * sortEnchants 用
          */
-        internal fun inst2(): Compat {
-            return if (ChesedSettings.Rule.enableRarity) { inst1() } else VanillaCompat
+        internal fun inst2(): EnchantCompat {
+            return if (ChesedSettings.Rule.enableRarity) { inst1() } else VanillaEnchantCompat
         }
 
         fun sortEnchants(enchants: Map<Enchantment, Int>): Map<Enchantment, Int> {
@@ -47,7 +47,7 @@ interface Compat {
             return inst1().getDisplayName(enchant, player)
         }
 
-        fun register(compat: Compat) {
+        fun register(compat: EnchantCompat) {
             inst = compat
         }
     }

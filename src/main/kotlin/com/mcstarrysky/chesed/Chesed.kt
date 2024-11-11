@@ -16,7 +16,7 @@
  */
 package com.mcstarrysky.chesed
 
-import com.mcstarrysky.chesed.core.compat.Compat
+import com.mcstarrysky.chesed.core.compat.EnchantCompat
 import taboolib.common.platform.Platform
 import taboolib.common.platform.Plugin
 import taboolib.common.platform.function.pluginVersion
@@ -40,7 +40,7 @@ object Chesed : Plugin() {
             InventoryHandler.instance
         }
         Metrics(22964, pluginVersion, Platform.BUKKIT).apply {
-            addCustomChart(SimplePie("enchantment_plugin") { Compat.inst1().name })
+            addCustomChart(SimplePie("enchantment_plugin") { EnchantCompat.inst1().name })
         }
     }
 }

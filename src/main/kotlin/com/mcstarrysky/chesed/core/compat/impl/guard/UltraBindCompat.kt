@@ -7,7 +7,6 @@ import org.bukkit.inventory.ItemStack
 import org.fastmcmirror.ultrabind.api.UltraBindAPI
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
-import taboolib.library.reflex.Reflex.Companion.invokeMethod
 
 /**
  * Chesed
@@ -25,7 +24,7 @@ object UltraBindCompat : ItemGuardCompat {
         }
         val uuid = UltraBindAPI.api.getItemId(itemStack) ?: return false
         val data = UltraBindAPI.api.getData(uuid) ?: return false
-        val owner = data.invokeMethod<OfflinePlayer?>("getOwner") ?: return false
+        val owner = data::class.java.getDeclaredMethod("getOwner").apply { isAccessible = true }.invoke(data) as? OfflinePlayer ?: return false
         return owner.uniqueId != player?.uniqueId
     }
 

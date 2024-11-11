@@ -21,9 +21,11 @@ taboolib {
             name("EcoEnchants").optional(true)
             name("NereusOpus").optional(true)
             name("Aiyatsbus").optional(true)
+
+            name("UltraBind").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "修复与最新 Aiyatsbus 兼容问题"
+            "update-info" to "新增 UltraBind 检测支持"
     }
     env {
         // 安装模块

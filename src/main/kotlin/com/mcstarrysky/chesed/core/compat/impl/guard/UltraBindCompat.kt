@@ -7,6 +7,7 @@ import org.bukkit.inventory.ItemStack
 import org.fastmcmirror.ultrabind.api.UltraBindAPI
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
+import java.lang.reflect.Method
 
 /**
  * Chesed
@@ -17,6 +18,8 @@ import taboolib.common.platform.Awake
  */
 object UltraBindCompat : ItemGuardCompat {
 
+    private lateinit var getOwnerMethod: Method
+
     override fun checkIsGuardItem(itemStack: ItemStack, player: Player?): Boolean {
         // 物品没有被绑定时
         if (!UltraBindAPI.api.has(itemStack)) {
@@ -24,7 +27,10 @@ object UltraBindCompat : ItemGuardCompat {
         }
         val uuid = UltraBindAPI.api.getItemId(itemStack) ?: return false
         val data = UltraBindAPI.api.getData(uuid) ?: return false
-        val owner = data::class.java.getDeclaredMethod("getOwner").apply { isAccessible = true }.invoke(data) as? OfflinePlayer ?: return false
+        if (!::getOwnerMethod.isInitialized) {
+            getOwnerMethod = data::class.java.getDeclaredMethod("getOwner").apply { isAccessible = true }
+        }
+        val owner = getOwnerMethod.invoke(data) as? OfflinePlayer ?: return false
         return owner.uniqueId != player?.uniqueId
     }
 

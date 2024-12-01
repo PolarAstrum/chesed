@@ -5,7 +5,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     java
-    id("io.izzel.taboolib") version "2.0.18"
+    id("io.izzel.taboolib") version "2.0.22"
     id("org.jetbrains.kotlin.jvm") version "1.8.22"
 }
 
@@ -25,14 +25,14 @@ taboolib {
             name("UltraBind").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "新增 UltraBind 检测支持"
+            "update-info" to "升级 TabooLib 版本至 6.2.1-f095116"
     }
     env {
         // 安装模块
         install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Metrics)
         forceDownloadInDev = false
     }
-    version { taboolib = "6.2.0-beta17" }
+    version { taboolib = "6.2.1-f095116" }
     relocate("redempt", "com.mcstarrysky.chesed.library")
 }
 

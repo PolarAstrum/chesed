@@ -35,6 +35,7 @@ import taboolib.module.ui.virtual.InventoryHandler
 object Chesed : Plugin() {
 
     override fun onEnable() {
+        Language.enableFileWatcher = true
         Language.enableSimpleComponent = true
         if (ChesedSettings.Menu.virtualize) {
             InventoryHandler.instance

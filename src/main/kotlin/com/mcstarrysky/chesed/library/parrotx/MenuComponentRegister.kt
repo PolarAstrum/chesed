@@ -1,3 +1,5 @@
+@file:Suppress("PackageDirectoryMismatch")
+
 package com.mcstarrysky.chesed.util.inject
 
 import com.mcstarrysky.chesed.library.parrotx.MenuComponent

@@ -1,6 +1,7 @@
 package com.mcstarrysky.chesed.core.economy.impl
 
 import com.mcstarrysky.chesed.core.economy.Economy
+import com.mcstarrysky.chesed.util.inject.Reloadable
 import org.bukkit.entity.Player
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
@@ -14,6 +15,7 @@ import taboolib.common.platform.Awake
  */
 object EconomyExperience : Economy {
 
+    @Reloadable
     @Awake(LifeCycle.ENABLE)
     private fun init() {
         Economy.register(this)

@@ -1,6 +1,7 @@
 package com.mcstarrysky.chesed.core.economy.impl
 
 import com.mcstarrysky.chesed.core.economy.Economy
+import com.mcstarrysky.chesed.util.inject.Reloadable
 import org.black_ixx.playerpoints.PlayerPoints
 import org.bukkit.entity.Player
 import taboolib.common.LifeCycle
@@ -16,6 +17,7 @@ import taboolib.platform.util.bukkitPlugin
  */
 object EconomyPlayerPoints : Economy {
 
+    @Reloadable
     @Awake(LifeCycle.ENABLE)
     private fun init() {
         if (bukkitPlugin.server.pluginManager.getPlugin("PlayerPoints") != null) {

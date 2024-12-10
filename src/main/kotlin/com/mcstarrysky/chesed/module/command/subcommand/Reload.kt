@@ -1,6 +1,7 @@
 package com.mcstarrysky.chesed.module.command.subcommand
 
 import com.mcstarrysky.chesed.ChesedSettings
+import com.mcstarrysky.chesed.core.economy.Economy
 import com.mcstarrysky.chesed.core.gem.Gem
 import com.mcstarrysky.chesed.module.ui.GemMenu
 import com.mcstarrysky.chesed.module.ui.SeparatorMenu
@@ -21,6 +22,7 @@ val reloadSubCommand = subCommand {
         val time = System.currentTimeMillis()
         Language.reload()
         ChesedSettings.config.reload()
+        Economy.onReload()
         Gem.config.reload()
         SeparatorMenu.source.reload()
         GemMenu.source.reload()

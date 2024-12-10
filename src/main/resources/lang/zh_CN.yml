@@ -25,6 +25,8 @@ separate-fail: '{prefix} &f很遗憾, 卸魔失败!'
 economy-exp-level: '经验等级'
 economy-vault: '游戏币'
 economy-player-points: '点券'
+# 支持 CoinsEngine 经济插件
+# economy-coins-engine-货币名称: '货币名称'
 
 command-helper:
   - '&7'

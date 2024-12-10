@@ -5,6 +5,8 @@ import com.mcstarrysky.chesed.core.data.AnalyzedResult
 import com.mcstarrysky.chesed.util.Maths.calculate
 import com.mcstarrysky.chesed.util.Maths.preheatExpression
 import com.mcstarrysky.chesed.util.asLang
+import com.mcstarrysky.chesed.util.ifNotEmpty
+import com.mcstarrysky.chesed.util.inject.Reloadables
 import org.bukkit.entity.Player
 import java.util.LinkedList
 import kotlin.math.max
@@ -27,13 +29,19 @@ interface Economy {
      * 是否开启
      */
     val enable: Boolean
-        get() = ChesedSettings.config.getBoolean("Settings.deenchant.price.$id.enable")
+        get() = ChesedSettings.config.getBoolean("Settings.deenchant.price.$id.enable", false)
 
     /**
      * 具体花费公式
      */
     val cost: String
-        get() = ChesedSettings.config.getString("Settings.deenchant.price.$id.cost")!!.preheatExpression()
+        get() = (ChesedSettings.config.getString("Settings.deenchant.price.$id.cost") ?: "").ifNotEmpty { it.preheatExpression() }
+
+    /**
+     * 是否在配置中配置了该经济系统
+     */
+    val isConfigured: Boolean
+        get() = ChesedSettings.config.contains("Settings.deenchant.price.$id.enable") && ChesedSettings.config.contains("Settings.deenchant.price.$id.cost")
 
     /**
      * 向玩家展示的经济系统名称
@@ -79,7 +87,13 @@ interface Economy {
             get() = economy.filter { it.enable }
 
         fun register(econ: Economy) {
+            if (!econ.isConfigured) return
             economy += econ
+        }
+
+        fun onReload() {
+            economy.clear()
+            Reloadables.execute()
         }
     }
 }

@@ -70,6 +70,11 @@ Settings:
       player-points:
         enable: false
         cost: "3000*({level}/{maxLevel})*{order}"
+      # 支持 CoinsEngine 经济插件
+#      coins-engine-货币名称:
+#        enable: false
+#        # 具体花费公式
+#        cost: "3000*({level}/{maxLevel})*{order}"
     # 特权设定
     privilege:
       # 如果拥有该权限, 卸魔后书本附魔的等级将维持卸魔前原等级, 不受公式影响

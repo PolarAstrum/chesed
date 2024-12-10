@@ -23,9 +23,10 @@ taboolib {
             name("Aiyatsbus").optional(true)
 
             name("UltraBind").optional(true)
+            name("CoinsEngine").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "升级 TabooLib 版本至 6.2.1-f095116"
+            "update-info" to "更新 CoinsEngine 经济系统支持"
     }
     env {
         // 安装模块
@@ -41,9 +42,6 @@ repositories {
     maven("https://jitpack.io")
     maven("https://repo.auxilor.io/repository/maven-public/")
     maven("https://repo.rosewooddev.io/repository/public/")
-    maven("http://mcstarrysky.com:8081/repository/releases/") {
-        isAllowInsecureProtocol = true
-    }
 }
 
 dependencies {
@@ -52,6 +50,8 @@ dependencies {
     compileOnly("ink.ptms.core:v12101:12101:mapped")
     compileOnly("public:NereusOpus:minimize")
     compileOnly("public:UltraBind:1.0.0")
+    compileOnly("public:nightcore:2.7.3")
+    compileOnly("public:CoinsEngine:1")
     compileOnly("com.mcstarrysky:aiyatsbus:1.0.0-pre8")
     compileOnly("com.willfp:eco:6.73.3")
     compileOnly("com.willfp:EcoEnchants:12.17.0")

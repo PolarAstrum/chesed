@@ -1,8 +1,11 @@
 package com.mcstarrysky.chesed
 
+import com.mcstarrysky.chesed.core.economy.Economy
 import com.mcstarrysky.chesed.util.Maths.preheatExpression
 import org.bukkit.NamespacedKey
 import org.bukkit.enchantments.Enchantment
+import taboolib.common.LifeCycle
+import taboolib.common.platform.Awake
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.ConfigNode
 import taboolib.module.configuration.Configuration
@@ -26,6 +29,14 @@ object ChesedSettings {
 
     @ConfigNode("Settings.separators")
     val separators = listOf<String>()
+
+    @Awake(LifeCycle.ENABLE)
+    private fun init() {
+        // FIXME: 2024/12/10 自动重载暂不可用, 原因未知.
+        config.onReload {
+            Economy.onReload()
+        }
+    }
 
     object Menu {
 

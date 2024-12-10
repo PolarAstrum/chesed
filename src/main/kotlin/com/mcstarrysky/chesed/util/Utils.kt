@@ -67,3 +67,10 @@ fun ClickEvent.setPlayerBagItem(item: ItemStack?) {
         }
     }
 }
+
+fun String.ifNotEmpty(action: (String) -> String): String {
+    if (this.isNotEmpty()) {
+        return action(this)
+    }
+    return this
+}

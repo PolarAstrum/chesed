@@ -10,7 +10,6 @@ import taboolib.module.configuration.Config
 import taboolib.module.configuration.ConfigNode
 import taboolib.module.configuration.Configuration
 import taboolib.module.configuration.conversion
-import taboolib.common.platform.function.info
 
 /**
  * Chesed
@@ -34,7 +33,6 @@ object ChesedSettings {
     @Awake(LifeCycle.ENABLE)
     private fun init() {
         config.onReload {
-            info("changed")
             Economy.onReload()
         }
     }

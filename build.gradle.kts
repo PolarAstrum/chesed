@@ -26,14 +26,14 @@ taboolib {
             name("CoinsEngine").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "更新 TabooLib 版本"
+            "update-info" to "更新 TabooLib 版本至 6.2.2, 修复自动重载"
     }
     env {
         // 安装模块
         install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Metrics)
         forceDownloadInDev = false
     }
-    version { taboolib = "6.2.1-df22fb1" }
+    version { taboolib = "6.2.2" }
     relocate("redempt", "com.mcstarrysky.chesed.library")
 }
 

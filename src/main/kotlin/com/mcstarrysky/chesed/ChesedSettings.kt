@@ -10,6 +10,7 @@ import taboolib.module.configuration.Config
 import taboolib.module.configuration.ConfigNode
 import taboolib.module.configuration.Configuration
 import taboolib.module.configuration.conversion
+import taboolib.common.platform.function.info
 
 /**
  * Chesed
@@ -32,8 +33,8 @@ object ChesedSettings {
 
     @Awake(LifeCycle.ENABLE)
     private fun init() {
-        // FIXME: 2024/12/10 自动重载暂不可用, 原因未知.
         config.onReload {
+            info("changed")
             Economy.onReload()
         }
     }

@@ -8,6 +8,7 @@ import com.mcstarrysky.chesed.module.ui.SeparatorMenu
 import com.mcstarrysky.chesed.util.sendLang
 import org.bukkit.command.CommandSender
 import taboolib.common.platform.command.subCommand
+import taboolib.common.util.ResettableLazy
 import taboolib.module.lang.Language
 
 /**
@@ -22,6 +23,7 @@ val reloadSubCommand = subCommand {
         val time = System.currentTimeMillis()
         Language.reload()
         ChesedSettings.config.reload()
+        ResettableLazy.reset()
         Economy.onReload()
         Gem.config.reload()
         SeparatorMenu.source.reload()

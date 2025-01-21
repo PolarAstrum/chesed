@@ -75,6 +75,14 @@ Settings:
 #        enable: false
 #        # 具体花费公式
 #        cost: "3000*({level}/{maxLevel})*{order}"
+    # 事件处理
+    events:
+      # 当卸魔成功时
+      on-success: |-
+        sound BLOCK_ENCHANTMENT_TABLE_USE by 1 1
+      # 当卸魔失败时
+      on-failure: |-
+        sound BLOCK_ENCHANTMENT_TABLE_USE by 1 0
     # 特权设定
     privilege:
       # 如果拥有该权限, 卸魔后书本附魔的等级将维持卸魔前原等级, 不受公式影响

@@ -73,7 +73,7 @@ object GemMenu {
                 }
             }
 
-            shape["Previous"].first().let { slot ->
+            shape["Previous"].forEach { slot ->
                 setPreviousPage(slot) { it, hasPreviousPage ->
                     if (hasPreviousPage) {
                         templates("Previous", slot, it)
@@ -83,7 +83,7 @@ object GemMenu {
                 }
             }
 
-            shape["Next"].first().let { slot ->
+            shape["Next"].forEach { slot ->
                 setNextPage(slot) { it, hasNextPage ->
                     if (hasNextPage) {
                         templates("Next", slot, it)

@@ -1,11 +1,14 @@
 package com.mcstarrysky.chesed
 
+import com.mcstarrysky.chesed.api.ChesedAPI
 import com.mcstarrysky.chesed.core.economy.Economy
 import com.mcstarrysky.chesed.util.Maths.preheatExpression
 import org.bukkit.NamespacedKey
 import org.bukkit.enchantments.Enchantment
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
+import taboolib.common.util.ResettableLazy
+import taboolib.common.util.resettableLazy
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.ConfigNode
 import taboolib.module.configuration.Configuration
@@ -33,6 +36,7 @@ object ChesedSettings {
     @Awake(LifeCycle.ENABLE)
     private fun init() {
         config.onReload {
+            ResettableLazy.reset()
             Economy.onReload()
         }
     }
@@ -71,12 +75,12 @@ object ChesedSettings {
 
         @delegate:ConfigNode("Settings.deenchant.mechanisms.success-rate")
         val successRate by conversion<String?, String> {
-            (this ?: "100-10*{order}")//.preheatExpression()
+            (this ?: "100-10*{order}").preheatExpression()
         }
 
         @delegate:ConfigNode("Settings.deenchant.mechanisms.level")
         val level by conversion<String?, String> {
-            (this ?: "{level}-1")//.preheatExpression()
+            (this ?: "{level}-1").preheatExpression()
         }
 
         @delegate:ConfigNode("Settings.deenchant.blacklist")
@@ -92,6 +96,30 @@ object ChesedSettings {
                 }
             }.toMap()
         }
+    }
+
+    object Events {
+
+        // 不知道为什么用不了 conversion
+        val actionSuccess by resettableLazy {
+            (config.getString("Settings.deenchant.events.on-success")
+                ?: "sound BLOCK_ENCHANTMENT_TABLE_USE by 1 1").also { ChesedAPI.preheatKether(it) }
+        }
+
+        val actionFailure by resettableLazy {
+            (config.getString("Settings.deenchant.events.on-failure")
+                ?: "sound BLOCK_ENCHANTMENT_TABLE_USE by 1 0").also { ChesedAPI.preheatKether(it) }
+        }
+
+//        @delegate:ConfigNode("Settings.deenchant.events.on-success")
+//        val actionSuccess by conversion<String?, String> {
+//            (this ?: "sound BLOCK_ENCHANTMENT_TABLE_USE by 1 1").also { ChesedAPI.preheatKether(it) }
+//        }
+//
+//        @delegate:ConfigNode("Settings.deenchant.events.on-failure")
+//        val actionFailure by conversion<Any?, String> {
+//            (this ?: "sound BLOCK_ENCHANTMENT_TABLE_USE by 1 0").also { ChesedAPI.preheatKether(it) }
+//        }
     }
 
     object Privilege {

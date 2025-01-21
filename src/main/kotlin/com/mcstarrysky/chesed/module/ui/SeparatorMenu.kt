@@ -1,6 +1,7 @@
 package com.mcstarrysky.chesed.module.ui
 
 import com.mcstarrysky.chesed.ChesedSettings
+import com.mcstarrysky.chesed.api.ChesedAPI
 import com.mcstarrysky.chesed.api.event.ItemPlaceEvent
 import com.mcstarrysky.chesed.core.data.AnalyzedResult
 import com.mcstarrysky.chesed.core.data.Separation
@@ -18,6 +19,7 @@ import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataType
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
+import taboolib.common.platform.function.submitAsync
 import taboolib.common.util.replaceWithOrder
 import taboolib.module.chat.colored
 import taboolib.module.configuration.Config
@@ -147,7 +149,7 @@ object SeparatorMenu {
                 }
             }
 
-            shape["Previous"].first().let { slot ->
+            shape["Previous"].forEach { slot ->
                 setPreviousPage0(slot) { it, hasPreviousPage ->
                     if (hasPreviousPage) {
                         templates("Previous", slot, it)
@@ -157,7 +159,7 @@ object SeparatorMenu {
                 }
             }
 
-            shape["Next"].first().let { slot ->
+            shape["Next"].forEach { slot ->
                 setNextPage0(slot) { it, hasNextPage ->
                     if (hasNextPage) {
                         templates("Next", slot, it)
@@ -204,8 +206,11 @@ object SeparatorMenu {
             val permission = ChesedSettings.permission
             if (permission.isEmpty() || event.clicker.hasPermission(permission)) {
                 if (result.doSeparate()) {
+                    submitAsync { ChesedAPI.evalKether(ChesedSettings.Events.actionSuccess, event.clicker) }
                     openMenu(event.clicker, lastMenu = menu as ChestImpl)
+                    return@onClick
                 }
+                submitAsync { ChesedAPI.evalKether(ChesedSettings.Events.actionFailure, event.clicker) }
             } else {
                 event.clicker.sendLang("separate-permission-denied")
             }

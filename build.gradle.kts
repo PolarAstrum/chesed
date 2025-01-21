@@ -26,11 +26,11 @@ taboolib {
             name("CoinsEngine").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "更新 TabooLib 版本至 6.2.2, 修复自动重载"
+            "update-info" to "允许卸魔成功或失败时触发 Kether 脚本(播放音效等)"
     }
     env {
         // 安装模块
-        install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Metrics)
+        install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Kether, Metrics)
         forceDownloadInDev = false
     }
     version { taboolib = "6.2.2" }

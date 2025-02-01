@@ -1,0 +1,46 @@
+
+
+#         Powered by TabooLib 6.2         #
+
+
+title: "輔助道具大全"
+
+shape:
+  - '=======pn'
+  - '#########'
+  - '#########'
+  - '#########'
+
+templates:
+  '=':
+    material: BLACK_STAINED_GLASS_PANE
+    name: "&7"
+
+  '#':
+    material: AIR
+    feature:
+      - ==: Functional
+        keyword: "gem:gem"
+        lore:
+          - ''
+          - "&e點擊獲得該道具"
+
+  'p':
+    material: ARROW
+    name: "&f上一頁"
+    feature: Previous
+
+  'P':
+    material: FEATHER
+    name: "&f沒有上一頁"
+    feature: NoPrevious
+
+  'n':
+    material: ARROW
+    name: "&f下一頁"
+    feature: Next
+
+  'N':
+    material: FEATHER
+    name: "&f沒有下一頁"
+    feature: NoNext

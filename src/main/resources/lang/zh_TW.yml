@@ -1,0 +1,64 @@
+
+
+#         Powered by TabooLib 6.2         #
+
+
+prefix: '&8\[&{#8cc269}Chesed&8\]'
+
+plugin-reload: '{prefix} &f已重新載入插件 &8({0} ms)'
+plugin-migrate-exception: '{prefix} &f遷移黑名單功能需要插件 NereusOpus!'
+plugin-migrate-missing: '{prefix} &f未找到資料檔案 {0}, 略過遷移!'
+plugin-migrate-es: '{prefix} &f已成功從 EnchantSeparator 遷移設定資料 &8({0} ms)'
+plugin-migrate-old: '{prefix} &f已成功從舊版插件({0})遷移設定資料 &8({1} ms)'
+
+command-give-other: '{prefix} &f已給予玩家 {0} {1} 個輔助道具 {2}!'
+command-give-receive: '{prefix} &f收到了 {0} 個輔助道具 {1}!'
+command-give-self: '{prefix} &f已給予自身 {0} 個輔助道具 {1}!'
+
+separate-permission-denied: '{prefix} &f權限不足, 無法使用卸魔功能!'
+separate-not-analyzed: '{prefix} &f該附魔未被解析, 無法卸魔!'
+separate-blacklist: '{prefix} &f該附魔無法被分離!'
+separate-cost-not-enough: '{prefix} &f卸魔所需花費 {economy} &f不足! 要求花費 {cost}, 但您只有 {balance}'
+separate-cost: '{prefix} &f祛除附魔 {enchant} &f成功!'
+separate-fail: '{prefix} &f很遺憾, 卸魔失敗!'
+
+economy-exp-level: '經驗等級'
+economy-vault: '遊戲幣'
+economy-player-points: '點券'
+
+command-helper:
+  - '&7'
+  - '  [Chesed](b;c=#8cc269;h=&7Chesed 附魔祛除插件) &7v{pluginVersion}'
+  - '&7'
+  - '  &7指令: [&f/chesed &8\[...\]](h=&f/chesed &8\[...\];suggest=/chesed )'
+  - '  &7參數:'
+  - '{subCommands}'
+  - '&7'
+command-sub:
+  - '    &8- [&f{name}](h=/chesed {name} {usage}&8- &7{description};suggest=/chesed {name})'
+  - '      &7{description}'
+command-argument-missing:
+  - '{prefix} &7指令 &f{name} &7參數不足'
+  - '{prefix} &7正確用法:'
+  - '{prefix} &7/chesed {name} {usage}&8- &7{description}'
+command-argument-wrong:
+  - '{prefix} &7指令 &f{name} &7參數有誤'
+  - '{prefix} &7正確用法:'
+  - '{prefix} &7/chesed {name} {usage}&8- &7{description}'
+command-argument-unknown:
+  - '{prefix} &7指令 &f{name} &7不存在'
+  - '{prefix} &7你可能需要:'
+  - '{prefix} &f{similar}'
+command-incorrect-sender: '{prefix} &7指令 &f{name} &7只能由 &f玩家 &7執行'
+
+command-subCommands-gem-description: '開啟輔助道具選單'
+command-subCommands-gem-usage: '&7<&8玩家&7>'
+
+command-subCommands-menu-description: '開啟卸魔選單'
+command-subCommands-menu-usage: '&7<&8玩家&7>'
+
+command-subCommands-migrate-description: '遷移舊版插件資料'
+command-subCommands-migrate-usage: ''
+
+command-subCommands-reload-description: '重新載入插件'
+command-subCommands-reload-usage: ''

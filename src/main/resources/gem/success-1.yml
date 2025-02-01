@@ -17,3 +17,15 @@ language:
     lore:
       - "&7Use this item in the Disenchantment Table"
       - "&7Increases disenchantment success rate by &a5%"
+  zh_TW:
+    material: DIAMOND
+    name: "&{#fbda41}成功率增幅器(小)" # 油菜花黃
+    lore:
+      - "&7於卸魔台中使用此道具"
+      - "&7令該次解析的成功率提升 &a5%"
+  zh_HK:
+    material: DIAMOND
+    name: "&{#fbda41}成功率增幅器(小)" # 油菜花黃
+    lore:
+      - "&7於卸魔台中使用此道具"
+      - "&7令該次解析的成功率提升 &a5%"

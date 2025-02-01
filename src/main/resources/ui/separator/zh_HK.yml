@@ -1,0 +1,129 @@
+
+
+#         Powered by TabooLib 6.2         #
+
+
+title: "附魔祛除台"
+
+shape:
+  - '========='
+  - '=m==#BBB='
+  - '=M===BBB='
+  - '====i===='
+  - '=TTTTTpn='
+  - '========='
+
+templates:
+  '=':
+    material: BLACK_STAINED_GLASS_PANE
+    name: '&7'
+
+  '#':
+    material: SPYGLASS
+    name: '&{#5cb3cc}輔助道具放置區' # 碧青
+    lore:
+      - '&7點擊背包內的道具即可上傳至此'
+      - '&7上傳完成後下方卸魔資訊會同步更新'
+
+  'm':
+    material: FURNACE_MINECART
+    name: '&{#5dbe8a}裝備放置區' # 蔻梢綠
+    lore:
+      - '&7點擊背包內的裝備即可上傳至此'
+      - '&7上傳完成後下方會顯示可分離的附魔'
+
+  'M':
+    material: AIR
+    feature:
+      - ==: Functional
+        keyword: "separator:item"
+        lore:
+          - ''
+          - "&e點擊返還該裝備"
+
+  'i':
+    material: BAMBOO_HANGING_SIGN
+    name: "&{#fbcd31}卸魔資訊" # 大豆黃
+    lore:
+      - "&7尚未上傳裝備與輔助道具"
+      - "&7上傳後此處將顯示卸魔詳細資訊"
+    feature:
+      - ==: Functional
+        keyword: "separator:info"
+        lore:
+          - "{header}"
+          - "{gems-header}"
+          - "{privilege-header}"
+        header:
+          - "&7本次解析附魔數量: &e{amount}"
+        gems-header:
+          - ""
+          - "&7輔助道具:"
+          - "&7- &b{gem}"
+        gems: "&b{id} &e{effect}"
+        effect-extra: "解析詞條+{extra}"
+        effect-full: "卸魔等級保留"
+        effect-discount: "額外消耗折扣"
+        effect-success-rate: "成功率增幅"
+        effect-unknown: "未知效果"
+        privilege-header:
+          - "&8"
+          - "&7特權加成:"
+          - "&7- &a{privilege}"
+        privilege-extra: "解析數量增加"
+        privilege-keep-level: "等級保留"
+        privilege-discount: "價格減免"
+        privilege-success-rate: "成功率加成"
+
+  'T':
+    material: ENCHANTED_BOOK
+    name: "&e附魔書"
+    lore:
+      - "&7附魔: &f{name}"
+      - "&7分離後等級: &a{afterLevel}級"
+      - "&7"
+      - "&7額外花費:"
+      - "&7- {cost}"
+    feature:
+      - ==: Functional
+        keyword: "separator:enchantment"
+        cost: "&f{economy}&7: {value}"
+        blacklist-material: BARRIER
+        blacklist:
+          - "&7附魔: {name}"
+          - "&7"
+          - "&{#f2481b}此附魔無法分離"
+        not-analyzed-material: BARRIER
+        not-analyzed:
+          - "&7附魔: {name}"
+          - "&7"
+          - "&{#f2481b}未經解析，無法分離"
+
+  'B':
+    material: AIR
+    feature:
+      - ==: Functional
+        keyword: "separator:gem"
+        lore:
+          - "&7"
+          - "&e點擊返還該道具"
+
+  'p':
+    material: ARROW
+    name: "&f上一頁"
+    feature: Previous
+
+  'P':
+    material: FEATHER
+    name: "&f沒有上一頁"
+    feature: NoPrevious
+
+  'n':
+    material: ARROW
+    name: "&f下一頁"
+    feature: Next
+
+  'N':
+    material: FEATHER
+    name: "&f沒有下一頁"
+    feature: NoNext

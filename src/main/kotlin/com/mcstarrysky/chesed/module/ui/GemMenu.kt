@@ -46,7 +46,7 @@ object GemMenu {
 
     fun openMenu(player: Player) {
         val config = config[adaptPlayer(player).getLocale().lowercase()]
-            ?: config[ChesedSettings.defaultLanguage]
+            ?: config[ChesedSettings.defaultLanguage.lowercase()]
             ?: config.values.firstOrNull()
             ?: error("""
                 未检测到语言文件。

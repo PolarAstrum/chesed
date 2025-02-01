@@ -69,12 +69,12 @@ data class Gem(
                 colored()
             }.also { it.modifyMeta<ItemMeta> { this[ChesedSettings.Gem.nbt, PersistentDataType.STRING] = id } }
         }
-        languageItems.putIfAbsent(ChesedSettings.defaultLanguage, item)
+        languageItems.putIfAbsent(ChesedSettings.defaultLanguage.lowercase(), item)
     }
 
     fun getItem(viewer: Player): ItemStack {
         return (languageItems[adaptPlayer(viewer).getLocale().lowercase()]
-            ?: languageItems[ChesedSettings.defaultLanguage]
+            ?: languageItems[ChesedSettings.defaultLanguage.lowercase()]
             ?: languageItems.values.firstOrNull()
             ?: error("""
                 未检测到语言文件。

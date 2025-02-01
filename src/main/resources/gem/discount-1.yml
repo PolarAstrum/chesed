@@ -17,3 +17,15 @@ language:
     lore:
       - "&7Use this item in the Disenchantment Table"
       - "&7Reduces additional disenchantment cost by &a10%"
+  zh_TW:
+    material: PAPER
+    name: "&{#ec9bad}卸魔折扣券(小)" # 粉團花紅
+    lore:
+      - "&7於卸魔台中使用此道具"
+      - "&7令該次解析的額外消耗減少 &a10%"
+  zh_HK:
+    material: PAPER
+    name: "&{#ec9bad}卸魔折扣券(小)" # 粉團花紅
+    lore:
+      - "&7於卸魔台中使用此道具"
+      - "&7令該次解析的額外消耗減少 &a10%"

@@ -17,3 +17,15 @@ language:
     lore:
       - "&7Use this item in the Disenchantment Table"
       - "&7Increases the number of enchants extracted &a+1"
+  zh_TW:
+    material: AMETHYST_SHARD
+    name: "&{#0eb0c9}解析詞條增幅器(小)" # 孔雀藍
+    lore:
+      - "&7於卸魔台中使用此道具"
+      - "&7令該次解析獲得的附魔數量 &a+1"
+  zh_HK:
+    material: AMETHYST_SHARD
+    name: "&{#0eb0c9}解析詞條增幅器(小)" # 孔雀藍
+    lore:
+      - "&7於卸魔台中使用此道具"
+      - "&7令該次解析獲得的附魔數量 &a+1"

@@ -1,0 +1,19 @@
+
+
+#         Powered by TabooLib 6.2         #
+
+
+item:
+  material: PAPER
+  name: "&{#ec9bad}卸魔折扣券(大)"
+  lore:
+    - "&7在卸魔台内使用此道具"
+    - "&7使该次解析的额外消耗 &a-30%"
+discount: "{value}*0.7"
+language:
+  en_US:
+    material: PAPER
+    name: "&{#ec9bad}Disenchantment Discount Coupon (Major)"
+    lore:
+      - "&7Use this item in the Disenchantment Table"
+      - "&7Reduces additional disenchantment cost by &a30%"

@@ -1,0 +1,19 @@
+
+
+#         Powered by TabooLib 6.2         #
+
+
+item:
+  material: DIAMOND
+  name: "&{#fbda41}成功率增幅器(大)"
+  lore:
+    - "&7在卸魔台内使用此道具"
+    - "&7使该次解析的成功率 &a+10%"
+success-rate: "{value}*1.1"
+language:
+  en_US:
+    material: DIAMOND
+    name: "&{#fbda41}Success Rate Amplifier (Major)"
+    lore:
+      - "&7Use this item in the Disenchantment Table"
+      - "&7Increases disenchantment success rate by &a10%"

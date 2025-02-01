@@ -27,6 +27,9 @@ object ChesedSettings {
     lateinit var config: Configuration
         private set
 
+    @ConfigNode("Settings.default-language")
+    var defaultLanguage = "zh_CN"
+
     @ConfigNode("Settings.permission")
     var permission = "chesed.use"
 

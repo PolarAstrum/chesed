@@ -19,15 +19,15 @@ import taboolib.module.lang.Language
  * @since 2024/8/10 11:32
  */
 val reloadSubCommand = subCommand {
-    execute<CommandSender>() { sender, _, _ ->
+    execute<CommandSender> { sender, _, _ ->
         val time = System.currentTimeMillis()
         Language.reload()
         ChesedSettings.config.reload()
         ResettableLazy.reset()
         Economy.onReload()
-        Gem.config.reload()
-        SeparatorMenu.source.reload()
-        GemMenu.source.reload()
+        Gem.registeredGems.forEach { (_, gem) -> gem.root.reload() }
+        SeparatorMenu.config.forEach { (_, config) -> config.source.reload() }
+        GemMenu.config.forEach { (_, config) -> config.source.reload() }
         sender.sendLang("plugin-reload", System.currentTimeMillis() - time)
     }
 }

@@ -4,6 +4,7 @@ import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.core.compat.impl.enchant.VanillaCompat
 import org.bukkit.enchantments.Enchantment
 import org.bukkit.entity.Player
+import taboolib.common.util.t
 
 /**
  * Chesed
@@ -29,7 +30,10 @@ interface EnchantCompat {
          * getDisplayName 用
          */
         internal fun inst1(): EnchantCompat {
-            return inst ?: error("Chesed compat has not finished loading, or failed to load!")
+            return inst ?: error("""
+                Chesed compat has not finished loading, or failed to load!
+                Chesed 与其他附魔插件的兼容没有加载完成，或加载失败！
+            """.t())
         }
 
         /**

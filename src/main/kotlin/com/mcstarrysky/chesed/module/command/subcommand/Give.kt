@@ -16,7 +16,7 @@ import taboolib.platform.util.giveItem
  */
 val giveSubCommand = subCommand {
     dynamic("id") {
-        suggest { Gem.registeredGems.map { it.id } }
+        suggest { Gem.registeredGems.keys.toList() }
         dynamic("amount", optional = true) {
             suggest { listOf("1", "2", "3", "4", "5", "6", "7", "8", "9") }
             dynamic("player", optional = true) {
@@ -25,7 +25,7 @@ val giveSubCommand = subCommand {
                     val id = ctx["id"]
                     val player = ctx.player("player").cast<Player>()
                     val amount = ctx.int("amount")
-                    val gem = Gem.registeredGems.first { it.id == id }
+                    val gem = Gem.registeredGems[id]!!
                     player.giveItem(gem.item.clone(), amount)
                     sender.sendLang("command-give-other", player.name, amount, id)
                     player.sendLang("command-give-receive", amount, id)
@@ -34,14 +34,14 @@ val giveSubCommand = subCommand {
             execute<Player> { player, ctx, _ ->
                 val id = ctx["id"]
                 val amount = ctx.int("amount")
-                val gem = Gem.registeredGems.first { it.id == id }
+                val gem = Gem.registeredGems[id]!!
                 player.giveItem(gem.item.clone(), amount)
                 player.sendLang("command-give-self", amount, id)
             }
         }
         execute<Player> { player, ctx, _ ->
             val id = ctx["id"]
-            val gem = Gem.registeredGems.first { it.id == id }
+            val gem = Gem.registeredGems[id]!!
             player.giveItem(gem.item.clone())
             player.sendLang("command-give-self", 1, id)
         }

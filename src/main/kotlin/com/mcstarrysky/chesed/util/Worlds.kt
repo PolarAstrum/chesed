@@ -18,3 +18,10 @@ operator fun <T, Z> PersistentDataHolder.get(key: String, type: PersistentDataTy
 operator fun <T, Z : Any> PersistentDataHolder.set(key: String, type: PersistentDataType<T, Z>, value: Z) {
     persistentDataContainer.set(NamespacedKey.minecraft(key), type, value)
 }
+
+/**
+ * 从 PDC 移除内容
+ */
+fun PersistentDataHolder.remove(key: String) {
+    return persistentDataContainer.remove(NamespacedKey.minecraft(key))
+}

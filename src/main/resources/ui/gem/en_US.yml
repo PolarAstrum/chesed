@@ -1,0 +1,46 @@
+
+
+#         Powered by TabooLib 6.2         #
+
+
+title: "Auxiliary Items Collection"
+
+shape:
+  - '=======pn'
+  - '#########'
+  - '#########'
+  - '#########'
+
+templates:
+  '=':
+    material: BLACK_STAINED_GLASS_PANE
+    name: "&7"
+
+  '#':
+    material: AIR
+    feature:
+      - ==: Functional
+        keyword: "gem:gem"
+        lore:
+          - ''
+          - "&eClick to obtain this item"
+
+  'p':
+    material: ARROW
+    name: "&fPrevious Page"
+    feature: Previous
+
+  'P':
+    material: FEATHER
+    name: "&fNo Previous Page"
+    feature: NoPrevious
+
+  'n':
+    material: ARROW
+    name: "&fNext Page"
+    feature: Next
+
+  'N':
+    material: FEATHER
+    name: "&fNo Next Page"
+    feature: NoNext

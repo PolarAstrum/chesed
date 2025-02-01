@@ -8,6 +8,7 @@ import taboolib.common.LifeCycle
 import taboolib.common.inject.ClassVisitor
 import taboolib.common.platform.Awake
 import taboolib.common.platform.function.warning
+import taboolib.common.util.t
 import taboolib.library.reflex.ClassField
 import taboolib.library.reflex.ClassMethod
 import taboolib.library.reflex.ReflexClass
@@ -39,7 +40,10 @@ object Reloadables : ClassVisitor() {
             when {
                 Configuration::class.java.isAssignableFrom(type) ->
                     registered.put(ins) { (field.get(it) as? Configuration)?.reload() }
-                else -> warning("Unknown reloadable field type: ${type.canonicalName}")
+                else -> warning("""
+                    未指定的可重载的字段类型: ${type.canonicalName}
+                    Unknown reloadable field type: ${type.canonicalName}
+                """.t())
             }
         }
     }

@@ -9,12 +9,17 @@ import com.mcstarrysky.chesed.util.EMPTY_ITEM
 import com.mcstarrysky.chesed.util.buildToLegacyText
 import org.bukkit.entity.Player
 import taboolib.common.LifeCycle
+import taboolib.common.io.newFolder
 import taboolib.common.platform.Awake
-import taboolib.module.configuration.Config
+import taboolib.common.platform.function.adaptPlayer
+import taboolib.common.platform.function.getDataFolder
+import taboolib.common.util.t
 import taboolib.module.configuration.Configuration
+import taboolib.module.lang.getLocale
 import taboolib.module.ui.openMenu
 import taboolib.module.ui.type.PageableChest
 import taboolib.platform.util.giveItem
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Chesed
@@ -26,20 +31,28 @@ import taboolib.platform.util.giveItem
 @MenuComponent("gem")
 object GemMenu {
 
-    @Config("ui/gem.yml", autoReload = true)
-    lateinit var source: Configuration
-        private set
-    private lateinit var config: MenuConfiguration
+    val config = ConcurrentHashMap<String, MenuConfiguration>()
 
     @Awake(LifeCycle.ENABLE)
     fun init() {
-        config = MenuConfiguration(source)
-        source.onReload {
-            config = MenuConfiguration(source)
+        newFolder(getDataFolder(), "ui/gem").listFiles { file -> file.extension == "yml" }?.forEach { file ->
+            val source = Configuration.loadFromFile(file)
+            source.onReload {
+                config += file.nameWithoutExtension.lowercase() to MenuConfiguration(source)
+            }
+            config += file.nameWithoutExtension.lowercase() to MenuConfiguration(source)
         }
     }
 
     fun openMenu(player: Player) {
+        val config = config[adaptPlayer(player).getLocale().lowercase()]
+            ?: config[ChesedSettings.defaultLanguage]
+            ?: config.values.firstOrNull()
+            ?: error("""
+                未检测到语言文件。
+                No language detected.
+            """.t())
+
         player.openMenu<PageableChest<Gem>>(config.title().buildToLegacyText()) {
             if (ChesedSettings.Menu.virtualize) {
                 virtualize()
@@ -50,7 +63,7 @@ object GemMenu {
             val slots = shape["gem:gem"].toList()
             slots(slots)
 
-            elements { Gem.registeredGems }
+            elements { Gem.registeredGems.values.toList() }
 
             onBuild(async = true) { _, inventory ->
                 shape.all("gem:gem", "Previous", "Next", "NoPrevious", "NoNext") { slot, index, item, _ ->
@@ -107,7 +120,7 @@ object GemMenu {
         onBuild { (_, extra, _, _, _, args) ->
             val player = args["player"] as? Player ?: return@onBuild EMPTY_ITEM
             val gem = args["gem"] as? Gem ?: return@onBuild EMPTY_ITEM
-            gem.generateIcon(extra, player.hasPermission("chesed.get-gem"))
+            gem.generateIcon(player, extra, player.hasPermission("chesed.get-gem"))
         }
         onClick { (_, _, _, event, args) ->
             if (event.clicker.hasPermission("chesed.get-gem")) {

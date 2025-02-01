@@ -16,14 +16,17 @@ import com.mcstarrysky.chesed.util.*
 import org.bukkit.Material
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
-import org.bukkit.persistence.PersistentDataType
 import taboolib.common.LifeCycle
+import taboolib.common.io.newFolder
 import taboolib.common.platform.Awake
+import taboolib.common.platform.function.adaptPlayer
+import taboolib.common.platform.function.getDataFolder
 import taboolib.common.platform.function.submitAsync
 import taboolib.common.util.replaceWithOrder
+import taboolib.common.util.t
 import taboolib.module.chat.colored
-import taboolib.module.configuration.Config
 import taboolib.module.configuration.Configuration
+import taboolib.module.lang.getLocale
 import taboolib.module.ui.openMenu
 import taboolib.module.ui.type.PageableChest
 import taboolib.module.ui.type.impl.ChestImpl
@@ -33,6 +36,7 @@ import taboolib.module.ui.virtual.inject
 import taboolib.module.ui.virtual.openVirtualInventory
 import taboolib.platform.util.giveItem
 import taboolib.platform.util.modifyLore
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Chesed
@@ -44,16 +48,16 @@ import taboolib.platform.util.modifyLore
 @MenuComponent("separator")
 object SeparatorMenu {
 
-    @Config("ui/separator.yml", autoReload = true)
-    lateinit var source: Configuration
-        private set
-    private lateinit var config: MenuConfiguration
+    val config = ConcurrentHashMap<String, MenuConfiguration>()
 
     @Awake(LifeCycle.ENABLE)
     fun init() {
-        config = MenuConfiguration(source)
-        source.onReload {
-            config = MenuConfiguration(source)
+        newFolder(getDataFolder(), "ui/separator").listFiles { file -> file.extension == "yml" }?.forEach { file ->
+            val source = Configuration.loadFromFile(file)
+            source.onReload {
+                config += file.nameWithoutExtension.lowercase() to MenuConfiguration(source)
+            }
+            config += file.nameWithoutExtension.lowercase() to MenuConfiguration(source)
         }
     }
 
@@ -61,6 +65,14 @@ object SeparatorMenu {
         // 防止刷新页面时触发 onClose 回调导致刷物品, 这是个曲线救国的办法
         lastMenu?.isUpdateTitle = true
         lastMenu?.isSkipCloseCallbackOnUpdateTitle = true
+
+        val config = config[adaptPlayer(player).getLocale().lowercase()]
+            ?: config[ChesedSettings.defaultLanguage]
+            ?: config.values.firstOrNull()
+            ?: error("""
+                未检测到语言文件。
+                No language detected.
+            """.t())
 
         val analyzed = separation?.analyze()
         player.openMenu<PageableChest<AnalyzedResult>>((config.title().buildToLegacyText())) {
@@ -109,6 +121,7 @@ object SeparatorMenu {
                     this += "gem" to gem
                     this += "separation" to separation
                     this += "gems" to gems
+                    this += "player" to player
                 })
                 onClick(slot) {
                     templates[it.rawSlot]?.handle(this, it) {
@@ -127,8 +140,7 @@ object SeparatorMenu {
                     }
                 } else if (event.rawSlot in playerInvRange) {
                     val item = (event.currentItem ?: return@onClick).clone().also { it.amount = 1 }
-                    val gemId = item.itemMeta?.get(ChesedSettings.Gem.nbt, PersistentDataType.STRING)
-                    val gem = gemId.let { Gem.registeredGems.firstOrNull { it.id == gemId } }
+                    val gem = Gem.getGem(item)
                     if (gem != null) {
                         if (gems.size == maximumGems) return@onClick
                         event.setPlayerBagItem(event.currentItem!!.also { it.amount -= 1 })
@@ -221,8 +233,9 @@ object SeparatorMenu {
     @MenuComponent
     private val gem = MenuFunctionBuilder {
         onBuild { (_, extra, _, _, _, args) ->
+            val player = args["player"] as? Player ?: return@onBuild EMPTY_ITEM
             val gem = args["gem"] as? Gem ?: return@onBuild EMPTY_ITEM
-            return@onBuild gem.generateIcon(extra)
+            return@onBuild gem.generateIcon(player, extra)
         }
         onClick { (_, _, menu, event, args) ->
             val gem = args["gem"] as? Gem ?: return@onClick

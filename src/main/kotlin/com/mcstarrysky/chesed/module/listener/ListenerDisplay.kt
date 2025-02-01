@@ -1,0 +1,97 @@
+package com.mcstarrysky.chesed.module.listener
+
+import com.mcstarrysky.chesed.api.nms.NMS
+import com.mcstarrysky.chesed.core.gem.Gem
+import com.mcstarrysky.chesed.util.isNull
+import org.bukkit.event.player.PlayerLocaleChangeEvent
+import taboolib.common.platform.event.EventPriority
+import taboolib.common.platform.event.SubscribeEvent
+import taboolib.module.nms.MinecraftVersion
+import taboolib.module.nms.PacketSendEvent
+
+/**
+ * Chesed
+ * com.mcstarrysky.chesed.module.listener.ListenerDisplay
+ *
+ * @author mical
+ * @since 2025/2/1 16:13
+ */
+object ListenerDisplay {
+
+    @SubscribeEvent(priority = EventPriority.MONITOR)
+    fun onPacketPlayOutOpenWindowMerchant(e: PacketSendEvent) {
+        if (e.packet.name == "PacketPlayOutOpenWindowMerchant" || e.packet.name == "ClientboundMerchantOffersPacket") {
+            try {
+                // 1.16 - 1.20.4 全部版本都可以直接读 b, 1.20.5 改成 c
+                val field = if (MinecraftVersion.isUniversal) "offers" else "b"
+                val merchant = e.packet.read<Any>(field, MinecraftVersion.isUniversal)!!
+                e.packet.write(field, NMS.instance.adaptMerchantRecipe(merchant, e.player))
+            } catch (e: Throwable) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    fun onPacketPlayInSetCreativeSlot(e: PacketSendEvent) {
+        if (e.packet.name == "PacketPlayInSetCreativeSlot" || e.packet.name == "ServerboundSetCreativeModeSlotPacket") {
+            try {
+                val origin = e.packet.read<Any>("itemStack", true)!!
+                val bkItem = NMS.instance.asBukkitCopy(origin)
+                if (bkItem.isNull) return
+                val adapted = Gem.toRevertMode(bkItem)
+                e.packet.write("itemStack", adapted)
+            } catch (e: Throwable) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.MONITOR)
+    fun onPacketPlayOutSetSlot(e: PacketSendEvent) {
+        if (e.packet.name == "PacketPlayOutSetSlot" || e.packet.name == "ClientboundContainerSetSlotPacket") {
+            try {
+                val field = if (MinecraftVersion.isUniversal) "itemStack" else "c"
+                val origin = e.packet.read<Any>(field)!!
+                val bkItem = NMS.instance.asBukkitCopy(origin)
+                if (bkItem.isNull) return
+                val adapted = NMS.instance.asNMSCopy(Gem.toDisplayMode(bkItem, e.player))
+                e.packet.write(field, adapted)
+            } catch (e: Throwable) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.MONITOR)
+    fun onPacketPlayOutWindowItems(e: PacketSendEvent) {
+        if (e.packet.name == "PacketPlayOutWindowItems" || e.packet.name == "ClientboundContainerSetContentPacket") {
+            try {
+                val field = if (MinecraftVersion.isUniversal) "items" else "b"
+                val slots = e.packet.read<List<Any>>(field)!!.toMutableList()
+                for (i in slots.indices) {
+                    val bkItem = NMS.instance.asBukkitCopy(slots[i])
+                    if (bkItem.isNull) continue
+                    val nmsItem = NMS.instance.asNMSCopy(Gem.toDisplayMode(bkItem, e.player))
+                    slots[i] = nmsItem
+                }
+                e.packet.write(field, slots)
+
+                if (MinecraftVersion.major >= 9) {
+                    val cursor = e.packet.read<Any>("carriedItem")!! // carriedItem
+                    val bkItem = NMS.instance.asBukkitCopy(cursor)
+                    if (bkItem.isNull) return
+                    val nmsItem = NMS.instance.asNMSCopy(Gem.toDisplayMode(bkItem, e.player))
+                    e.packet.write("carriedItem", nmsItem)
+                }
+            } catch (e: Throwable) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    @SubscribeEvent
+    fun e(e: PlayerLocaleChangeEvent) {
+        e.player.updateInventory()
+    }
+}

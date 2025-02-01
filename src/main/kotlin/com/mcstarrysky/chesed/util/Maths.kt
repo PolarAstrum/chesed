@@ -6,6 +6,7 @@ import redempt.crunch.functional.EvaluationEnvironment
 import redempt.crunch.functional.Function
 import taboolib.common.platform.function.warning
 import taboolib.common.util.random
+import taboolib.common.util.t
 import taboolib.common5.format
 import kotlin.math.max
 import kotlin.math.min
@@ -45,7 +46,10 @@ object Maths {
         env.setVariableNames(*variables.toTypedArray())
         env.addFunctions(rand, min, max, roundBy)
         val compiled = runCatching { Crunch.compileExpression(expression, env) }.getOrElse {
-            error("compiling", this, variables, doubleArrayOf(), it)
+            error("""
+                编译
+                compiling
+            """.t(), this, variables, doubleArrayOf(), it)
             null
         }
 
@@ -70,23 +74,44 @@ object Maths {
             env.setVariableNames(*variables.toTypedArray())
             env.addFunctions(rand, min, max, roundBy)
             runCatching { Crunch.compileExpression(expression, env) }.getOrElse {
-                error("compiling", this, variables, values, it)
+                error("""
+                    编译
+                    compiling
+                """.t(), this, variables, values, it)
                 null
             }
         }
 
         return runCatching { compiled?.evaluate(*values) }.getOrElse {
-            error("evaluating", this, variables, values, it)
+            error("""
+                计算
+                evaluating
+            """.t(), this, variables, values, it)
             0.0
         } ?: 0.0
     }
 
     private fun error(action: String, expression: String, variables: List<String>, values: DoubleArray, error: Throwable) {
-        warning("Error occurred while $action expression!")
-        warning("|- Expression: $expression")
-        warning("|- Variables: $variables")
-        warning("|- Values: ${values.toList()}")
-        warning("|- Error: $error")
+        warning("""
+            $action 数学表达式 时遇到错误！
+            Error occurred while $action expression!
+        """.t())
+        warning("""
+            |- 表达式：$expression
+            |- Expression: $expression
+        """.t())
+        warning("""
+            |- 参数：$variables
+            |- Variables: $variables
+        """.t())
+        warning("""
+            |- 参数值：${values.toList()}
+            |- Values: ${values.toList()}
+        """.t())
+        warning("""
+            |- 错误：$error
+            |- Error: $error
+        """.t())
     }
 
     private val variableRegex = "\\{([^}]+)}".toRegex()

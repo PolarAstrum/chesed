@@ -1,0 +1,67 @@
+
+
+#         Powered by TabooLib 6.2         #
+
+
+prefix: '&8\[&{#8cc269}Chesed&8\]'
+
+plugin-reload: '{prefix} &fPlugin reloaded &8({0} ms)'
+plugin-migrate-exception: '{prefix} &fMigration requires plugin NereusOpus!'
+plugin-migrate-missing: '{prefix} &fData file {0} not found, skipping migration!'
+plugin-migrate-es: '{prefix} &fSuccessfully migrated data from EnchantSeparator &8({0} ms)'
+plugin-migrate-old: '{prefix} &fSuccessfully migrated data from the old version({0}) &8({1} ms)'
+
+command-give-other: '{prefix} &fGiven {1} auxiliary item(s) {2} to player {0}!'
+command-give-receive: '{prefix} &fReceived {0} auxiliary item(s) {1}!'
+command-give-self: '{prefix} &fGiven yourself {0} auxiliary item(s) {1}!'
+
+# Leave empty to disable messages
+separate-permission-denied: '{prefix} &fInsufficient permissions to use removal!'
+separate-not-analyzed: '{prefix} &fEnchantment not analyzed, cannot remove!'
+separate-blacklist: '{prefix} &fThis enchantment cannot be separated!'
+separate-cost-not-enough: '{prefix} &fInsufficient {economy} &ffor removal! Required: {cost}, Your balance: {balance}'
+separate-cost: '{prefix} &fSuccessfully removed enchantment {enchant}!'
+separate-fail: '{prefix} &fUnfortunately, removal failed!'
+
+economy-exp-level: 'Experience Levels'
+economy-vault: 'Vault'
+economy-player-points: 'Points'
+# Supports CoinsEngine economy plugin
+# economy-coins-engine-currency-name: 'Currency Name'
+
+command-helper:
+  - '&7'
+  - '  [Chesed](b;c=#8cc269;h=&7Chesed Enchantment Removal Plugin) &7v{pluginVersion}'
+  - '&7'
+  - '  &7Command: [&f/chesed &8]\[...\]](h=&f/chesed &8\[...\];suggest=/chesed )'
+  - '  &7Arguments:'
+  - '{subCommands}'
+  - '&7'
+command-sub:
+  - '    &8- [&f{name}](h=/chesed {name} {usage}&8- &7{description};suggest=/chesed {name})'
+  - '      &7{description}'
+command-argument-missing:
+  - '{prefix} &7Missing arguments for &f{name}'
+  - '{prefix} &7Usage:'
+  - '{prefix} &7/chesed {name} {usage}&8- &7{description}'
+command-argument-wrong:
+  - '{prefix} &7Invalid arguments for &f{name}'
+  - '{prefix} &7Usage:'
+  - '{prefix} &7/chesed {name} {usage}&8- &7{description}'
+command-argument-unknown:
+  - '{prefix} &7Unknown command &f{name}'
+  - '{prefix} &7Did you mean:'
+  - '{prefix} &f{similar}'
+command-incorrect-sender: '{prefix} &7Command &f{name} &7can only be executed by &fplayers'
+
+command-subCommands-gem-description: 'Open auxiliary items menu'
+command-subCommands-gem-usage: '&7<&8player&7>'
+
+command-subCommands-menu-description: 'Open removal interface'
+command-subCommands-menu-usage: '&7<&8player&7>'
+
+command-subCommands-migrate-description: 'Migrate legacy plugin data'
+command-subCommands-migrate-usage: ''
+
+command-subCommands-reload-description: 'Reload plugin'
+command-subCommands-reload-usage: ''

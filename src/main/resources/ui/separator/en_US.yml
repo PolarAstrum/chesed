@@ -1,0 +1,129 @@
+
+
+#         Powered by TabooLib 6.2         #
+
+
+title: "Enchantment Removal Station"
+
+shape:
+  - '========='
+  - '=m==#BBB='
+  - '=M===BBB='
+  - '====i===='
+  - '=TTTTTpn='
+  - '========='
+
+templates:
+  '=':
+    material: BLACK_STAINED_GLASS_PANE
+    name: '&7'
+
+  '#':
+    material: SPYGLASS
+    name: '&{#5cb3cc}Auxiliary Item Slot' # Turquoise
+    lore:
+      - '&7Click an item in your inventory to place it here'
+      - '&7Removal information below will update after placement'
+
+  'm':
+    material: FURNACE_MINECART
+    name: '&{#5dbe8a}Equipment Slot' # Emerald
+    lore:
+      - '&7Click equipment in your inventory to place it here'
+      - '&7Separatable enchantments will appear below after placement'
+
+  'M':
+    material: AIR
+    feature:
+      - ==: Functional
+        keyword: "separator:item"
+        lore:
+          - ''
+          - "&eClick to retrieve this equipment"
+
+  'i':
+    material: BAMBOO_HANGING_SIGN
+    name: "&{#fbcd31}Removal Information" # Amber
+    lore:
+      - "&7No equipment or auxiliary items uploaded"
+      - "&7Removal details will display here after upload"
+    feature:
+      - ==: Functional
+        keyword: "separator:info"
+        lore:
+          - "{header}"
+          - "{gems-header}"
+          - "{privilege-header}"
+        header:
+          - "&7Enchantments to be removed: &e{amount}"
+        gems-header:
+          - ""
+          - "&7Auxiliary Items:"
+          - "&7- &b{gem}"
+        gems: "&b{id} &e{effect}"
+        effect-extra: "Removal entries +{extra}"
+        effect-full: "Level retention"
+        effect-discount: "Additional cost discount"
+        effect-success-rate: "Success rate boost"
+        effect-unknown: "Unknown"
+        privilege-header:
+          - "&8"
+          - "&7Privilege Bonuses:"
+          - "&7- &a{privilege}"
+        privilege-extra: "Increased removal quantity"
+        privilege-keep-level: "Level preservation"
+        privilege-discount: "Price reduction"
+        privilege-success-rate: "Success rate bonus"
+
+  'T':
+    material: ENCHANTED_BOOK
+    name: "&eEnchanted Book"
+    lore:
+      - "&7Enchantment: &f{name}"
+      - "&7Post-removal level: &a{afterLevel}"
+      - "&7"
+      - "&7Additional costs:"
+      - "&7- {cost}"
+    feature:
+      - ==: Functional
+        keyword: "separator:enchantment"
+        cost: "&f{economy}&7: {value}"
+        blacklist-material: BARRIER
+        blacklist:
+          - "&7Enchantment: {name}"
+          - "&7"
+          - "&{#f2481b}This enchantment cannot be removed"
+        not-analyzed-material: BARRIER
+        not-analyzed:
+          - "&7Enchantment: {name}"
+          - "&7"
+          - "&{#f2481b}Not analyzed, cannot remove"
+
+  'B':
+    material: AIR
+    feature:
+      - ==: Functional
+        keyword: "separator:gem"
+        lore:
+          - "&7"
+          - "&eClick to retrieve this item"
+
+  'p':
+    material: ARROW
+    name: "&fPrevious Page"
+    feature: Previous
+
+  'P':
+    material: FEATHER
+    name: "&fNo Previous Page"
+    feature: NoPrevious
+
+  'n':
+    material: ARROW
+    name: "&fNext Page"
+    feature: Next
+
+  'N':
+    material: FEATHER
+    name: "&fNo Next Page"
+    feature: NoNext

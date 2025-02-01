@@ -7,9 +7,7 @@ import org.bukkit.inventory.ItemStack
 import taboolib.module.chat.component
 import taboolib.module.ui.ClickEvent
 import taboolib.module.ui.ClickType
-import taboolib.platform.util.asLangText
-import taboolib.platform.util.asLangTextList
-import taboolib.platform.util.asLangTextOrNull
+import taboolib.platform.util.*
 import taboolib.platform.util.sendLang
 import java.util.concurrent.ThreadLocalRandom
 
@@ -30,6 +28,11 @@ val EMPTY_ITEM = ItemStack(Material.AIR)
 fun random(v: Double): Boolean {
     return ThreadLocalRandom.current().nextDouble() * 100 <= v
 }
+
+/**
+ * 判断物品是否为 null 或是空气方块
+ */
+val ItemStack?.isNull get() = this?.isAir ?: true
 
 fun Location.serializeToString(): String {
     return "${world?.name}~$blockX,$blockY,$blockZ"

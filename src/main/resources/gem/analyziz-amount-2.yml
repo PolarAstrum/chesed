@@ -1,0 +1,19 @@
+
+
+#         Powered by TabooLib 6.2         #
+
+
+item:
+  material: AMETHYST_SHARD
+  name: "&{#0eb0c9}解析词条增幅器(中)"
+  lore:
+    - "&7在卸魔台内使用此道具"
+    - "&7使该次解析的附魔数量 &a+2"
+extra: 2
+language:
+  en_US:
+    material: AMETHYST_SHARD
+    name: "&{#0eb0c9}Enchantment Analysis Amplifier (Medium)"
+    lore:
+      - "&7Use this item in the Disenchantment Table"
+      - "&7Increases the number of enchants extracted &a+2"

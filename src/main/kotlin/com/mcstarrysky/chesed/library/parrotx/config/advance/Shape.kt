@@ -5,6 +5,7 @@ import com.mcstarrysky.chesed.library.parrotx.MenuItem
 import com.mcstarrysky.chesed.library.parrotx.MenuKeyword
 import com.mcstarrysky.chesed.library.parrotx.config.MenuConfiguration
 import com.mcstarrysky.chesed.library.parrotx.config.MenuSection
+import taboolib.common.util.t
 
 fun interface Shaper {
     fun shape(slot: Int, index: Int, item: MenuItem, keyword: MenuKeyword)
@@ -40,7 +41,10 @@ class ShapeConfiguration(val holder: MenuConfiguration) {
     }
 
     operator fun get(slot: Int): Char =
-        requireNotNull(flatten.elementAtOrNull(slot)) { "尝试获取越界槽位的字符: $slot" }
+        requireNotNull(flatten.elementAtOrNull(slot)) { """
+            尝试获取越界槽位的字符: $slot
+            Attempt to retrieve characters from out of bounds slots: $slot
+        """.t() }
 
     operator fun get(ref: Char, empty: Boolean = false, multi: Boolean = true): Set<Int> {
         val indexes = LinkedHashSet<Int>()
@@ -50,10 +54,16 @@ class ShapeConfiguration(val holder: MenuConfiguration) {
             }
         }
         if (!empty && indexes.isEmpty()) {
-            MenuSection.SHAPE incorrect "未映射字符 $ref"
+            MenuSection.SHAPE incorrect """
+                未映射字符 $ref
+                Unmapped character $ref
+            """.t()
         }
         if (!multi && indexes.size > 1) {
-            MenuSection.SHAPE incorrect "字符 $ref 映射了多个位置"
+            MenuSection.SHAPE incorrect """
+                字符 $ref 映射了多个位置。
+                The character $ref maps multiple positions.
+            """.t()
         }
         return indexes
     }
@@ -66,10 +76,16 @@ class ShapeConfiguration(val holder: MenuConfiguration) {
         }
 
         if (!empty && indexes.isEmpty()) {
-            MenuSection.SHAPE incorrect "未映射 Functional 关键词 $keyword($ref)"
+            MenuSection.SHAPE incorrect """
+                未映射 Functional 关键词 $keyword($ref)。
+                Functional keyword $keyword($ref) not mapped.
+            """.t()
         }
         if (!multi && indexes.size > 1) {
-            MenuSection.SHAPE incorrect "Functional 关键词 $keyword($ref) 映射了多个位置"
+            MenuSection.SHAPE incorrect """
+                Functional 关键词 $keyword($ref) 映射了多个位置。
+                Functional keyword $keyword($ref) maps multiple positions.
+            """.t()
         }
         return indexes
     }

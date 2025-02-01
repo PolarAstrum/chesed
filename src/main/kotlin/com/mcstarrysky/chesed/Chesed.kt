@@ -17,9 +17,14 @@
 package com.mcstarrysky.chesed
 
 import com.mcstarrysky.chesed.core.compat.EnchantCompat
+import taboolib.common.LifeCycle
+import taboolib.common.io.runningResourcesInJar
+import taboolib.common.platform.Awake
 import taboolib.common.platform.Platform
 import taboolib.common.platform.Plugin
+import taboolib.common.platform.function.getDataFolder
 import taboolib.common.platform.function.pluginVersion
+import taboolib.common.platform.function.releaseResourceFile
 import taboolib.module.lang.Language
 import taboolib.module.metrics.Metrics
 import taboolib.module.metrics.charts.SimplePie
@@ -34,7 +39,20 @@ import taboolib.module.ui.virtual.InventoryHandler
  */
 object Chesed : Plugin() {
 
+    /**
+     * 必须在 INIT 生命周期内运行
+     */
+    @Awake(LifeCycle.INIT)
+    fun init() {
+        if (!getDataFolder().exists()) {
+            runningResourcesInJar.keys.filter {
+                it.startsWith("gem") || it.startsWith("ui")
+            }.forEach(::releaseResourceFile)
+        }
+    }
+
     override fun onEnable() {
+        Language.default = ChesedSettings.defaultLanguage
         Language.enableFileWatcher = true
         Language.enableSimpleComponent = true
         if (ChesedSettings.Menu.virtualize) {

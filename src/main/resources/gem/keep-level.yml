@@ -1,0 +1,19 @@
+
+
+#         Powered by TabooLib 6.2         #
+
+
+item:
+  material: EMERALD
+  name: "&{#bacf65}等级保留符文" # 苹果绿
+  lore:
+    - "&7在卸魔台内使用此道具"
+    - "&7使该次解析的附魔等级与原等级相同"
+full: true
+language:
+  en_US:
+    material: EMERALD
+    name: "&{#bacf65}Level Preservation Rune"
+    lore:
+      - "&7Use this item in the Disenchantment Table"
+      - "&7Preserves original enchantment levels after disenchantment"

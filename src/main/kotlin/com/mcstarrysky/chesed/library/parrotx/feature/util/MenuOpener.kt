@@ -1,6 +1,7 @@
 package com.mcstarrysky.chesed.library.parrotx.feature.util
 
 import com.mcstarrysky.chesed.library.parrotx.data.ActionContext
+import taboolib.common.util.t
 
 interface MenuOpener {
 
@@ -19,7 +20,10 @@ class MenuOpenerBuilder(name: String? = null, builder: MenuOpenerBuilder.() -> U
         internal set
 
     private var handler: (ActionContext) -> Unit = {
-        throw NotImplementedError("未调用 onOpen 方法实现该打开方式")
+        throw NotImplementedError("""
+            未调用 onOpen 方法实现该打开方式。
+            The onOpen method was not called to implement this opening method.
+        """.t())
     }
 
     init {

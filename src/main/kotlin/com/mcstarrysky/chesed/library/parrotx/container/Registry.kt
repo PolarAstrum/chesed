@@ -2,13 +2,18 @@
 
 package com.mcstarrysky.chesed.library.parrotx.container
 
+import taboolib.common.util.t
+
 abstract class Registry<K, V>(val registered: MutableMap<K, V>) : Map<K, V> by registered {
     open fun transformKey(key: K): K = key
 
     open fun register(key: K, value: V, force: Boolean = false) {
         // requireNotNull(value) { "尝试向 ${this::class.java.canonicalName} 注册空值" }
         val transformed = transformKey(key)
-        require(force || transformed !in registered) { "尝试向 ${this::class.java.canonicalName} 重复注册 $key" }
+        require(force || transformed !in registered) { """
+            尝试向 ${this::class.java.canonicalName} 重复注册 $key
+            Attempt to register $key repeatedly with ${this::class.java.canonicalName}
+        """.t() }
         registered[transformed] = value
     }
 

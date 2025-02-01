@@ -12,6 +12,7 @@ import com.mcstarrysky.chesed.library.parrotx.feature.FunctionalFeature
 import com.mcstarrysky.chesed.library.parrotx.registry.MenuFeatures
 import com.mcstarrysky.chesed.util.buildToLegacyText
 import taboolib.common.platform.function.warning
+import taboolib.common.util.t
 import taboolib.library.configuration.ConfigurationSection
 import taboolib.library.xseries.XItemStack
 import taboolib.module.ui.ClickEvent
@@ -32,7 +33,10 @@ class MenuItem(
 
     constructor(config: MenuConfiguration, section: ConfigurationSection) : this(
         config,
-        requireNotNull(section.name.firstOrNull()) { "无法获取模板的映射字符" },
+        requireNotNull(section.name.firstOrNull()) { """
+            无法获取模板的映射字符。
+            Unable to obtain the mapping characters of the template.
+        """.t() },
         MultimapBuilder
             .treeKeys(String.CASE_INSENSITIVE_ORDER)
             .linkedListValues()
@@ -47,21 +51,33 @@ class MenuItem(
                                 is Map<*, *> -> {
                                     val extra = value.mapKeys { (key, _) -> "$key" }
                                     val type = requireNotNull(extra["=="] ?: extra["type"]) {
-                                        "未指定 Feature 类型"
+                                        """
+                                            未指定 Feature 类型。
+                                            Feature type not specified.
+                                        """.t()
                                     }.toString().lowercase()
                                     put(type, extra)
                                 }
 
                                 null -> return@forEach
-                                else -> throw IllegalArgumentException("不支持的 Feature 配置格式: $value (${value.javaClass.canonicalName})")
+                                else -> throw IllegalArgumentException("""
+                                    不支持的 Feature 配置格式: $value (${value.javaClass.canonicalName})
+                                    Unsupported Feature configuration format: $value (${value.javaClass.canonicalName})
+                                """.t())
                             }
                         }
 
-                        else -> throw IllegalArgumentException("不支持的 Feature 配置格式: $feature (${feature.javaClass.canonicalName})")
+                        else -> throw IllegalArgumentException("""
+                            不支持的 Feature 配置格式: $feature (${feature.javaClass.canonicalName})
+                            Unsupported Feature configuration format: $feature (${feature.javaClass.canonicalName}
+                        """.t())
                     }
                 }
             },
-        requireNotNull(section["material"]?.toString()) { "未指定 Material" }.let { material ->
+        requireNotNull(section["material"]?.toString()) { """
+            未指定 Material。
+            Material not specified.
+        """.t() }.let { material ->
             if (material.equals("AIR", true)) {
                 ItemStack(Material.AIR)
             } else {
@@ -78,7 +94,10 @@ class MenuItem(
                         }
                     }
                 } catch (ex: Throwable) {
-                    throw IllegalArgumentException("无法获取模板的显示物品", ex)
+                    throw IllegalArgumentException("""
+                        无法获取模板的显示物品。
+                        Unable to obtain display items for template.
+                    """.t(), ex)
                 }
             }
         }
@@ -87,14 +106,23 @@ class MenuItem(
     fun build(slot: Int, index: Int, args: Map<String, Any?>): ItemStack {
         var result = icon
         features.asMap().forEach { (type, extras) ->
-            val feature = MenuFeatures[type] ?: return@forEach warning("模板 $char 配置了一项未知的 Feature: $type")
+            val feature = MenuFeatures[type] ?: return@forEach warning("""
+                模板 $char 配置了一项未知的 Feature: $type
+                Template $char is configured with an unknown feature: $type
+            """.t())
             extras.forEach { extra ->
                 val context = BuildContext(config, extra, slot, index, result, args)
                 try {
                     result = feature.build(context)
                 } catch (ex: Throwable) {
-                    warning("模版 $char 在通过 Feature 构建图标时遇到错误: $type")
-                    warning("上下文: $context")
+                    warning("""
+                        模版 $char 在通过 Feature 构建图标时遇到错误: $type
+                        Template $char encountered an error while building icons through Feature: $type
+                    """.t())
+                    warning("""
+                        上下文: $context
+                        Context: $context
+                    """.t())
                     ex.printStackTrace()
                 }
             }
@@ -112,14 +140,23 @@ class MenuItem(
 
     fun handle(menu: Menu, event: ClickEvent, args: Map<String, Any?>) {
         features.asMap().forEach { (type, extras) ->
-            val feature = MenuFeatures[type] ?: return@forEach warning("模板 $char 配置了一项未知的 Feature: $type")
+            val feature = MenuFeatures[type] ?: return@forEach warning("""
+                模板 $char 配置了一项未知的 Feature: $type
+                Template $char is configured with an unknown feature: $type
+            """.t())
             extras.forEach { extra ->
                 val context = ActionContext(config, extra, menu, event, args)
                 try {
                     feature.handle(context)
                 } catch (ex: Throwable) {
-                    warning("模版 $char 在通过 Feature 响应点击时遇到错误: $type")
-                    warning("上下文: $context")
+                    warning("""
+                        模版 $char 在通过 Feature 响应点击时遇到错误: $type
+                        Template $char encountered an error while responding to clicks through Feature: $type
+                    """.t())
+                    warning("""
+                        上下文: $context
+                        Context: $context
+                    """.t())
                     ex.printStackTrace()
                 }
             }

@@ -26,7 +26,7 @@ taboolib {
             name("CoinsEngine").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "允许卸魔成功或失败时触发 Kether 脚本(播放音效等)"
+            "update-info" to "支持多语言, 重构配置格局"
     }
     env {
         // 安装模块

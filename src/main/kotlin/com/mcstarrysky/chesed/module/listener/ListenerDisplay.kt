@@ -7,6 +7,7 @@ import org.bukkit.event.player.PlayerLocaleChangeEvent
 import taboolib.common.platform.event.EventPriority
 import taboolib.common.platform.event.SubscribeEvent
 import taboolib.module.nms.MinecraftVersion
+import taboolib.module.nms.PacketReceiveEvent
 import taboolib.module.nms.PacketSendEvent
 
 /**
@@ -33,13 +34,13 @@ object ListenerDisplay {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    fun onPacketPlayInSetCreativeSlot(e: PacketSendEvent) {
+    fun onPacketPlayInSetCreativeSlot(e: PacketReceiveEvent) {
         if (e.packet.name == "PacketPlayInSetCreativeSlot" || e.packet.name == "ServerboundSetCreativeModeSlotPacket") {
             try {
                 val origin = e.packet.read<Any>("itemStack", true)!!
                 val bkItem = NMS.instance.asBukkitCopy(origin)
                 if (bkItem.isNull) return
-                val adapted = Gem.toRevertMode(bkItem)
+                val adapted = NMS.instance.asNMSCopy(Gem.toRevertMode(bkItem))
                 e.packet.write("itemStack", adapted)
             } catch (e: Throwable) {
                 e.printStackTrace()

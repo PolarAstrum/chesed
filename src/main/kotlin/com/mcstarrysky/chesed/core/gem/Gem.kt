@@ -88,7 +88,7 @@ data class Gem(
      */
     @Suppress("UNCHECKED_CAST")
     fun generateIcon(viewer: Player, extra: Map<String, Any?>, obtain: Boolean = true): ItemStack {
-        return getItem(viewer).clone().also {
+        return getItem(viewer).also {
             it.modifyMeta<ItemMeta> { remove(ChesedSettings.Gem.nbt) }
             if (obtain) it.modifyLore {
                 addAll((extra["lore"] as List<String>).colored())

@@ -17,13 +17,13 @@ taboolib {
         dependencies {
             name("Vault").optional(true)
             name("PlayerPoints").optional(true)
+            name("CoinsEngine").optional(true)
 
             name("EcoEnchants").optional(true)
             name("NereusOpus").optional(true)
             name("Aiyatsbus").optional(true)
 
             name("UltraBind").optional(true)
-            name("CoinsEngine").optional(true)
         }
         (bukkitNodes as MutableMap<Any, Any>) +=
             "update-info" to "支持多语言, 重构配置格局"
@@ -34,7 +34,7 @@ taboolib {
         forceDownloadInDev = false
     }
     version { taboolib = "6.2.2" }
-    relocate("redempt", "com.mcstarrysky.chesed.library")
+    relocate("redempt", "cc.polarastrum.chesed.library")
 }
 
 repositories {
@@ -52,7 +52,7 @@ dependencies {
     compileOnly("public:UltraBind:1.0.0")
     compileOnly("public:nightcore:2.7.3")
     compileOnly("public:CoinsEngine:1")
-    compileOnly("com.mcstarrysky:aiyatsbus:1.0.0-pre8")
+    compileOnly("cc.polarastrum:Aiyatsbus:1.0.0-pre23")
     compileOnly("com.willfp:eco:6.73.3")
     compileOnly("com.willfp:EcoEnchants:12.17.0")
     compileOnly("org.black_ixx:playerpoints:3.2.7")

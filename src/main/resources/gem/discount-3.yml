@@ -3,29 +3,36 @@
 #         Powered by TabooLib 6.2         #
 
 
+name: "卸魔折扣券III"
 item:
   material: PAPER
-  name: "&{#ec9bad}卸魔折扣券(大)"
+  name: "&{#ec9bad}卸魔折扣券(大)" # 粉团花红
   lore:
     - "&7在卸魔台内使用此道具"
     - "&7使该次解析的额外消耗 &a-30%"
 discount: "{value}*0.7"
 language:
   en_US:
-    material: PAPER
-    name: "&{#ec9bad}Disenchantment Discount Coupon (Major)"
-    lore:
-      - "&7Use this item in the Disenchantment Table"
-      - "&7Reduces additional disenchantment cost by &a30%"
+    name: "Disenchantment DiscountCoupon III"
+    item:
+      material: PAPER
+      name: "&{#ec9bad}Disenchantment Discount Coupon (Major)"
+      lore:
+        - "&7Use this item in the Disenchantment Table"
+        - "&7Reduces additional disenchantment cost by &a30%"
   zh_TW:
-    material: PAPER
-    name: "&{#ec9bad}卸魔折扣券(大)" # 粉團花紅
-    lore:
-      - "&7於卸魔台中使用此道具"
-      - "&7令該次解析的額外消耗減少 &a30%"
+    name: "卸魔折扣券III"
+    item:
+      material: PAPER
+      name: "&{#ec9bad}卸魔折扣券(大)" # 粉團花紅
+      lore:
+        - "&7於卸魔台中使用此道具"
+        - "&7令該次解析的額外消耗減少 &a30%"
   zh_HK:
-    material: PAPER
-    name: "&{#ec9bad}卸魔折扣券(大)" # 粉團花紅
-    lore:
-      - "&7於卸魔台中使用此道具"
-      - "&7令該次解析的額外消耗減少 &a30%"
+    name: "卸魔折扣券III"
+    item:
+      material: PAPER
+      name: "&{#ec9bad}卸魔折扣券(大)" # 粉團花紅
+      lore:
+        - "&7於卸魔台中使用此道具"
+        - "&7令該次解析的額外消耗減少 &a300%"

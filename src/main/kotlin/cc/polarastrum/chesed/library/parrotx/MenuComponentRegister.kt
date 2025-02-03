@@ -1,0 +1,81 @@
+@file:Suppress("PackageDirectoryMismatch")
+
+package cc.polarastrum.chesed.util.inject
+
+import cc.polarastrum.chesed.library.parrotx.MenuComponent
+import cc.polarastrum.chesed.library.parrotx.MenuFeature
+import cc.polarastrum.chesed.library.parrotx.MenuKeyword
+import cc.polarastrum.chesed.library.parrotx.feature.util.*
+import cc.polarastrum.chesed.library.parrotx.registry.MenuFeatures
+import cc.polarastrum.chesed.library.parrotx.registry.MenuFunctions
+import cc.polarastrum.chesed.library.parrotx.registry.MenuOpeners
+import cc.polarastrum.chesed.library.parrotx.registry.VariableProviders
+import taboolib.common.LifeCycle
+import taboolib.common.inject.ClassVisitor
+import taboolib.common.platform.Awake
+import taboolib.library.reflex.ClassField
+import taboolib.library.reflex.ReflexClass
+
+@Awake
+internal object MenuComponentRegister : ClassVisitor() {
+
+    private val cached: MutableMap<ReflexClass, String> = HashMap()
+
+    override fun getLifeCycle(): LifeCycle = LifeCycle.LOAD
+
+    override fun visitStart(clazz: ReflexClass) {
+        val instance = findInstance(clazz) ?: return
+
+        when {
+            MenuFeature::class.java.isAssignableFrom(instance.javaClass) -> MenuFeatures.register(instance as MenuFeature)
+            MenuFunction::class.java.isAssignableFrom(instance.javaClass) -> MenuFunctions.register(instance as MenuFunction)
+            MenuOpener::class.java.isAssignableFrom(instance.javaClass) -> MenuOpeners.register(instance as MenuOpener)
+            VariableProvider::class.java.isAssignableFrom(instance.javaClass) -> VariableProviders.register(instance as VariableProvider)
+        }
+
+        cached.computeIfAbsent(clazz) compute@{
+            if (!clazz.hasAnnotation(MenuComponent::class.java)) return@compute ""
+            val annotation = clazz.getAnnotation(MenuComponent::class.java)
+            buildString {
+                append(annotation.property<String>("name")?.ifBlank(it::simpleName))
+                append(MenuKeyword.DEFAULT_DELIMITER)
+            }
+        }
+    }
+
+    override fun visit(field: ClassField, owner: ReflexClass) {
+        val instance = findInstance(owner)
+        if (instance == null || !field.isAnnotationPresent(MenuComponent::class.java)) {
+            return
+        }
+        val name = field.getAnnotation(MenuComponent::class.java).property<String>("name")?.takeIf(String::isNotBlank) ?: field.name
+        val group = cached[owner] ?: return
+
+        val fieldType = field.fieldType
+        when {
+            MenuFunction::class.java.isAssignableFrom(fieldType) -> {
+                val function = field.get(instance) as MenuFunction
+                if (function is MenuFunctionBuilder) {
+                    function.name = "$group$name"
+                }
+                MenuFunctions.register(function)
+            }
+
+            MenuOpener::class.java.isAssignableFrom(fieldType) -> {
+                val opener = field.get(instance) as MenuOpener
+                if (opener is MenuOpenerBuilder) {
+                    opener.name = "$group$name"
+                }
+                MenuOpeners.register(opener)
+            }
+
+            VariableProvider::class.java.isAssignableFrom(fieldType) -> {
+                val provider = field.get(instance) as VariableProvider
+                if (provider is VariableProviderBuilder) {
+                    provider.name = "$group$name"
+                }
+                VariableProviders.register(provider)
+            }
+        }
+    }
+}

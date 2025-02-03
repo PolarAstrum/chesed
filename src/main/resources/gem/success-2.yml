@@ -3,29 +3,36 @@
 #         Powered by TabooLib 6.2         #
 
 
+name: "成功率增幅器II"
 item:
   material: DIAMOND
-  name: "&{#fbda41}成功率增幅器(中)"
+  name: "&{#fbda41}成功率增幅器(中)" # 油菜花黄
   lore:
     - "&7在卸魔台内使用此道具"
     - "&7使该次解析的成功率 &a+8%"
 success-rate: "{value}*1.08"
 language:
   en_US:
-    material: DIAMOND
-    name: "&{#fbda41}Success Rate Amplifier (Medium)"
-    lore:
-      - "&7Use this item in the Disenchantment Table"
-      - "&7Increases disenchantment success rate by &a8%"
+    name: "Success Rate Amplifier II"
+    item:
+      material: DIAMOND
+      name: "&{#fbda41}Success Rate Amplifier (Medium)"
+      lore:
+        - "&7Use this item in the Disenchantment Table"
+        - "&7Increases disenchantment success rate by &a8%"
   zh_TW:
-    material: DIAMOND
-    name: "&{#fbda41}成功率增幅器(中)" # 油菜花黃
-    lore:
-      - "&7於卸魔台中使用此道具"
-      - "&7令該次解析的成功率提升 &a8%"
+    name: "成功率增幅器II"
+    item:
+      material: DIAMOND
+      name: "&{#fbda41}成功率增幅器(中)" # 油菜花黃
+      lore:
+        - "&7於卸魔台中使用此道具"
+        - "&7令該次解析的成功率提升 &a8%"
   zh_HK:
-    material: DIAMOND
-    name: "&{#fbda41}成功率增幅器(中)" # 油菜花黃
-    lore:
-      - "&7於卸魔台中使用此道具"
-      - "&7令該次解析的成功率提升 &a8%"
+    name: "成功率增幅器II"
+    item:
+      material: DIAMOND
+      name: "&{#fbda41}成功率增幅器(中)" # 油菜花黃
+      lore:
+        - "&7於卸魔台中使用此道具"
+        - "&7令該次解析的成功率提升 &a8%"

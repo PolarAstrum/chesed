@@ -3,29 +3,36 @@
 #         Powered by TabooLib 6.2         #
 
 
+name: "解析词条增幅器II"
 item:
   material: AMETHYST_SHARD
-  name: "&{#0eb0c9}解析词条增幅器(中)"
+  name: "&{#0eb0c9}解析词条增幅器(中)" # 孔雀蓝
   lore:
     - "&7在卸魔台内使用此道具"
     - "&7使该次解析的附魔数量 &a+2"
 extra: 2
 language:
   en_US:
-    material: AMETHYST_SHARD
-    name: "&{#0eb0c9}Enchantment Analysis Amplifier (Medium)"
-    lore:
-      - "&7Use this item in the Disenchantment Table"
-      - "&7Increases the number of enchants extracted &a+2"
+    name: "Enchantment Analysis Amplifier II"
+    item:
+      material: AMETHYST_SHARD
+      name: "&{#0eb0c9}Enchantment Analysis Amplifier (Medium)"
+      lore:
+        - "&7Use this item in the Disenchantment Table"
+        - "&7Increases the number of enchants extracted &a+2"
   zh_TW:
-    material: AMETHYST_SHARD
-    name: "&{#0eb0c9}解析詞條增幅器(中)" # 孔雀藍
-    lore:
-      - "&7於卸魔台中使用此道具"
-      - "&7令該次解析獲得的附魔數量 &a+2"
+    name: "解析詞條增幅器II"
+    item:
+      material: AMETHYST_SHARD
+      name: "&{#0eb0c9}解析詞條增幅器(中)" # 孔雀藍
+      lore:
+        - "&7於卸魔台中使用此道具"
+        - "&7令該次解析獲得的附魔數量 &a+2"
   zh_HK:
-    material: AMETHYST_SHARD
-    name: "&{#0eb0c9}解析詞條增幅器(中)" # 孔雀藍
-    lore:
-      - "&7於卸魔台中使用此道具"
-      - "&7令該次解析獲得的附魔數量 &a+2"
+    name: "解析詞條增幅器II"
+    item:
+      material: AMETHYST_SHARD
+      name: "&{#0eb0c9}解析詞條增幅器(中)" # 孔雀藍
+      lore:
+        - "&7於卸魔台中使用此道具"
+        - "&7令該次解析獲得的附魔數量 &a+2"

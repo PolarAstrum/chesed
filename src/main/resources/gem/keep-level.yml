@@ -3,6 +3,7 @@
 #         Powered by TabooLib 6.2         #
 
 
+name: "等级保留符文"
 item:
   material: EMERALD
   name: "&{#bacf65}等级保留符文" # 苹果绿
@@ -12,20 +13,26 @@ item:
 full: true
 language:
   en_US:
-    material: EMERALD
-    name: "&{#bacf65}Level Preservation Rune"
-    lore:
-      - "&7Use this item in the Disenchantment Table"
-      - "&7Preserves original enchantment levels after disenchantment"
+    name: "Level Preservation Rune"
+    item:
+      material: EMERALD
+      name: "&{#bacf65}Level Preservation Rune"
+      lore:
+        - "&7Use this item in the Disenchantment Table"
+        - "&7Preserves original enchantment levels after disenchantment"
   zh_TW:
-    material: EMERALD
-    name: "&{#bacf65}等級保留符文" # 蘋果綠
-    lore:
-      - "&7於卸魔台中使用此道具"
-      - "&7令該次解析的附魔等級與原等級相同"
+    name: "等級保留符文"
+    item:
+      material: EMERALD
+      name: "&{#bacf65}等級保留符文" # 蘋果綠
+      lore:
+        - "&7於卸魔台中使用此道具"
+        - "&7令該次解析的附魔等級與原等級相同"
   zh_HK:
-    material: EMERALD
-    name: "&{#bacf65}等級保留符文" # 蘋果綠
-    lore:
-      - "&7於卸魔台中使用此道具"
-      - "&7令該次解析的附魔等級與原等級相同"
+    name: "等級保留符文"
+    item:
+      material: EMERALD
+      name: "&{#bacf65}等級保留符文" # 蘋果綠
+      lore:
+        - "&7於卸魔台中使用此道具"
+        - "&7令該次解析的附魔等級與原等級相同"

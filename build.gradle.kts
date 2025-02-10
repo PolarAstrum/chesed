@@ -24,6 +24,7 @@ taboolib {
             name("Aiyatsbus").optional(true)
 
             name("UltraBind").optional(true)
+            name("MMOItems").optional(true)
         }
 //        (bukkitNodes as MutableMap<Any, Any>) +=
 //            "update-info" to "支持多语言, 重构配置格局"

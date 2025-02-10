@@ -1,5 +1,6 @@
 package com.mcstarrysky.chesed.core.data
 
+import com.mcstarrysky.chesed.core.compat.ItemLibraryCompat
 import com.mcstarrysky.chesed.ChesedSettings
 import com.mcstarrysky.chesed.core.compat.EnchantCompat
 import com.mcstarrysky.chesed.core.economy.Economy
@@ -69,9 +70,11 @@ class AnalyzedResult(
         resultLevel = if (keepLevel) level else max(1, ChesedSettings.DeEnchant.level.calculate("level" to level).toInt()) // 修正等级
 
         // 提前计算卸魔后的装备结果和卸魔出来的附魔书
-        resultItem = separation.originItem.clone().modifyMeta<ItemMeta> {
-            removeEnchant(enchantment)
-        }
+        resultItem = ItemLibraryCompat.fixItemEnchantments(
+            separation.originItem.clone().modifyMeta<ItemMeta> {
+                removeEnchant(enchantment)
+            }
+        )
         resultBook = buildItem(XMaterial.ENCHANTED_BOOK) {
             enchants += enchantment to resultLevel
         }

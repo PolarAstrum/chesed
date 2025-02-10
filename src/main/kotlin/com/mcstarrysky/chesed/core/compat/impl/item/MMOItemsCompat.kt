@@ -1,4 +1,4 @@
-package com.mcstarrysky.chesed.core.compat.impl.library
+package com.mcstarrysky.chesed.core.compat.impl.item
 
 import com.mcstarrysky.chesed.core.compat.ItemLibraryCompat
 import net.Indyuce.mmoitems.api.item.mmoitem.LiveMMOItem

@@ -25,23 +25,25 @@ taboolib {
 
             name("UltraBind").optional(true)
         }
-        (bukkitNodes as MutableMap<Any, Any>) +=
-            "update-info" to "支持多语言, 重构配置格局"
+//        (bukkitNodes as MutableMap<Any, Any>) +=
+//            "update-info" to "支持多语言, 重构配置格局"
     }
     env {
         // 安装模块
         install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Kether, Metrics)
         forceDownloadInDev = false
     }
-    version { taboolib = "6.2.2" }
+    version { taboolib = "6.2.3" }
     relocate("redempt", "cc.polarastrum.chesed.library")
 }
 
 repositories {
     mavenCentral()
     maven("https://jitpack.io")
-    maven("https://repo.auxilor.io/repository/maven-public/")
-    maven("https://repo.rosewooddev.io/repository/public/")
+    maven("https://repo.auxilor.io/repository/maven-public/") // EcoEnchants
+    maven("https://repo.rosewooddev.io/repository/public/") // PlayerPoints
+    maven("https://nexus.phoenixdevt.fr/repository/maven-public/") // MMOItems
+    maven("https://mvn.lumine.io/repository/maven-public/") // MythicLib
 }
 
 dependencies {
@@ -56,6 +58,8 @@ dependencies {
     compileOnly("com.willfp:eco:6.73.3")
     compileOnly("com.willfp:EcoEnchants:12.17.0")
     compileOnly("org.black_ixx:playerpoints:3.2.7")
+    compileOnly("net.Indyuce:MMOItems-API:6.9.5-SNAPSHOT")
+    compileOnly("io.lumine:MythicLib:1.1.6")
     taboo("com.github.Redempt:Crunch:1.0.7")
     compileOnly(kotlin("stdlib"))
     compileOnly(fileTree("libs"))

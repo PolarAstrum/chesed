@@ -2,6 +2,7 @@ package cc.polarastrum.chesed.core.data
 
 import cc.polarastrum.chesed.ChesedSettings
 import cc.polarastrum.chesed.core.compat.EnchantCompat
+import cc.polarastrum.chesed.core.compat.ItemLibraryCompat
 import cc.polarastrum.chesed.core.economy.Economy
 import cc.polarastrum.chesed.library.parrotx.function.singletons
 import cc.polarastrum.chesed.library.parrotx.function.variable
@@ -69,9 +70,11 @@ class AnalyzedResult(
         resultLevel = if (keepLevel) level else max(1, ChesedSettings.DeEnchant.level.calculate("level" to level).toInt()) // 修正等级
 
         // 提前计算卸魔后的装备结果和卸魔出来的附魔书
-        resultItem = separation.originItem.clone().modifyMeta<ItemMeta> {
-            removeEnchant(enchantment)
-        }
+        resultItem = ItemLibraryCompat.fixItemEnchantments(
+            separation.originItem.clone().modifyMeta<ItemMeta> {
+                removeEnchant(enchantment)
+            }
+        )
         resultBook = buildItem(XMaterial.ENCHANTED_BOOK) {
             enchants += enchantment to resultLevel
         }

@@ -73,7 +73,8 @@ class AnalyzedResult(
         resultItem = ItemLibraryCompat.fixItemEnchantments(
             separation.originItem.clone().modifyMeta<ItemMeta> {
                 removeEnchant(enchantment)
-            }
+            },
+            enchantment
         )
         resultBook = buildItem(XMaterial.ENCHANTED_BOOK) {
             enchants += enchantment to resultLevel

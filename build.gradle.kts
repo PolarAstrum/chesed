@@ -1,11 +1,11 @@
-@file:Suppress("UNCHECKED_CAST")
+// @file:Suppress("UNCHECKED_CAST")
 
 import io.izzel.taboolib.gradle.*
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     java
-    id("io.izzel.taboolib") version "2.0.22"
+    id("io.izzel.taboolib") version "2.0.23"
     id("org.jetbrains.kotlin.jvm") version "1.8.22"
 }
 
@@ -34,7 +34,7 @@ taboolib {
         install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Kether, Metrics)
         forceDownloadInDev = false
     }
-    version { taboolib = "6.2.3-test-2" }
+    version { taboolib = "6.2.3-3bbd210" }
     relocate("redempt", "cc.polarastrum.chesed.library")
 }
 

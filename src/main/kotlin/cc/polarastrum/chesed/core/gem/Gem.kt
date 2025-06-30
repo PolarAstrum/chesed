@@ -142,18 +142,19 @@ data class Gem(
                 if (item.itemMeta?.displayName !in gem.languageItems.values.map { it.itemMeta?.displayName }) {
                     setDisplayName(item.itemMeta!!.displayName)
                     this["chesed_display_name", PersistentDataType.STRING] = item.itemMeta!!.displayName
+                    this["chesed_amount", PersistentDataType.INTEGER] = item.amount
                 }
-            }
+            }.apply { this.amount = item.amount }
         }
 
         fun toRevertMode(item: ItemStack): ItemStack {
             val gem = getGem(item) ?: return item
             return gem.item.clone().modifyMeta<ItemMeta> {
-                val name = this["chesed_display_name", PersistentDataType.STRING]
+                val name = item.itemMeta?.get("chesed_display_name", PersistentDataType.STRING)
                 if (name != null) {
                     setDisplayName(name)
                 }
-            }
+            }.apply { this.amount = item.itemMeta?.get("chesed_amount", PersistentDataType.INTEGER) ?: 1 }
         }
     }
 }

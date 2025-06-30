@@ -34,7 +34,7 @@ taboolib {
         install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Kether, Metrics)
         forceDownloadInDev = false
     }
-    version { taboolib = "6.2.3-3bbd210" }
+    version { taboolib = "6.2.3-12d4045" }
     relocate("redempt", "cc.polarastrum.chesed.library")
 }
 

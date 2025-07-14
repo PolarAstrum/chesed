@@ -25,16 +25,12 @@ package cc.polarastrum.chesed.api.nms
  */
 // 1.16
 typealias NMS16ItemStack = net.minecraft.server.v1_16_R3.ItemStack
-
 typealias NMS16MerchantRecipe = net.minecraft.server.v1_16_R3.MerchantRecipe
-
 typealias NMS16MerchantRecipeList = net.minecraft.server.v1_16_R3.MerchantRecipeList
-
 typealias CraftItemStack16 = org.bukkit.craftbukkit.v1_16_R3.inventory.CraftItemStack
 
 // Universal
 typealias NMSItemStack = net.minecraft.world.item.ItemStack
-
 typealias NMSMerchantRecipe = net.minecraft.world.item.trading.MerchantRecipe
-
 typealias NMSMerchantRecipeList = net.minecraft.world.item.trading.MerchantRecipeList
+typealias CraftPlayer21 = org.bukkit.craftbukkit.v1_21_R1.entity.CraftPlayer

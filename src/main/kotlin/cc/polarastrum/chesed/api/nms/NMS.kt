@@ -16,11 +16,13 @@ import taboolib.module.nms.nmsProxy
  */
 abstract class NMS {
 
-    abstract fun adaptMerchantRecipe(merchantRecipeList: Any, player: Player): Any
+    abstract fun adaptMerchantRecipe(merchantRecipeList: Any, player: Player)
 
     abstract fun asBukkitCopy(nmsItem: Any): ItemStack
 
     abstract fun asNMSCopy(bkItem: ItemStack): Any
+
+    abstract fun getCursorItem(player: Player): Any?
 
     companion object {
 

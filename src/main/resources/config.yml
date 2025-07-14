@@ -68,6 +68,16 @@ Settings:
   # Disenchantment settings
   # 卸魔相关设定
   deenchant:
+    # 设置阻止卸魔的物品 / Items that are blocked from disenchanting
+    # 通过检测 PDC (Persistent Data Container) 进行判断 / Determined by checking PDC (Persistent Data Container)
+    # 支持三种格式 / Supports three formats:
+    # 1. (namespace)test - 只检查命名空间，忽略键名 / Only check namespace, ignore key name
+    # 2. (key)test - 只检查键名，忽略命名空间 / Only check key name, ignore namespace
+    # 3. test:test - 同时检查命名空间和键名 / Check both namespace and key name
+    block-pdc: [ ]
+    #  - "(namespace)test" # 若命名空间与此相符则阻止卸魔 / Block disenchanting if namespace matches
+    #  - "(key)test"        # 若键名与此相符则阻止卸魔 / Block disenchanting if key name matches
+    #  - "test:test"        # 若命名空间和键名都与此相符则阻止卸魔 / Block disenchanting if both namespace and key name match
     # Core mechanisms
     # 基本机制
     mechanisms:

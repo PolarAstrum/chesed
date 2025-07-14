@@ -1,5 +1,6 @@
 package cc.polarastrum.chesed.module.listener
 
+import cc.polarastrum.chesed.ChesedSettings
 import cc.polarastrum.chesed.api.event.ItemPlaceEvent
 import cc.polarastrum.chesed.core.compat.ItemGuardCompat
 import taboolib.common.platform.event.EventPriority
@@ -12,11 +13,18 @@ import taboolib.common.platform.event.SubscribeEvent
  * @author mical
  * @since 2024/11/11 23:45
  */
-object ListenerGuardItem {
+object ListenerLimiter {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    fun e(e: ItemPlaceEvent) {
+    fun checkIsGuardItem(e: ItemPlaceEvent) {
         if (ItemGuardCompat.checkIsGuardItem(e.item, e.player)) {
+            e.isCancelled = true
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    fun checkBlockPdcItem(e: ItemPlaceEvent) {
+        if (ChesedSettings.DeEnchant.blockPdcChecker.checkPdc(e.item)) {
             e.isCancelled = true
         }
     }

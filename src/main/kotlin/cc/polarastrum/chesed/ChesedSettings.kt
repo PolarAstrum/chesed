@@ -5,6 +5,7 @@ import cc.polarastrum.chesed.core.economy.Economy
 import cc.polarastrum.chesed.util.Maths.preheatExpression
 import org.bukkit.NamespacedKey
 import org.bukkit.enchantments.Enchantment
+import org.bukkit.inventory.ItemStack
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
 import taboolib.common.util.ResettableLazy
@@ -76,6 +77,9 @@ object ChesedSettings {
 
     object DeEnchant {
 
+        @delegate:ConfigNode("Settings.deenchant.block-pdc")
+        val blockPdcChecker by conversion<List<String>, PdcChecker> { PdcChecker(this) }
+
         @delegate:ConfigNode("Settings.deenchant.mechanisms.success-rate")
         val successRate by conversion<String?, String> {
             (this ?: "100-10*{order}").preheatExpression()
@@ -98,6 +102,62 @@ object ChesedSettings {
                     ench to (level.toIntOrNull() ?: -1)
                 }
             }.toMap()
+        }
+
+        class PdcChecker(private val blockPdc: List<String>) {
+
+            // 缓存解析后的检查规则，避免重复字符串操作
+            private val compiledRules = blockPdc.map { pdc ->
+                when {
+                    pdc.startsWith("(namespace)") -> {
+                        val namespace = pdc.substring(pdc.indexOf(')') + 1)
+                        NamespaceRule(namespace)
+                    }
+
+                    pdc.startsWith("(key)") -> {
+                        val key = pdc.substring(pdc.indexOf(')') + 1)
+                        KeyRule(key)
+                    }
+
+                    else -> {
+                        FullRule(pdc)
+                    }
+                }
+            }
+
+            /**
+             * 判断物品是否能够通过 PDC 检查
+             * 如果含有违禁 PDC 信息则不允许卸魔, 同时返回 false
+             */
+            fun checkPdc(item: ItemStack): Boolean {
+                val pdcContainer = item.itemMeta?.persistentDataContainer ?: return false
+                val keys = pdcContainer.keys
+
+                // 使用 any 短路求值，找到第一个匹配就返回
+                return compiledRules.any { rule ->
+                    keys.any { namespacedKey -> rule.matches(namespacedKey) }
+                }
+            }
+
+            // 密封类定义不同的检查规则
+            private sealed class PdcRule {
+                abstract fun matches(namespacedKey: NamespacedKey): Boolean
+            }
+
+            private class NamespaceRule(private val namespace: String) : PdcRule() {
+                override fun matches(namespacedKey: NamespacedKey): Boolean =
+                    namespacedKey.namespace == namespace
+            }
+
+            private class KeyRule(private val key: String) : PdcRule() {
+                override fun matches(namespacedKey: NamespacedKey): Boolean =
+                    namespacedKey.key == key
+            }
+
+            private class FullRule(private val fullKey: String) : PdcRule() {
+                override fun matches(namespacedKey: NamespacedKey): Boolean =
+                    namespacedKey.toString() == fullKey
+            }
         }
     }
 

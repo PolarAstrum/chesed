@@ -7,6 +7,7 @@ import org.bukkit.event.player.PlayerLocaleChangeEvent
 import taboolib.common.platform.event.EventPriority
 import taboolib.common.platform.event.SubscribeEvent
 import taboolib.module.nms.MinecraftVersion
+import taboolib.module.nms.MinecraftVersion.versionId
 import taboolib.module.nms.PacketReceiveEvent
 import taboolib.module.nms.PacketSendEvent
 
@@ -24,9 +25,11 @@ object ListenerDisplay {
         if (e.packet.name == "PacketPlayOutOpenWindowMerchant" || e.packet.name == "ClientboundMerchantOffersPacket") {
             try {
                 // 1.16 - 1.20.4 全部版本都可以直接读 b, 1.20.5 改成 c
-                val field = if (MinecraftVersion.isUniversal) "offers" else "b"
-                val merchant = e.packet.read<Any>(field, MinecraftVersion.isUniversal)!!
-                e.packet.write(field, NMS.instance.adaptMerchantRecipe(merchant, e.player))
+                NMS.instance
+                    .adaptMerchantRecipe(
+                        e.packet.read<Any>(if (MinecraftVersion.isUniversal) "offers" else "b")!!,
+                        e.player
+                    )
             } catch (e: Throwable) {
                 e.printStackTrace()
             }
@@ -85,6 +88,51 @@ object ListenerDisplay {
                     val nmsItem = NMS.instance.asNMSCopy(Gem.toDisplayMode(bkItem, e.player))
                     e.packet.write("carriedItem", nmsItem)
                 }
+            } catch (e: Throwable) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    fun onClientboundSetCursorItem(e: PacketSendEvent) {
+        // Spigot 与 Paper 同名
+        if (e.packet.name == "ClientboundSetCursorItemPacket") {
+            try {
+                val origin = e.packet.read<Any>("contents")!!
+                val bkItem = NMS.instance.asBukkitCopy(origin)
+                if (versionId >= 12105) {
+                    var nmsCursorItem: Any? = NMS.instance.getCursorItem(e.player)
+                    if (nmsCursorItem == null) {
+                        e.packet.write("contents", nmsCursorItem)
+                        return
+                    }
+                    nmsCursorItem = NMS.instance.asBukkitCopy(nmsCursorItem)
+                    nmsCursorItem = Gem.toDisplayMode(nmsCursorItem, e.player)
+                    nmsCursorItem = NMS.instance.asNMSCopy(nmsCursorItem)
+                    e.packet.write("contents", nmsCursorItem)
+                } else {
+                    if (bkItem.isNull) return
+                    val adapted = NMS.instance.asNMSCopy(Gem.toDisplayMode(bkItem, e.player))
+                    e.packet.write("contents", adapted)
+                }
+            } catch (e: Throwable) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    fun onPacketPlayInWindowClick(e: PacketSendEvent) {
+        if (versionId >= 12105) return
+        val name = e.packet.name
+        if (name == "PacketPlayInWindowClick" || name == "ServerboundContainerClickPacket") {
+            try {
+                val origin = e.packet.read<Any>("carriedItem")!!
+                val bkItem = NMS.instance.asBukkitCopy(origin)
+                if (bkItem.isNull) return
+                val adapted = NMS.instance.asNMSCopy(Gem.toRevertMode(bkItem))
+                e.packet.write("carriedItem", adapted)
             } catch (e: Throwable) {
                 e.printStackTrace()
             }

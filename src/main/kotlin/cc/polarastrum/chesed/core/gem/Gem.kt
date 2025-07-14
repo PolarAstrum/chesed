@@ -142,8 +142,8 @@ data class Gem(
                 if (item.itemMeta?.displayName !in gem.languageItems.values.map { it.itemMeta?.displayName }) {
                     setDisplayName(item.itemMeta!!.displayName)
                     this["chesed_display_name", PersistentDataType.STRING] = item.itemMeta!!.displayName
-                    this["chesed_amount", PersistentDataType.INTEGER] = item.amount
                 }
+                this["chesed_amount", PersistentDataType.INTEGER] = item.amount
             }.apply { this.amount = item.amount }
         }
 

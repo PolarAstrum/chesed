@@ -4,11 +4,11 @@ import cc.polarastrum.chesed.core.gem.Gem
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import taboolib.library.reflex.Reflex.Companion.getProperty
-import taboolib.library.reflex.Reflex.Companion.invokeConstructor
 import taboolib.library.reflex.Reflex.Companion.invokeMethod
 import taboolib.library.reflex.Reflex.Companion.setProperty
 import taboolib.module.nms.MinecraftVersion
 import java.util.Optional
+import kotlin.jvm.optionals.getOrNull
 
 /**
  * Chesed
@@ -19,7 +19,7 @@ import java.util.Optional
  */
 class NMSImpl : NMS() {
 
-    override fun adaptMerchantRecipe(merchantRecipeList: Any, player: Player): Any {
+    override fun adaptMerchantRecipe(merchantRecipeList: Any, player: Player) {
 
         fun adapt(item: Any, player: Player): Any {
             return asNMSCopy(Gem.toDisplayMode(asBukkitCopy(item), player))
@@ -28,7 +28,6 @@ class NMSImpl : NMS() {
         return when {
             MinecraftVersion.versionId >= 12005 -> {
                 val previous = merchantRecipeList as NMSMerchantRecipeList
-                val adapt = NMSMerchantRecipeList()
                 for (i in 0 until previous.size) {
                     val recipe = previous[i]!! as Any
                     // 懒得分包了, 滚去反射吧
@@ -37,57 +36,34 @@ class NMSImpl : NMS() {
                     val costB = Optional.ofNullable(
                         recipe.getProperty<Any>("costB")!!.invokeMethod<Any>("orElse", null)
                             ?.also { it.setProperty("itemStack", adapt(it.getProperty<Any>("itemStack")!!, player)) })
-                    recipe as NMSMerchantRecipe
-                    adapt += NMSMerchantRecipe::class.java.invokeConstructor(
-                        baseCostA,
-                        costB,
-                        adapt(recipe.result, player) as NMSItemStack,
-                        recipe.uses,
-                        recipe.maxUses,
-                        recipe.xp,
-                        recipe.priceMultiplier,
-                        recipe.demand
-                    )
+                    with(recipe as NMSMerchantRecipe) {
+                        setProperty("baseCostA", baseCostA)
+                        setProperty("costB", Optional.ofNullable(costB.getOrNull()))
+                        setProperty("result", adapt(result, player) as NMSItemStack)
+                    }
                 }
-                adapt
             }
 
             MinecraftVersion.isUniversal -> {
                 val previous = merchantRecipeList as NMSMerchantRecipeList
-                val adapt = NMSMerchantRecipeList()
                 for (i in 0 until previous.size) {
-                    val recipe = previous[i]!!
-                    adapt += NMSMerchantRecipe(
-                        adapt(recipe.baseCostA, player) as NMSItemStack,
-                        adapt(recipe.costB, player) as NMSItemStack,
-                        adapt(recipe.result, player) as NMSItemStack,
-                        recipe.uses,
-                        recipe.maxUses,
-                        recipe.xp,
-                        recipe.priceMultiplier,
-                        recipe.demand
-                    )
+                    with(previous[i]!!) {
+                        setProperty("baseCostA", adapt(baseCostA, player) as cc.polarastrum.aiyatsbus.impl.nms.NMSItemStack)
+                        setProperty("costB", adapt(costB, player) as cc.polarastrum.aiyatsbus.impl.nms.NMSItemStack)
+                        setProperty("result", adapt(result, player) as cc.polarastrum.aiyatsbus.impl.nms.NMSItemStack)
+                    }
                 }
-                adapt
             }
 
             else -> {
                 val previous = merchantRecipeList as NMS16MerchantRecipeList
-                val adapt = NMS16MerchantRecipeList()
                 for (i in 0 until previous.size) {
-                    val recipe = previous[i]!!
-                    adapt += NMS16MerchantRecipe(
-                        adapt(recipe.buyingItem1, player) as NMS16ItemStack,
-                        adapt(recipe.buyingItem2, player) as NMS16ItemStack,
-                        adapt(recipe.sellingItem, player) as NMS16ItemStack,
-                        recipe.uses,
-                        recipe.maxUses,
-                        recipe.xp,
-                        recipe.priceMultiplier,
-                        recipe.demand
-                    )
+                    with (previous[i]!!) {
+                        setProperty("buyingItem1", adapt(buyingItem1, player))
+                        setProperty("buyingItem2", adapt(buyingItem2, player))
+                        setProperty("sellingItem", adapt(sellingItem, player))
+                    }
                 }
-                adapt
             }
         }
     }
@@ -98,5 +74,9 @@ class NMSImpl : NMS() {
 
     override fun asNMSCopy(bkItem: ItemStack): Any {
         return CraftItemStack16.asNMSCopy(bkItem)
+    }
+
+    override fun getCursorItem(player: Player): Any? {
+        return (player as CraftPlayer21).handle.containerMenu
     }
 }

@@ -5,7 +5,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     java
-    id("io.izzel.taboolib") version "2.0.23"
+    id("io.izzel.taboolib") version "2.0.25"
     id("org.jetbrains.kotlin.jvm") version "1.8.22"
 }
 
@@ -34,7 +34,7 @@ taboolib {
         install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Kether, Metrics)
         forceDownloadInDev = false
     }
-    version { taboolib = "6.2.3-12d4045" }
+    version { taboolib = "6.2.3-ac49c9a" }
     relocate("redempt", "cc.polarastrum.chesed.library")
 }
 

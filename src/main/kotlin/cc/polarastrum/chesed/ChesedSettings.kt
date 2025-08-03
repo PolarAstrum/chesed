@@ -10,6 +10,8 @@ import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
 import taboolib.common.util.ResettableLazy
 import taboolib.common.util.resettableLazy
+import taboolib.module.chat.colored
+import taboolib.module.chat.uncolored
 import taboolib.module.configuration.Config
 import taboolib.module.configuration.ConfigNode
 import taboolib.module.configuration.Configuration
@@ -77,8 +79,9 @@ object ChesedSettings {
 
     object DeEnchant {
 
-        @delegate:ConfigNode("Settings.deenchant.block-pdc")
-        val blockPdcChecker by conversion<List<String>, PdcChecker> { PdcChecker(this) }
+        val blockPdcChecker by resettableLazy { PdcChecker(config.getStringList("Settings.deenchant.block-pdc")) }
+
+        val itemNameChecker by resettableLazy { ItemNameChecker(config.getStringList("Settings.deenchant.block-item-name")) }
 
         @delegate:ConfigNode("Settings.deenchant.mechanisms.success-rate")
         val successRate by conversion<String?, String> {
@@ -157,6 +160,42 @@ object ChesedSettings {
             private class FullRule(private val fullKey: String) : PdcRule() {
                 override fun matches(namespacedKey: NamespacedKey): Boolean =
                     namespacedKey.toString() == fullKey
+            }
+        }
+
+        class ItemNameChecker(private val checkNames: List<String>) {
+
+            private val compiledRules = checkNames.map { name ->
+                if (name.startsWith("(uncolored)")) {
+                    UncoloredRule(name.substring(name.indexOf(')') + 1))
+                }
+                ColoredRule(name)
+            }
+
+            /**
+             * 判断物品名称是否能够通过名称检查
+             * 如果含有违禁名称信息则不允许卸魔, 同时返回 false
+             */
+            fun checkName(item: ItemStack): Boolean {
+                // 使用 any 短路求值，找到第一个匹配就返回
+                return compiledRules.any { rule ->
+                    rule.matches(item.itemMeta?.displayName)
+                }
+            }
+
+            // 密封类定义不同的检查规则
+            private sealed class NameRule {
+                abstract fun matches(displayName: String?): Boolean
+            }
+
+            private class UncoloredRule(private val name: String) : NameRule() {
+                override fun matches(displayName: String?): Boolean =
+                    displayName?.uncolored()?.contains(name) ?: false
+            }
+
+            private class ColoredRule(private val name: String) : NameRule() {
+                override fun matches(displayName: String?): Boolean =
+                    displayName?.contains(name.colored()) ?: false
             }
         }
     }

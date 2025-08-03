@@ -28,4 +28,11 @@ object ListenerLimiter {
             e.isCancelled = true
         }
     }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    fun checkBlockItemName(e: ItemPlaceEvent) {
+        if (ChesedSettings.DeEnchant.itemNameChecker.checkName(e.item)) {
+            e.isCancelled = true
+        }
+    }
 }

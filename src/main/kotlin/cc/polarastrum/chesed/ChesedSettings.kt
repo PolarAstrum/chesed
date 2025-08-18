@@ -8,6 +8,7 @@ import org.bukkit.enchantments.Enchantment
 import org.bukkit.inventory.ItemStack
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
+import taboolib.common.platform.DelayTo
 import taboolib.common.util.ResettableLazy
 import taboolib.common.util.resettableLazy
 import taboolib.module.chat.colored
@@ -77,6 +78,7 @@ object ChesedSettings {
         var enableRarity = false
     }
 
+    @DelayTo(LifeCycle.ENABLE)
     object DeEnchant {
 
         val blockPdcChecker by resettableLazy { PdcChecker(config.getStringList("Settings.deenchant.block-pdc")) }

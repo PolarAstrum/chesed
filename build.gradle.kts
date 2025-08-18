@@ -33,8 +33,9 @@ taboolib {
         // 安装模块
         install(MinecraftChat, I18n, Bukkit, BukkitHook, BukkitUI, BukkitNMS, BukkitNMSUtil, Kether, Metrics)
         forceDownloadInDev = false
+        disableOnSkippedVersion = false
     }
-    version { taboolib = "6.2.3-ac49c9a" }
+    version { taboolib = "6.2.3-test-13" }
     relocate("redempt", "cc.polarastrum.chesed.library")
 }
 
@@ -50,7 +51,8 @@ repositories {
 dependencies {
     compileOnly("ink.ptms.core:v11605:11605")
     compileOnly("ink.ptms.core:v12004:12004:mapped")
-    compileOnly("ink.ptms.core:v12101:12101:mapped")
+    compileOnly("ink.ptms.core:v12105:12105:mapped")
+    compileOnly("it.unimi.dsi:fastutil:8.5.15")
     compileOnly("public:NereusOpus:minimize")
     compileOnly("public:UltraBind:1.0.0")
     compileOnly("public:nightcore:2.7.3")

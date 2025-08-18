@@ -48,9 +48,9 @@ class NMSImpl : NMS() {
                 val previous = merchantRecipeList as NMSMerchantRecipeList
                 for (i in 0 until previous.size) {
                     with(previous[i]!!) {
-                        setProperty("baseCostA", adapt(baseCostA, player) as cc.polarastrum.aiyatsbus.impl.nms.NMSItemStack)
-                        setProperty("costB", adapt(costB, player) as cc.polarastrum.aiyatsbus.impl.nms.NMSItemStack)
-                        setProperty("result", adapt(result, player) as cc.polarastrum.aiyatsbus.impl.nms.NMSItemStack)
+                        setProperty("baseCostA", adapt(baseCostA, player) as NMSItemStack)
+                        setProperty("costB", adapt(costB, player) as NMSItemStack)
+                        setProperty("result", adapt(result, player) as NMSItemStack)
                     }
                 }
             }

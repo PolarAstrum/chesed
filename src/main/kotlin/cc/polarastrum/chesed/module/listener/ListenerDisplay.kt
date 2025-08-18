@@ -1,13 +1,13 @@
 package cc.polarastrum.chesed.module.listener
 
 import cc.polarastrum.chesed.api.nms.NMS
+import cc.polarastrum.chesed.api.nms.NMSPacket
 import cc.polarastrum.chesed.core.gem.Gem
 import cc.polarastrum.chesed.util.isNull
 import org.bukkit.event.player.PlayerLocaleChangeEvent
 import taboolib.common.platform.event.EventPriority
 import taboolib.common.platform.event.SubscribeEvent
 import taboolib.module.nms.MinecraftVersion
-import taboolib.module.nms.MinecraftVersion.versionId
 import taboolib.module.nms.PacketReceiveEvent
 import taboolib.module.nms.PacketSendEvent
 
@@ -101,21 +101,9 @@ object ListenerDisplay {
             try {
                 val origin = e.packet.read<Any>("contents")!!
                 val bkItem = NMS.instance.asBukkitCopy(origin)
-                if (versionId >= 12105) {
-                    var nmsCursorItem: Any? = NMS.instance.getCursorItem(e.player)
-                    if (nmsCursorItem == null) {
-                        e.packet.write("contents", nmsCursorItem)
-                        return
-                    }
-                    nmsCursorItem = NMS.instance.asBukkitCopy(nmsCursorItem)
-                    nmsCursorItem = Gem.toDisplayMode(nmsCursorItem, e.player)
-                    nmsCursorItem = NMS.instance.asNMSCopy(nmsCursorItem)
-                    e.packet.write("contents", nmsCursorItem)
-                } else {
-                    if (bkItem.isNull) return
-                    val adapted = NMS.instance.asNMSCopy(Gem.toDisplayMode(bkItem, e.player))
-                    e.packet.write("contents", adapted)
-                }
+                if (bkItem.isNull) return
+                val adapted = NMS.instance.asNMSCopy(Gem.toDisplayMode(bkItem, e.player))
+                e.packet.write("contents", adapted)
             } catch (e: Throwable) {
                 e.printStackTrace()
             }
@@ -123,19 +111,10 @@ object ListenerDisplay {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    fun onPacketPlayInWindowClick(e: PacketSendEvent) {
-        if (versionId >= 12105) return
+    fun onPacketPlayInWindowClick(e: PacketReceiveEvent) {
         val name = e.packet.name
         if (name == "PacketPlayInWindowClick" || name == "ServerboundContainerClickPacket") {
-            try {
-                val origin = e.packet.read<Any>("carriedItem")!!
-                val bkItem = NMS.instance.asBukkitCopy(origin)
-                if (bkItem.isNull) return
-                val adapted = NMS.instance.asNMSCopy(Gem.toRevertMode(bkItem))
-                e.packet.write("carriedItem", adapted)
-            } catch (e: Throwable) {
-                e.printStackTrace()
-            }
+            NMSPacket.instance.handleContainerClick(e)
         }
     }
 

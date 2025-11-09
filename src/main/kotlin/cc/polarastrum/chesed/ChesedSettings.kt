@@ -17,6 +17,7 @@ import taboolib.module.configuration.Config
 import taboolib.module.configuration.ConfigNode
 import taboolib.module.configuration.Configuration
 import taboolib.module.configuration.conversion
+import taboolib.module.nms.getItemTag
 
 /**
  * Chesed
@@ -83,6 +84,8 @@ object ChesedSettings {
 
         val blockPdcChecker by resettableLazy { PdcChecker(config.getStringList("Settings.deenchant.block-pdc")) }
 
+        val blockNbtChecker by resettableLazy { NbtChecker(config.getStringList("Settings.deenchant.block-nbt")) }
+
         val itemNameChecker by resettableLazy { ItemNameChecker(config.getStringList("Settings.deenchant.block-item-name")) }
 
         @delegate:ConfigNode("Settings.deenchant.mechanisms.success-rate")
@@ -132,7 +135,7 @@ object ChesedSettings {
 
             /**
              * 判断物品是否能够通过 PDC 检查
-             * 如果含有违禁 PDC 信息则不允许卸魔, 同时返回 false
+             * 如果含有违禁 PDC 信息则不允许卸魔, 同时返回 true
              */
             fun checkPdc(item: ItemStack): Boolean {
                 val pdcContainer = item.itemMeta?.persistentDataContainer ?: return false
@@ -162,6 +165,18 @@ object ChesedSettings {
             private class FullRule(private val fullKey: String) : PdcRule() {
                 override fun matches(namespacedKey: NamespacedKey): Boolean =
                     namespacedKey.toString() == fullKey
+            }
+        }
+
+        class NbtChecker(private val blockNbt: List<String>) {
+
+            /**
+             * 判断物品是否能够通过 NBT 检查
+             * 如果含有违禁 NBT 信息则不允许卸魔, 同时返回 true
+             */
+            fun checkNbt(item: ItemStack): Boolean {
+                val itemTag = item.getItemTag()
+                return blockNbt.any { node -> itemTag.getDeep(node) != null }
             }
         }
 
@@ -200,6 +215,49 @@ object ChesedSettings {
                     displayName?.contains(name.colored()) ?: false
             }
         }
+
+        @ConfigNode("Settings.deenchant.whitelist")
+        var whitelist = false
+
+        @ConfigNode("Settings.deenchant.whitelist-items")
+        var whitelistItems = listOf(
+            "MACE", "BRUSH",
+            "PLAYER_HEAD", "CARVED_PUMPKIN",
+            "CREEPER_HEAD", "ZOMBIE_HEAD",
+            "SKELETON_SKULL", "WITHER_SKELETON_SKULL",
+            "CARROT_ON_A_STICK", "FLINT_AND_STEEL",
+            "FISHING_ROD", "SHIELD",
+            "SHEARS", "ELYTRA",
+            "DIAMOND_BOOTS", "GOLDEN_BOOTS",
+            "IRON_BOOTS", "LEATHER_BOOTS",
+            "NETHERITE_BOOTS", "CHAINMAIL_BOOTS",
+            "DIAMOND_LEGGINGS", "GOLDEN_LEGGINGS",
+            "IRON_LEGGINGS", "LEATHER_LEGGINGS",
+            "NETHERITE_LEGGINGS", "CHAINMAIL_LEGGINGS",
+            "DIAMOND_CHESTPLATE", "GOLDEN_CHESTPLATE",
+            "IRON_CHESTPLATE", "LEATHER_CHESTPLATE",
+            "NETHERITE_CHESTPLATE", "CHAINMAIL_CHESTPLATE",
+            "DIAMOND_HELMET", "GOLDEN_HELMET",
+            "IRON_HELMET", "LEATHER_HELMET",
+            "NETHERITE_HELMET", "CHAINMAIL_HELMET",
+            "TURTLE_HELMET", "TRIDENT",
+            "CROSSBOW", "BOW",
+            "DIAMOND_HOE", "GOLDEN_HOE",
+            "IRON_HOE", "STONE_HOE",
+            "WOODEN_HOE", "NETHERITE_HOE",
+            "DIAMOND_SHOVEL", "GOLDEN_SHOVEL",
+            "IRON_SHOVEL", "STONE_SHOVEL",
+            "WOODEN_SHOVEL", "NETHERITE_SHOVEL",
+            "DIAMOND_PICKAXE", "GOLDEN_PICKAXE",
+            "IRON_PICKAXE", "STONE_PICKAXE",
+            "WOODEN_PICKAXE", "NETHERITE_PICKAXE",
+            "DIAMOND_AXE", "GOLDEN_AXE",
+            "IRON_AXE", "STONE_AXE",
+            "WOODEN_AXE", "NETHERITE_AXE",
+            "DIAMOND_SWORD", "GOLDEN_SWORD",
+            "IRON_SWORD", "STONE_SWORD",
+            "WOODEN_SWORD", "NETHERITE_SWORD"
+        )
     }
 
     object Events {

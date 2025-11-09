@@ -30,9 +30,25 @@ object ListenerLimiter {
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
+    fun checkBlockNbtItem(e: ItemPlaceEvent) {
+        if (ChesedSettings.DeEnchant.blockNbtChecker.checkNbt(e.item)) {
+            e.isCancelled = true
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     fun checkBlockItemName(e: ItemPlaceEvent) {
         if (ChesedSettings.DeEnchant.itemNameChecker.checkName(e.item)) {
             e.isCancelled = true
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    fun checkWhitelist(e: ItemPlaceEvent) {
+        if (ChesedSettings.DeEnchant.whitelist) {
+            if (e.item.type.name !in ChesedSettings.DeEnchant.whitelistItems) {
+                e.isCancelled = true
+            }
         }
     }
 }

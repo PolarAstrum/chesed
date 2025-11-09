@@ -79,6 +79,12 @@ Settings:
       #  - "(key)test"        # 若键名与此相符则阻止卸魔 / Block disenchanting if key name matches
       #  - "test:test"        # 若命名空间和键名都与此相符则阻止卸魔 / Block disenchanting if both namespace and key name match
     # 设置阻止卸魔的物品 / Items that are blocked from disenchanting
+    # 通过检测 NBT 进行判断 / Determined by checking NBT
+    # 支持三种格式 / Supports three formats:
+    # 支持深度读取 (多层节点用 "." 连接)
+    block-nbt: [ ]
+      #  - "item.test.node1" # 匹配 item.test.node1 节点
+    # 设置阻止卸魔的物品 / Items that are blocked from disenchanting
     # 通过检测 物品名称 (Item Name) 进行判断 / Determined by checking item name
     # 支持两种格式 / Supports two formats:
     # 1. (uncolored)test - 检查物品的原始名称, 不包含颜色 / Check item's raw display name, ignore color
@@ -164,3 +170,77 @@ Settings:
       analyze-amount:
         - "chesed.analyze.1:{value}+1"
         - "chesed.analyze.2:{value}+2"
+  whitelist: false
+  whitelist-items:
+    - MACE
+    - BRUSH
+    - PLAYER_HEAD
+    - CARVED_PUMPKIN
+    - CREEPER_HEAD
+    - ZOMBIE_HEAD
+    - SKELETON_SKULL
+    - WITHER_SKELETON_SKULL
+    - CARROT_ON_A_STICK
+    - FLINT_AND_STEEL
+    - FISHING_ROD
+    - SHIELD
+    - SHEARS
+    - ELYTRA
+    - DIAMOND_BOOTS
+    - GOLDEN_BOOTS
+    - IRON_BOOTS
+    - LEATHER_BOOTS
+    - NETHERITE_BOOTS
+    - CHAINMAIL_BOOTS
+    - DIAMOND_LEGGINGS
+    - GOLDEN_LEGGINGS
+    - IRON_LEGGINGS
+    - LEATHER_LEGGINGS
+    - NETHERITE_LEGGINGS
+    - CHAINMAIL_LEGGINGS
+    - DIAMOND_CHESTPLATE
+    - GOLDEN_CHESTPLATE
+    - IRON_CHESTPLATE
+    - LEATHER_CHESTPLATE
+    - NETHERITE_CHESTPLATE
+    - CHAINMAIL_CHESTPLATE
+    - DIAMOND_HELMET
+    - GOLDEN_HELMET
+    - IRON_HELMET
+    - LEATHER_HELMET
+    - NETHERITE_HELMET
+    - CHAINMAIL_HELMET
+    - TURTLE_HELMET
+    - TRIDENT
+    - CROSSBOW
+    - BOW
+    - DIAMOND_HOE
+    - GOLDEN_HOE
+    - IRON_HOE
+    - STONE_HOE
+    - WOODEN_HOE
+    - NETHERITE_HOE
+    - DIAMOND_SHOVEL
+    - GOLDEN_SHOVEL
+    - IRON_SHOVEL
+    - STONE_SHOVEL
+    - WOODEN_SHOVEL
+    - NETHERITE_SHOVEL
+    - DIAMOND_PICKAXE
+    - GOLDEN_PICKAXE
+    - IRON_PICKAXE
+    - STONE_PICKAXE
+    - WOODEN_PICKAXE
+    - NETHERITE_PICKAXE
+    - DIAMOND_AXE
+    - GOLDEN_AXE
+    - IRON_AXE
+    - STONE_AXE
+    - WOODEN_AXE
+    - NETHERITE_AXE
+    - DIAMOND_SWORD
+    - GOLDEN_SWORD
+    - IRON_SWORD
+    - STONE_SWORD
+    - WOODEN_SWORD
+    - NETHERITE_SWORD

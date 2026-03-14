@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     java
-    id("io.izzel.taboolib") version "2.0.25"
+    id("io.izzel.taboolib") version "2.0.30"
     id("org.jetbrains.kotlin.jvm") version "1.8.22"
 }
 
@@ -33,7 +33,7 @@ taboolib {
         forceDownloadInDev = false
         disableOnSkippedVersion = false
     }
-    version { taboolib = "6.2.3-d4a5f0ea" }
+    version { taboolib = "6.2.4-a7c1695" }
     relocate("redempt", "cc.polarastrum.chesed.library")
 }
 
@@ -55,7 +55,7 @@ dependencies {
     compileOnly("public:UltraBind:1.0.0")
     compileOnly("public:nightcore:2.7.3")
     compileOnly("public:CoinsEngine:1")
-    compileOnly("cc.polarastrum:Aiyatsbus:1.0.0-pre23")
+    compileOnly("cc.polarastrum:aiyatsbus:1.2.0-rc-1")
     compileOnly("com.willfp:eco:6.73.3")
     compileOnly("com.willfp:EcoEnchants:12.17.0")
     compileOnly("org.black_ixx:playerpoints:3.2.7")

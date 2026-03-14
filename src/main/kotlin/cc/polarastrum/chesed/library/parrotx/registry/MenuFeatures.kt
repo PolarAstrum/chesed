@@ -6,6 +6,7 @@ import cc.polarastrum.chesed.library.parrotx.feature.CloseFeature
 import cc.polarastrum.chesed.library.parrotx.feature.CommandFeature
 import cc.polarastrum.chesed.library.parrotx.feature.FunctionalFeature
 import cc.polarastrum.chesed.library.parrotx.feature.HeadFeature
+import cc.polarastrum.chesed.library.parrotx.feature.KetherFeature
 import java.util.*
 
 object MenuFeatures : SimpleRegistry<String, MenuFeature>(TreeMap(String.CASE_INSENSITIVE_ORDER)) {
@@ -20,6 +21,7 @@ object MenuFeatures : SimpleRegistry<String, MenuFeature>(TreeMap(String.CASE_IN
             register(CommandFeature)
             register(FunctionalFeature)
             register(HeadFeature)
+            register(KetherFeature)
         }
     }
 }

@@ -7,6 +7,18 @@ Settings:
   # Default language, defaults to Chinese
   # 默认语言, 默认为中文
   default-language: "zh_CN"
+  # 参数数值保留小数点后几位数字
+  variable-rounding-scale: 2
+  # 参数数值的舍位模式
+  # UP 向远离零的方向舍入 (1.2 -> 2, -1.2 -> -2)
+  # DOWN 向零的方向舍入 (1.8 -> 1, -1.8 -> -1)
+  # CEILING 向正无穷方向舍入 (1.2 -> 2, -1.2 -> -1)
+  # FLOOR 向负无穷方向舍入 (1.8 -> 1, -1.2 -> -2)
+  # HALF_UP 四舍五入
+  # HALF_DOWN 五舍六入
+  # HALF_EVEN 整数位若为奇数则四舍五入, 若为偶数则五舍六入
+  # UNNECESSARY 不舍入, 但超出表示范围会报错, 不建议使用
+  variable-rounding-mode: HALF_UP
   # Players who have the permission can separate enchants
   # There are no limitation if left blank
   # 拥有该权限的玩家才能卸魔, 留空为不限制

@@ -20,7 +20,7 @@ import taboolib.module.nms.PacketSendEvent
  */
 object ListenerDisplay {
 
-    @SubscribeEvent(priority = EventPriority.MONITOR)
+    // @SubscribeEvent(priority = EventPriority.MONITOR)
     fun onPacketPlayOutOpenWindowMerchant(e: PacketSendEvent) {
         if (e.packet.name == "PacketPlayOutOpenWindowMerchant" || e.packet.name == "ClientboundMerchantOffersPacket") {
             try {
@@ -36,7 +36,7 @@ object ListenerDisplay {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+    // @SubscribeEvent(priority = EventPriority.LOWEST)
     fun onPacketPlayInSetCreativeSlot(e: PacketReceiveEvent) {
         if (e.packet.name == "PacketPlayInSetCreativeSlot" || e.packet.name == "ServerboundSetCreativeModeSlotPacket") {
             try {
@@ -51,7 +51,7 @@ object ListenerDisplay {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.MONITOR)
+    // @SubscribeEvent(priority = EventPriority.MONITOR)
     fun onPacketPlayOutSetSlot(e: PacketSendEvent) {
         if (e.packet.name == "PacketPlayOutSetSlot" || e.packet.name == "ClientboundContainerSetSlotPacket") {
             try {
@@ -67,7 +67,7 @@ object ListenerDisplay {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.MONITOR)
+    // @SubscribeEvent(priority = EventPriority.MONITOR)
     fun onPacketPlayOutWindowItems(e: PacketSendEvent) {
         if (e.packet.name == "PacketPlayOutWindowItems" || e.packet.name == "ClientboundContainerSetContentPacket") {
             try {
@@ -94,7 +94,7 @@ object ListenerDisplay {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+    // @SubscribeEvent(priority = EventPriority.LOWEST)
     fun onClientboundSetCursorItem(e: PacketSendEvent) {
         // Spigot 与 Paper 同名
         if (e.packet.name == "ClientboundSetCursorItemPacket") {
@@ -110,7 +110,7 @@ object ListenerDisplay {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+    // @SubscribeEvent(priority = EventPriority.LOWEST)
     fun onPacketPlayInWindowClick(e: PacketReceiveEvent) {
         val name = e.packet.name
         if (name == "PacketPlayInWindowClick" || name == "ServerboundContainerClickPacket") {
@@ -118,7 +118,7 @@ object ListenerDisplay {
         }
     }
 
-    @SubscribeEvent
+    // @SubscribeEvent
     fun e(e: PlayerLocaleChangeEvent) {
         e.player.updateInventory()
     }

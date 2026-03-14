@@ -18,6 +18,7 @@ import taboolib.module.configuration.ConfigNode
 import taboolib.module.configuration.Configuration
 import taboolib.module.configuration.conversion
 import taboolib.module.nms.getItemTag
+import java.math.RoundingMode
 
 /**
  * Chesed
@@ -34,6 +35,23 @@ object ChesedSettings {
 
     @ConfigNode("Settings.default-language")
     var defaultLanguage = "zh_CN"
+
+    /**
+     * 参数数值保留小数点后几位数字
+     * 变量数值的精度设置
+     * 默认值：2
+     */
+    @ConfigNode("Settings.variable-rounding-scale")
+    var variableRoundingScale = 2
+
+    /**
+     * 参数数值的舍位模式
+     * 变量数值的舍入方式设置
+     * 默认值：RoundingMode.HALF_UP
+     */
+    val variableRoundingMode: RoundingMode by resettableLazy {
+        RoundingMode.valueOf(config.getString("Settings.variable-rounding-mode", "HALF_UP")!!)
+    }
 
     @ConfigNode("Settings.permission")
     var permission = "chesed.use"

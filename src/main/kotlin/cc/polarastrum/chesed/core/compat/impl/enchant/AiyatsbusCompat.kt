@@ -68,6 +68,6 @@ object AiyatsbusCompat : EnchantCompat {
     }
 
     override fun getDisplayName(enchant: Enchantment, player: Player): String {
-        return enchant.aiyatsbusEt.displayName(null, true)
+        return enchant.aiyatsbusEt.displayName(null)
     }
 }

@@ -75,6 +75,9 @@ interface Economy {
                 baseCost = expr.calculate("value" to baseCost)
             }
         }
+        baseCost = baseCost.toBigDecimal()
+            .setScale(ChesedSettings.variableRoundingScale, ChesedSettings.variableRoundingMode)
+            .toDouble()
         // 修正花费
         return max(0.0, baseCost)
     }

@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     java
-    id("io.izzel.taboolib") version "2.0.30"
+    id("io.izzel.taboolib") version "2.0.37"
     id("org.jetbrains.kotlin.jvm") version "1.8.22"
 }
 
@@ -44,6 +44,7 @@ repositories {
     maven("https://repo.rosewooddev.io/repository/public/") // PlayerPoints
     maven("https://nexus.phoenixdevt.fr/repository/maven-public/") // MMOItems
     maven("https://mvn.lumine.io/repository/maven-public/") // MythicLib
+    maven("https://repo.nightexpressdev.com/releases") // CoinsEngine 新版
 }
 
 dependencies {
@@ -55,6 +56,7 @@ dependencies {
     compileOnly("public:UltraBind:1.0.0")
     compileOnly("public:nightcore:2.7.3")
     compileOnly("public:CoinsEngine:1")
+    compileOnly("su.nightexpress.coinsengine:CoinsEngine:2.7.0") // 新版
     compileOnly("cc.polarastrum:aiyatsbus:1.2.0-rc-1")
     compileOnly("com.willfp:eco:6.73.3")
     compileOnly("com.willfp:EcoEnchants:12.17.0")

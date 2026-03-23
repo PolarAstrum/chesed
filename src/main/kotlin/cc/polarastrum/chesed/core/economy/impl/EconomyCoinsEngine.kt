@@ -2,8 +2,10 @@ package cc.polarastrum.chesed.core.economy.impl
 
 import cc.polarastrum.chesed.core.economy.Economy
 import cc.polarastrum.chesed.util.inject.Reloadable
+import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import su.nightexpress.coinsengine.api.CoinsEngineAPI
+import su.nightexpress.excellenteconomy.api.ExcellentEconomyAPI
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
 import taboolib.platform.util.bukkitPlugin
@@ -15,32 +17,57 @@ import taboolib.platform.util.bukkitPlugin
  * @author mical
  * @since 2024/12/10 22:03
  */
-data class EconomyCoinsEngine(private val currencyId: String) : Economy {
+object EconomyCoinsEngine {
 
-    private val currency = CoinsEngineAPI.getCurrency(currencyId)
+    data class CoinsEngine1(private val currencyId: String): Economy {
 
-    override val id: String
-        get() = "coins-engine-$currencyId"
+        private val currency = CoinsEngineAPI.getCurrency(currencyId)
 
-    override fun withdrawBalance(player: Player, amount: Double) {
-        CoinsEngineAPI.removeBalance(player, currency ?: return, amount)
+        override val id: String
+            get() = "coins-engine-$currencyId"
+
+        override fun withdrawBalance(player: Player, amount: Double) {
+            CoinsEngineAPI.removeBalance(player, currency ?: return, amount)
+        }
+
+        override fun getBalance(player: Player): Double {
+            return CoinsEngineAPI.getBalance(player, currency ?: return 0.0)
+        }
     }
 
-    override fun getBalance(player: Player): Double {
-        return CoinsEngineAPI.getBalance(player, currency ?: return 0.0)
+    data class CoinsEngine2(private val currencyId: String, private val api: ExcellentEconomyAPI): Economy {
+
+        private val currency = api.getCurrency(currencyId)
+
+        override val id: String
+            get() = "coins-engine-$currencyId"
+
+        override fun withdrawBalance(player: Player, amount: Double) {
+            api.withdraw(player, currency ?: return, amount)
+        }
+
+        override fun getBalance(player: Player): Double {
+            return api.getBalance(player, currency ?: return 0.0)
+        }
     }
 
-    companion object {
-
-        @Reloadable
-        @Awake(LifeCycle.ENABLE)
-        private fun init() {
-            if (bukkitPlugin.server.pluginManager.getPlugin("nightcore") != null &&
-                bukkitPlugin.server.pluginManager.getPlugin("CoinsEngine") != null
-            ) {
+    @Reloadable
+    @Awake(LifeCycle.ENABLE)
+    private fun init() {
+        if (bukkitPlugin.server.pluginManager.getPlugin("nightcore") != null &&
+            bukkitPlugin.server.pluginManager.getPlugin("CoinsEngine") != null
+        ) {
+            // 旧版本
+            try {
+                Class.forName("su.nightexpress.excellenteconomy.api.ExcellentEconomyAPI")
+                val api = Bukkit.getServer().servicesManager.getRegistration(ExcellentEconomyAPI::class.java)?.provider ?: error("CoinsEngineAPI has not been registered, or failed to load!")
+                for (currency in api.currencyManager().currencyIds) {
+                    Economy.register(CoinsEngine2(currency, api))
+                }
+            } catch (_: ClassNotFoundException) {
                 // 直接使用 currencyMap.keys 而不是 currencyIds 来兼容旧版本的 CoinsEngine
                 for (currency in CoinsEngineAPI.getCurrencyManager().currencyMap.keys) {
-                    Economy.register(EconomyCoinsEngine(currency))
+                    Economy.register(CoinsEngine1(currency))
                 }
             }
         }

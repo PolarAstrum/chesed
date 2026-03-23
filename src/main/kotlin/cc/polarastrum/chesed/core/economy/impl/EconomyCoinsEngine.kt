@@ -57,17 +57,26 @@ object EconomyCoinsEngine {
         if (bukkitPlugin.server.pluginManager.getPlugin("nightcore") != null &&
             bukkitPlugin.server.pluginManager.getPlugin("CoinsEngine") != null
         ) {
-            // 旧版本
             try {
+                // 2.7.0
                 Class.forName("su.nightexpress.excellenteconomy.api.ExcellentEconomyAPI")
                 val api = Bukkit.getServer().servicesManager.getRegistration(ExcellentEconomyAPI::class.java)?.provider ?: error("CoinsEngineAPI has not been registered, or failed to load!")
                 for (currency in api.currencyManager().currencyIds) {
                     Economy.register(CoinsEngine2(currency, api))
                 }
             } catch (_: ClassNotFoundException) {
-                // 直接使用 currencyMap.keys 而不是 currencyIds 来兼容旧版本的 CoinsEngine
-                for (currency in CoinsEngineAPI.getCurrencyManager().currencyMap.keys) {
-                    Economy.register(CoinsEngine1(currency))
+                // 滚行吗，这傻逼插件哪他妈冒出来这么多 api
+                try {
+                    // 2.6.0
+                    for (currency in CoinsEngineAPI.getCurrencyManager().currencies) {
+                        Economy.register(CoinsEngine1(currency.id))
+                    }
+                } catch (_: NoSuchMethodException) {
+                    // 旧版本
+                    // 直接使用 currencyMap.keys 而不是 currencyIds 来兼容旧上加旧版本的 CoinsEngine
+                    for (currency in CoinsEngineAPI.getCurrencyManager().currencyMap.keys) {
+                        Economy.register(CoinsEngine1(currency))
+                    }
                 }
             }
         }

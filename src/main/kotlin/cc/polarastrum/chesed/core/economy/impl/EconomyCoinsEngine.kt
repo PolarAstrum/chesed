@@ -5,6 +5,7 @@ import cc.polarastrum.chesed.util.inject.Reloadable
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import su.nightexpress.coinsengine.api.CoinsEngineAPI
+import su.nightexpress.coinsengine.currency.impl.NormalCurrency
 import su.nightexpress.excellenteconomy.api.ExcellentEconomyAPI
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
@@ -61,8 +62,8 @@ object EconomyCoinsEngine {
                 // 2.7.0
                 Class.forName("su.nightexpress.excellenteconomy.api.ExcellentEconomyAPI")
                 val api = Bukkit.getServer().servicesManager.getRegistration(ExcellentEconomyAPI::class.java)?.provider ?: error("CoinsEngineAPI has not been registered, or failed to load!")
-                for (currency in api.currencyManager().currencyIds) {
-                    Economy.register(CoinsEngine2(currency, api))
+                for (currency in api.currencyManager().currencies) {
+                    Economy.register(CoinsEngine2(currency.id, api))
                 }
             } catch (_: ClassNotFoundException) {
                 // 滚行吗，这傻逼插件哪他妈冒出来这么多 api

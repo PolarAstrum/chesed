@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     java
-    id("io.izzel.taboolib") version "2.0.36"
+    id("io.izzel.taboolib") version "2.0.37"
     id("org.jetbrains.kotlin.jvm") version "1.8.22"
 }
 
@@ -33,7 +33,7 @@ taboolib {
         forceDownloadInDev = false
         disableOnSkippedVersion = false
     }
-    version { taboolib = "6.2.4-a7c1695" }
+    version { taboolib = "6.3.0-932e79c" }
     relocate("redempt", "cc.polarastrum.chesed.library")
 }
 

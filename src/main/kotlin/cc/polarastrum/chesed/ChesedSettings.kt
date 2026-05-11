@@ -235,7 +235,7 @@ object ChesedSettings {
         }
 
         @ConfigNode("Settings.deenchant.whitelist")
-        var whitelist = false
+        var whitelist = true
 
         @ConfigNode("Settings.deenchant.whitelist-items")
         var whitelistItems = listOf(
@@ -274,7 +274,15 @@ object ChesedSettings {
             "WOODEN_AXE", "NETHERITE_AXE",
             "DIAMOND_SWORD", "GOLDEN_SWORD",
             "IRON_SWORD", "STONE_SWORD",
-            "WOODEN_SWORD", "NETHERITE_SWORD"
+            "WOODEN_SWORD", "NETHERITE_SWORD",
+            "COPPER_SWORD", "WOODEN_SPEAR",
+            "STONE_SPEAR", "COPPER_SPEAR",
+            "IRON_SPEAR", "GOLDEN_SPEAR",
+            "DIAMOND_SPEAR", "NETHERITE_SPEAR",
+            "COPPER_PICKAXE", "COPPER_SHOVEL",
+            "COPPER_HOE", "COPPER_HELMET",
+            "COPPER_CHESTPLATE", "COPPER_LEGGINGS",
+            "COPPER_BOOTS"
         )
     }
 

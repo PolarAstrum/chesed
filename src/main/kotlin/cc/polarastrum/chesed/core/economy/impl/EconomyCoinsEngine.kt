@@ -1,11 +1,12 @@
 package cc.polarastrum.chesed.core.economy.impl
 
+import cc.polarastrum.aiyatsbus.taboolib.library.reflex.Reflex.Companion.getProperty
 import cc.polarastrum.chesed.core.economy.Economy
 import cc.polarastrum.chesed.util.inject.Reloadable
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import su.nightexpress.coinsengine.api.CoinsEngineAPI
-import su.nightexpress.coinsengine.currency.impl.NormalCurrency
+import su.nightexpress.coinsengine.api.currency.Currency
 import su.nightexpress.excellenteconomy.api.ExcellentEconomyAPI
 import taboolib.common.LifeCycle
 import taboolib.common.platform.Awake
@@ -59,10 +60,18 @@ object EconomyCoinsEngine {
             bukkitPlugin.server.pluginManager.getPlugin("CoinsEngine") != null
         ) {
             try {
+                // 2.8.0
+                Class.forName("su.nightexpress.excellenteconomy.api.ExcellentEconomyAPI")
+                val api = Bukkit.getServer().servicesManager.getRegistration(ExcellentEconomyAPI::class.java)?.provider ?: error("CoinsEngineAPI has not been registered, or failed to load!")
+                for (currency in api.currencies) {
+                    Economy.register(CoinsEngine2(currency.id, api))
+                }
+            } catch (_: NoSuchMethodException) {
                 // 2.7.0
                 Class.forName("su.nightexpress.excellenteconomy.api.ExcellentEconomyAPI")
                 val api = Bukkit.getServer().servicesManager.getRegistration(ExcellentEconomyAPI::class.java)?.provider ?: error("CoinsEngineAPI has not been registered, or failed to load!")
-                for (currency in api.currencyManager().currencies) {
+                // API 也下不下来，滚去反射吧
+                for (currency in api.currencyManager().getProperty<Collection<Currency>>("getCurrencies")!!) {
                     Economy.register(CoinsEngine2(currency.id, api))
                 }
             } catch (_: ClassNotFoundException) {

@@ -1,6 +1,7 @@
 package cc.polarastrum.chesed.core.data
 
 import cc.polarastrum.chesed.ChesedSettings
+import cc.polarastrum.chesed.api.event.EnchantSeparateFinishEvent
 import cc.polarastrum.chesed.core.compat.EnchantCompat
 import cc.polarastrum.chesed.core.compat.ItemLibraryCompat
 import cc.polarastrum.chesed.core.economy.Economy
@@ -113,6 +114,7 @@ class AnalyzedResult(
             separation.player.giveItem(separation.originItem)
             return true
         }
+        EnchantSeparateFinishEvent(separation.player, resultItem, resultBook, enchantment, level, resultLevel, cost, separation.gems).call()
         separation.player.giveItem(resultItem)
         separation.player.giveItem(resultBook)
         separation.player.sendLang("separate-cost", EnchantCompat.getDisplayName(enchantment, separation.player) to "enchant")

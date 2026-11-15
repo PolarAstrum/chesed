@@ -137,16 +137,16 @@ object ChesedSettings {
                 when {
                     pdc.startsWith("(namespace)") -> {
                         val namespace = pdc.substring(pdc.indexOf(')') + 1)
-                        NamespaceRule(namespace)
+                        return@map NamespaceRule(namespace)
                     }
 
                     pdc.startsWith("(key)") -> {
                         val key = pdc.substring(pdc.indexOf(')') + 1)
-                        KeyRule(key)
+                        return@map KeyRule(key)
                     }
 
                     else -> {
-                        FullRule(pdc)
+                        return@map FullRule(pdc)
                     }
                 }
             }
@@ -202,9 +202,9 @@ object ChesedSettings {
 
             private val compiledRules = checkNames.map { name ->
                 if (name.startsWith("(uncolored)")) {
-                    UncoloredRule(name.substring(name.indexOf(')') + 1))
+                    return@map UncoloredRule(name.substring(name.indexOf(')') + 1))
                 }
-                ColoredRule(name)
+                return@map ColoredRule(name)
             }
 
             /**

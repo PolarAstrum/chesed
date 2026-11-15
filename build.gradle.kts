@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     java
-    id("io.izzel.taboolib") version "2.0.37"
+    id("io.izzel.taboolib") version "2.0.40"
     id("org.jetbrains.kotlin.jvm") version "1.8.22"
 }
 
@@ -33,7 +33,7 @@ taboolib {
         forceDownloadInDev = false
         disableOnSkippedVersion = false
     }
-    version { taboolib = "6.3.0-b4bf495" }
+    version { taboolib = "6.3.0-8f586e4" }
     relocate("redempt", "cc.polarastrum.chesed.library")
 }
 
@@ -56,6 +56,7 @@ dependencies {
     compileOnly("public:UltraBind:1.0.0")
     compileOnly("public:nightcore:2.7.3")
     compileOnly("public:CoinsEngine:1")
+    compileOnly("public:MoeBind:2.2.14:min")
     compileOnly("su.nightexpress.nightcore:main:2.16.1")
     compileOnly("su.nightexpress.excellenteconomy:ExcellentEconomy:2.8.0") // 新版
     compileOnly("cc.polarastrum:aiyatsbus:1.2.0-rc-1")
